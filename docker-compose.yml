@@ -1,0 +1,23 @@
+name: aarambh
+
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: aarambh-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: aarambh
+    ports:
+      - "5433:5432"
+    volumes:
+      - aarambh_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d aarambh"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  aarambh_pgdata:
