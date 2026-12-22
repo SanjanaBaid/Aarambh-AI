@@ -4,8 +4,8 @@ from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from sqlalchemy import text
 
-import app.models  
-from app.api import auth, chat
+import app.models
+from app.api import auth, chat, research
 from app.core.config import settings
 from app.core.database import Base, engine
 
@@ -26,6 +26,7 @@ app.add_middleware(
 
 app.include_router(auth.router)
 app.include_router(chat.router)
+app.include_router(research.router)
 
 @app.get("/api/health")
 def health():
