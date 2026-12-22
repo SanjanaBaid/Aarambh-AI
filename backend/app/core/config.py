@@ -7,7 +7,7 @@ class Settings(BaseSettings):
     model_config = SettingsConfigDict(env_file=ROOT / ".env", extra="ignore")
 
     groq_api_keys: str = ""
-    groq_model: str = "llama-3.3-70b-versatile"
+    groq_model: str = "openai/gpt-oss-120b"
     google_maps_api_key: str = ""
     database_url: str = "postgresql+psycopg://postgres:postgres@localhost:5433/aarambh"
     jwt_secret: str = "change_me"
