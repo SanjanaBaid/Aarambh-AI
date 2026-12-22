@@ -39,6 +39,53 @@ interface TokenResponse {
   user: User
 }
 
+export interface MarketAssumptions {
+  target_population: number
+  population_basis: string
+  annual_spend_per_customer_inr: number
+  serviceable_share_percent: number
+  obtainable_share_percent: number
+}
+
+export interface MarketSize {
+  tam_inr: number
+  sam_inr: number
+  som_inr: number
+}
+
+export interface Competitor {
+  name: string
+  type: string
+  strength: string
+  weakness: string
+}
+
+export interface Flaw {
+  title: string
+  detail: string
+  severity: "low" | "medium" | "high"
+}
+
+export interface ResearchResult {
+  summary: string
+  customer_segments: string[]
+  assumptions: MarketAssumptions
+  market_size: MarketSize
+  competitors: Competitor[]
+  market_gaps: string[]
+  flaws: Flaw[]
+  viability_score: number
+  verdict: string
+  next_steps: string[]
+}
+
+export interface ResearchReport {
+  id: number
+  idea: string
+  result: ResearchResult
+  created_at: string
+}
+
 export class ApiError extends Error {
   status: number
   constructor(status: number, message: string) {
@@ -79,7 +126,7 @@ async function request<T>(path: string, options: RequestInit = {}): Promise<T> {
       else if (Array.isArray(body.detail))
         message = body.detail.map((d: { msg: string }) => d.msg).join(", ")
     } catch {
-
+      message = "Something went wrong. Please try again."
     }
     throw new ApiError(res.status, message)
   }
@@ -102,4 +149,10 @@ export const api = {
       method: "POST",
       body: JSON.stringify({ message }),
     }),
+  validateIdea: (idea?: string) =>
+    request<ResearchReport>("/api/research/validate", {
+      method: "POST",
+      body: JSON.stringify(idea ? { idea } : {}),
+    }),
+  listResearch: () => request<ResearchReport[]>("/api/research"),
 }
