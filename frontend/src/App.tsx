@@ -5,6 +5,7 @@ import LoginPage from "@/pages/LoginPage"
 import SignupPage from "@/pages/SignupPage"
 import OnboardingPage from "@/pages/OnboardingPage"
 import DashboardPage from "@/pages/DashboardPage"
+import ResearchPage from "@/pages/ResearchPage"
 
 export default function App() {
   return (
@@ -20,6 +21,7 @@ export default function App() {
         <Route path="/onboarding" element={<OnboardingPage />} />
         <Route element={<RequireProfile />}>
           <Route path="/dashboard" element={<DashboardPage />} />
+          <Route path="/research" element={<ResearchPage />} />
         </Route>
       </Route>
 

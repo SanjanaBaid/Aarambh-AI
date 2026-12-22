@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from "react"
-import { useNavigate } from "react-router-dom"
+import { Link, useNavigate } from "react-router-dom"
 import {
   Calculator,
   Check,
@@ -26,7 +26,7 @@ const JOURNEY: { code: Stage; label: string }[] = [
 ]
 
 const MODULES = [
-  { icon: Lightbulb, title: "Market Research", text: "Size your market and spot fatal flaws." },
+  { icon: Lightbulb, title: "Market Research", text: "Size your market and spot fatal flaws.", to: "/research" },
   { icon: Calculator, title: "Financial Intelligence", text: "Pricing, break-even and cash flow." },
   { icon: FileText, title: "Business Plan", text: "Plans, pitch decks and grant drafts." },
   { icon: Landmark, title: "Schemes & Compliance", text: "GST, licences and government schemes." },
@@ -121,21 +121,32 @@ export default function DashboardPage() {
         </Card>
 
         <section className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {MODULES.map(({ icon: Icon, title, text }) => (
-            <Card key={title}>
-              <CardHeader>
-                <CardTitle className="flex items-center justify-between gap-2">
-                  <span className="flex items-center gap-2">
-                    <Icon className="h-5 w-5" /> {title}
-                  </span>
-                  <span className="rounded-full bg-muted px-2 py-0.5 text-xs font-normal text-muted-foreground">
-                    Soon
-                  </span>
-                </CardTitle>
-              </CardHeader>
-              <CardContent className="text-muted-foreground">{text}</CardContent>
-            </Card>
-          ))}
+          {MODULES.map(({ icon: Icon, title, text, to }) => {
+            const card = (
+              <Card className={to ? "h-full transition-colors hover:bg-muted" : "h-full"}>
+                <CardHeader>
+                  <CardTitle className="flex items-center justify-between gap-2">
+                    <span className="flex items-center gap-2">
+                      <Icon className="h-5 w-5" /> {title}
+                    </span>
+                    {!to && (
+                      <span className="rounded-full bg-muted px-2 py-0.5 text-xs font-normal text-muted-foreground">
+                        Soon
+                      </span>
+                    )}
+                  </CardTitle>
+                </CardHeader>
+                <CardContent className="text-muted-foreground">{text}</CardContent>
+              </Card>
+            )
+            return to ? (
+              <Link key={title} to={to} className="block">
+                {card}
+              </Link>
+            ) : (
+              <div key={title}>{card}</div>
+            )
+          })}
         </section>
 
         <Card>
