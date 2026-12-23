@@ -5,14 +5,16 @@ from fastapi.middleware.cors import CORSMiddleware
 from sqlalchemy import text
 
 import app.models
-from app.api import auth, chat, research
+from app.api import auth, chat, finance, research
 from app.core.config import settings
 from app.core.database import Base, engine
+
 
 @asynccontextmanager
 async def lifespan(_: FastAPI):
     Base.metadata.create_all(bind=engine)
     yield
+
 
 app = FastAPI(title="Aarambh AI API", version="0.1.0", lifespan=lifespan)
 
@@ -27,6 +29,8 @@ app.add_middleware(
 app.include_router(auth.router)
 app.include_router(chat.router)
 app.include_router(research.router)
+app.include_router(finance.router)
+
 
 @app.get("/api/health")
 def health():
@@ -35,6 +39,7 @@ def health():
         "app": "Aarambh AI",
         "groq_keys_loaded": len(settings.groq_key_list),
     }
+
 
 @app.get("/api/health/db")
 def health_db():
