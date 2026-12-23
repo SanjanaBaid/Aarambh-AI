@@ -86,6 +86,77 @@ export interface ResearchReport {
   created_at: string
 }
 
+export interface FinancialInputs {
+  product_name?: string
+  price_per_unit: number
+  variable_cost_per_unit: number
+  fixed_costs_per_month: number
+  initial_investment: number
+  starting_cash: number
+  units_month_1: number
+  monthly_growth_percent: number
+  months: number
+}
+
+export interface UnitEconomics {
+  price_per_unit: number
+  variable_cost_per_unit: number
+  contribution_per_unit: number
+  margin_percent: number
+  break_even_units: number | null
+  break_even_revenue: number | null
+  margin_of_safety_percent: number | null
+}
+
+export interface MonthRow {
+  month: number
+  units: number
+  revenue: number
+  variable_cost: number
+  fixed_cost: number
+  profit: number
+  cumulative_profit: number
+  cash_balance: number
+}
+
+export interface FinancialSummary {
+  opening_cash: number
+  first_profitable_month: number | null
+  payback_month: number | null
+  cash_runs_out_month: number | null
+  lowest_cash: number
+  lowest_cash_month: number
+  total_revenue: number
+  total_profit: number
+  average_monthly_profit: number
+}
+
+export interface FinancialWarning {
+  code: string
+  severity: "low" | "medium" | "high"
+  message: string
+}
+
+export interface FinancialResult {
+  unit_economics: UnitEconomics
+  summary: FinancialSummary
+  projection: MonthRow[]
+  warnings: FinancialWarning[]
+}
+
+export interface FinancialAdvice {
+  explanation: string
+  actions: string[]
+}
+
+export interface FinancialPlan {
+  id: number
+  inputs: FinancialInputs
+  result: FinancialResult
+  advice: FinancialAdvice | null
+  created_at: string
+}
+
 export class ApiError extends Error {
   status: number
   constructor(status: number, message: string) {
@@ -155,4 +226,11 @@ export const api = {
       body: JSON.stringify(idea ? { idea } : {}),
     }),
   listResearch: () => request<ResearchReport[]>("/api/research"),
+  analyzeFinance: (inputs: FinancialInputs) =>
+    request<FinancialPlan>("/api/finance/analyze", {
+      method: "POST",
+      body: JSON.stringify(inputs),
+    }),
+  listFinance: () => request<FinancialPlan[]>("/api/finance"),
 }
+
