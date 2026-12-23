@@ -27,7 +27,7 @@ const JOURNEY: { code: Stage; label: string }[] = [
 
 const MODULES = [
   { icon: Lightbulb, title: "Market Research", text: "Size your market and spot fatal flaws.", to: "/research" },
-  { icon: Calculator, title: "Financial Intelligence", text: "Pricing, break-even and cash flow." },
+  { icon: Calculator, title: "Financial Intelligence", text: "Pricing, break-even and cash flow.", to: "/finance" },
   { icon: FileText, title: "Business Plan", text: "Plans, pitch decks and grant drafts." },
   { icon: Landmark, title: "Schemes & Compliance", text: "GST, licences and government schemes." },
   { icon: Users, title: "Mentors", text: "People who have done it before." },
