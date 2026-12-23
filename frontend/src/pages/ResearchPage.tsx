@@ -6,12 +6,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import AppHeader from "@/components/AppHeader"
 import { useAuth } from "@/context/AuthContext"
 import { api, type Flaw, type ResearchReport } from "@/services/api"
-
-function formatInr(n: number) {
-  if (n >= 1e7) return `₹${(n / 1e7).toFixed(2)} Cr`
-  if (n >= 1e5) return `₹${(n / 1e5).toFixed(2)} L`
-  return `₹${Math.round(n).toLocaleString("en-IN")}`
-}
+import { formatInr } from "@/lib/format"
 
 const severityStyle: Record<Flaw["severity"], string> = {
   high: "border-destructive text-destructive",
