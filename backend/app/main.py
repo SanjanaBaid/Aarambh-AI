@@ -5,7 +5,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from sqlalchemy import text
 
 import app.models
-from app.api import auth, chat, finance, research
+from app.api import auth, chat, documents, finance, research
 from app.core.config import settings
 from app.core.database import Base, engine
 
@@ -30,6 +30,7 @@ app.include_router(auth.router)
 app.include_router(chat.router)
 app.include_router(research.router)
 app.include_router(finance.router)
+app.include_router(documents.router)
 
 
 @app.get("/api/health")
