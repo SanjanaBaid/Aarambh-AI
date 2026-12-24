@@ -8,6 +8,7 @@ import DashboardPage from "@/pages/DashboardPage"
 import ResearchPage from "@/pages/ResearchPage"
 import FinancePage from "@/pages/FinancePage"
 import DocumentsPage from "@/pages/DocumentsPage"
+import TrackerPage from "@/pages/TrackerPage"
 
 export default function App() {
   return (
@@ -26,6 +27,7 @@ export default function App() {
           <Route path="/research" element={<ResearchPage />} />
           <Route path="/finance" element={<FinancePage />} />
           <Route path="/documents" element={<DocumentsPage />} />
+          <Route path="/tracker" element={<TrackerPage />} />
         </Route>
       </Route>
 
