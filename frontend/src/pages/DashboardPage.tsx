@@ -70,6 +70,9 @@ export default function DashboardPage() {
   return (
     <div className="min-h-screen">
       <AppHeader>
+        <Button variant="outline" className="gap-2" onClick={() => navigate("/documents")}>
+          <FileText className="h-4 w-4" /> My documents
+        </Button>
         <Button
           variant="outline"
           className="gap-2"

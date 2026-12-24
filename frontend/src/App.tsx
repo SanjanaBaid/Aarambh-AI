@@ -7,6 +7,7 @@ import OnboardingPage from "@/pages/OnboardingPage"
 import DashboardPage from "@/pages/DashboardPage"
 import ResearchPage from "@/pages/ResearchPage"
 import FinancePage from "@/pages/FinancePage"
+import DocumentsPage from "@/pages/DocumentsPage"
 
 export default function App() {
   return (
@@ -24,6 +25,7 @@ export default function App() {
           <Route path="/dashboard" element={<DashboardPage />} />
           <Route path="/research" element={<ResearchPage />} />
           <Route path="/finance" element={<FinancePage />} />
+          <Route path="/documents" element={<DocumentsPage />} />
         </Route>
       </Route>
 
