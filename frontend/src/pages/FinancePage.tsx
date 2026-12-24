@@ -25,6 +25,7 @@ import {
   type FinancialPlan,
   type FinancialWarning,
 } from "@/services/api"
+import DownloadPdfButton from "@/components/DownloadPdfButton"
 
 type FieldKey = "name" | "price" | "variableCost" | "fixedCosts" | "investment" | "cash" | "units" | "growth"
 
@@ -209,6 +210,9 @@ export default function FinancePage() {
 
         {r && ue && sm && plan && (
           <>
+            <div className="flex justify-end">
+              <DownloadPdfButton kind="finance" id={plan.id} />
+            </div>
             <section className="grid gap-4 sm:grid-cols-2">
               <Card>
                 <CardHeader>

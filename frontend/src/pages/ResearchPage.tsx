@@ -7,6 +7,7 @@ import AppHeader from "@/components/AppHeader"
 import { useAuth } from "@/context/AuthContext"
 import { api, type Flaw, type ResearchReport } from "@/services/api"
 import { formatInr } from "@/lib/format"
+import DownloadPdfButton from "@/components/DownloadPdfButton"
 
 const severityStyle: Record<Flaw["severity"], string> = {
   high: "border-destructive text-destructive",
@@ -108,6 +109,9 @@ export default function ResearchPage() {
 
         {r && report && (
           <>
+            <div className="flex justify-end">
+              <DownloadPdfButton kind="research" id={report.id} />
+            </div>
             <Card>
               <CardContent className="space-y-4 pt-6">
                 <div className="flex items-end justify-between gap-4">
