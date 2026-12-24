@@ -157,6 +157,13 @@ export interface FinancialPlan {
   created_at: string
 }
 
+export interface DocumentItem {
+  kind: "research" | "finance"
+  id: number
+  title: string
+  created_at: string
+}
+
 export class ApiError extends Error {
   status: number
   constructor(status: number, message: string) {
@@ -204,6 +211,30 @@ async function request<T>(path: string, options: RequestInit = {}): Promise<T> {
   return res.json() as Promise<T>
 }
 
+async function downloadFile(path: string, filename: string) {
+  const token = tokenStore.get()
+  let res: Response
+  try {
+    res = await fetch(`${BASE}${path}`, {
+      headers: token ? { Authorization: `Bearer ${token}` } : {},
+    })
+  } catch {
+    throw new ApiError(0, "Cannot reach the server. Is the backend running?")
+  }
+  if (!res.ok) {
+    throw new ApiError(res.status, "Could not create the PDF. Please try again.")
+  }
+  const blob = await res.blob()
+  const url = URL.createObjectURL(blob)
+  const link = document.createElement("a")
+  link.href = url
+  link.download = filename
+  document.body.appendChild(link)
+  link.click()
+  link.remove()
+  URL.revokeObjectURL(url)
+}
+
 export const api = {
   signup: (data: SignupInput) =>
     request<TokenResponse>("/api/auth/signup", { method: "POST", body: JSON.stringify(data) }),
@@ -232,5 +263,8 @@ export const api = {
       body: JSON.stringify(inputs),
     }),
   listFinance: () => request<FinancialPlan[]>("/api/finance"),
+  listDocuments: () => request<DocumentItem[]>("/api/documents"),
+  downloadPdf: (kind: "research" | "finance", id: number) =>
+    downloadFile(`/api/documents/${kind}/${id}/pdf`, `aarambh-${kind}-${id}.pdf`),
 }
 
