@@ -164,6 +164,61 @@ export interface DocumentItem {
   created_at: string
 }
 
+export interface TrackerRecordInput {
+  month: string
+  revenue: number
+  expenses: number
+  units_sold: number
+  notes?: string
+}
+
+export interface TrackerRecord {
+  month: string
+  revenue: number
+  expenses: number
+  units_sold: number
+  profit: number
+  notes: string | null
+}
+
+export interface TrackerPoint {
+  month: string
+  revenue: number
+  expenses: number
+  units_sold: number
+  profit: number
+  margin_percent: number | null
+  cumulative_profit: number
+  notes: string | null
+  has_previous: boolean
+  revenue_change_percent: number | null
+  profit_change: number | null
+  profit_change_percent: number | null
+  units_change_percent: number | null
+}
+
+export interface TrackerMilestone {
+  key: string
+  achieved: boolean
+  month: string | null
+}
+
+export interface TrackerSummary {
+  months_recorded: number
+  total_revenue: number
+  total_profit: number
+  total_units: number
+  best_month: string | null
+  growth_streak: number
+  profitable_streak: number
+  points: TrackerPoint[]
+  milestones: TrackerMilestone[]
+}
+
+export interface TrackerInsight {
+  summary: string
+  actions: string[]
+}
 export class ApiError extends Error {
   status: number
   constructor(status: number, message: string) {
@@ -266,5 +321,15 @@ export const api = {
   listDocuments: () => request<DocumentItem[]>("/api/documents"),
   downloadPdf: (kind: "research" | "finance", id: number) =>
     downloadFile(`/api/documents/${kind}/${id}/pdf`, `aarambh-${kind}-${id}.pdf`),
+  saveTrackerRecord: (input: TrackerRecordInput) =>
+    request<TrackerRecord>("/api/tracker/records", {
+      method: "PUT",
+      body: JSON.stringify(input),
+    }),
+  trackerSummary: () => request<TrackerSummary>("/api/tracker/summary"),
+  deleteTrackerRecord: (month: string) =>
+    request<{ deleted: string }>(`/api/tracker/records/${month}`, { method: "DELETE" }),
+  trackerInsights: () =>
+    request<TrackerInsight>("/api/tracker/insights", { method: "POST" }),
 }
 
