@@ -12,7 +12,7 @@ from app.schemas.schemes import KnowledgeDoc
 
 COLLECTION_PREFIX = "aarambh_kb_"
 INDEX_PATH = Path(__file__).resolve().parents[2] / "chroma_db"
-MAX_DISTANCE = float(os.getenv("RAG_MAX_DISTANCE", "0.85"))
+MAX_DISTANCE = float(os.getenv("RAG_MAX_DISTANCE", "0.70"))
 
 
 @dataclass(frozen=True)
