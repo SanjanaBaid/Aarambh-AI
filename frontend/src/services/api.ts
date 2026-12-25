@@ -219,6 +219,94 @@ export interface TrackerInsight {
   summary: string
   actions: string[]
 }
+
+export type Sector =
+  | "manufacturing"
+  | "service"
+  | "trade"
+  | "food_processing"
+  | "artisan_craft"
+  | "agri_allied"
+
+export interface MatchInput {
+  sector: Sector
+  gender: "female" | "male" | "transgender" | "prefer_not"
+  social_category: "general" | "obc" | "sc" | "st" | "prefer_not"
+  age: number
+  stage: Stage
+  project_cost_inr: number
+  innovative: boolean
+}
+
+export interface Advice {
+  summary: string
+  actions: string[]
+}
+
+export interface SchemeMatch {
+  id: string
+  title: string
+  authority: string
+  fit: "likely" | "check"
+  benefit_line: string
+  reasons: string[]
+  checks: string[]
+  status_note: string
+  source_url: string
+  verified_on: string
+}
+
+export interface NotNow {
+  id: string
+  title: string
+  reason: string
+}
+
+export interface MatchResult {
+  matches: SchemeMatch[]
+  not_now: NotNow[]
+  advice: Advice | null
+}
+
+export interface ChecklistInput {
+  sector: Sector
+  annual_turnover_inr: number
+  state?: string
+  sells_online: boolean
+  sells_to_other_states: boolean
+  handles_food: boolean
+  innovative: boolean
+}
+
+export interface ChecklistItem {
+  id: string
+  title: string
+  status: "required" | "recommended" | "check" | "not_yet"
+  reason: string
+  details: string[]
+  status_note: string
+  source_url: string
+  verified_on: string
+}
+
+export interface ChecklistResult {
+  items: ChecklistItem[]
+  advice: Advice | null
+}
+
+export interface SourceRef {
+  id: string
+  title: string
+  section: string
+  url: string
+  verified_on: string
+}
+
+export interface AskResult {
+  covered: boolean
+  answer: string
+  sources: SourceRef[]
+}
 export class ApiError extends Error {
   status: number
   constructor(status: number, message: string) {
@@ -331,5 +419,17 @@ export const api = {
     request<{ deleted: string }>(`/api/tracker/records/${month}`, { method: "DELETE" }),
   trackerInsights: () =>
     request<TrackerInsight>("/api/tracker/insights", { method: "POST" }),
+  matchSchemes: (input: MatchInput) =>
+    request<MatchResult>("/api/schemes/match", { method: "POST", body: JSON.stringify(input) }),
+  schemeChecklist: (input: ChecklistInput) =>
+    request<ChecklistResult>("/api/schemes/compliance", {
+      method: "POST",
+      body: JSON.stringify(input),
+    }),
+  askSchemes: (question: string) =>
+    request<AskResult>("/api/schemes/ask", {
+      method: "POST",
+      body: JSON.stringify({ question }),
+    }),
 }
 
