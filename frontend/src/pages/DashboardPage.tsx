@@ -33,6 +33,7 @@ const MODULES = [
   { icon: Users, title: "Mentors", text: "People who have done it before." },
   { icon: TrendingUp, title: "Growth Tracker", text: "Monthly profit, sales and expansion." },
   { icon: TrendingUp, title: "Growth Tracker", text: "Monthly profit, sales and expansion.", to: "/tracker" },
+  { icon: Landmark, title: "Schemes & Compliance", text: "GST, licences and government schemes.", to: "/schemes" },
 ]
 
 interface Message {
