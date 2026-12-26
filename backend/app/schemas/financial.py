@@ -9,6 +9,7 @@ class FinancialInputs(BaseModel):
     price_per_unit: float = Field(gt=0, le=10_000_000)
     variable_cost_per_unit: float = Field(ge=0, le=10_000_000)
     fixed_costs_per_month: float = Field(ge=0, le=100_000_000)
+    owner_pay_per_month: float = Field(default=0, ge=0, le=100_000_000)
     initial_investment: float = Field(default=0, ge=0, le=1_000_000_000)
     starting_cash: float = Field(default=0, ge=0, le=1_000_000_000)
     units_month_1: int = Field(ge=0, le=1_000_000)
@@ -22,6 +23,7 @@ class UnitEconomics(BaseModel):
     contribution_per_unit: float
     margin_percent: float
     break_even_units: Optional[int]
+    break_even_units_without_pay: Optional[int] = None
     break_even_revenue: Optional[float]
     margin_of_safety_percent: Optional[float]
 
@@ -32,6 +34,7 @@ class MonthRow(BaseModel):
     revenue: float
     variable_cost: float
     fixed_cost: float
+    owner_pay: float = 0
     profit: float
     cumulative_profit: float
     cash_balance: float
@@ -55,11 +58,23 @@ class FinancialWarning(BaseModel):
     message: str
 
 
+class CautiousMonth(BaseModel):
+    month: int
+    profit: float
+    cash_balance: float
+
+
+class CautiousCase(BaseModel):
+    summary: FinancialSummary
+    months: list[CautiousMonth]
+
+
 class FinancialResult(BaseModel):
     unit_economics: UnitEconomics
     summary: FinancialSummary
     projection: list[MonthRow]
     warnings: list[FinancialWarning]
+    cautious: Optional[CautiousCase] = None
 
 
 class FinancialAdvice(BaseModel):
