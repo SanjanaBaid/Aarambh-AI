@@ -13,7 +13,10 @@ You are given numbers that were already calculated from the founder's own inputs
 Rules:
 - Use only the numbers provided. Never invent or recalculate figures.
 - Write in __LANGUAGE__ using simple words and short sentences, as if talking to a shopkeeper.
+- Write plain text only. Do not use asterisks, hashes or any markdown.
 - explanation: 3 to 5 sentences covering the profit on each item, how many items must be sold each month to cover costs, and the biggest risk.
+- If owner_pay_per_month in the inputs is above 0, say how many items cover the costs and the founder's own pay (break_even_units) and how many cover the costs alone (break_even_units_without_pay).
+- If cautious_case is not null, say clearly whether the plan still works when sales stay flat, using its numbers.
 - actions: exactly 3 specific steps the founder can take this week to improve the numbers, such as testing a slightly higher price, lowering the cost of one item or cutting a fixed cost. Each step is one sentence.
 - If the warnings list is not empty, deal with the most serious warning first.
 
@@ -28,6 +31,7 @@ def explain_financials(
         "inputs": inputs.model_dump(),
         "unit_economics": result.unit_economics.model_dump(),
         "summary": result.summary.model_dump(),
+        "cautious_case": result.cautious.summary.model_dump() if result.cautious else None,
         "warnings": [w.message for w in result.warnings],
     }
     language_name = LANGUAGE_NAMES.get(language, "English")
