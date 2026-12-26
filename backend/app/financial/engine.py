@@ -4,6 +4,8 @@ import numpy as np
 import pandas as pd
 
 from app.schemas.financial import (
+    CautiousCase,
+    CautiousMonth,
     FinancialInputs,
     FinancialResult,
     FinancialSummary,
@@ -25,7 +27,8 @@ def build_projection(inputs: FinancialInputs) -> pd.DataFrame:
     revenue = units * inputs.price_per_unit
     variable_cost = units * inputs.variable_cost_per_unit
     fixed_cost = np.full(len(months), inputs.fixed_costs_per_month, dtype=float)
-    profit = revenue - variable_cost - fixed_cost
+    owner_pay = np.full(len(months), inputs.owner_pay_per_month, dtype=float)
+    profit = revenue - variable_cost - fixed_cost - owner_pay
     cumulative_profit = np.cumsum(profit)
     opening_cash = inputs.starting_cash - inputs.initial_investment
     return pd.DataFrame(
@@ -35,6 +38,7 @@ def build_projection(inputs: FinancialInputs) -> pd.DataFrame:
             "revenue": revenue,
             "variable_cost": variable_cost,
             "fixed_cost": fixed_cost,
+            "owner_pay": owner_pay,
             "profit": profit,
             "cumulative_profit": cumulative_profit,
             "cash_balance": opening_cash + cumulative_profit,
@@ -42,16 +46,22 @@ def build_projection(inputs: FinancialInputs) -> pd.DataFrame:
     )
 
 
-def compute_financials(inputs: FinancialInputs) -> FinancialResult:
+def compute_financials(inputs: FinancialInputs, include_cautious: bool = True) -> FinancialResult:
     contribution = inputs.price_per_unit - inputs.variable_cost_per_unit
     margin_percent = contribution / inputs.price_per_unit * 100
+    monthly_costs = inputs.fixed_costs_per_month + inputs.owner_pay_per_month
 
     break_even_units = None
+    break_even_units_without_pay = None
     break_even_revenue = None
     margin_of_safety = None
     if contribution > 0:
-        break_even_units = math.ceil(round(inputs.fixed_costs_per_month / contribution, 6))
+        break_even_units = math.ceil(round(monthly_costs / contribution, 6))
         break_even_revenue = break_even_units * inputs.price_per_unit
+        if inputs.owner_pay_per_month > 0:
+            break_even_units_without_pay = math.ceil(
+                round(inputs.fixed_costs_per_month / contribution, 6)
+            )
         if inputs.units_month_1 > 0:
             margin_of_safety = (
                 (inputs.units_month_1 - break_even_units) / inputs.units_month_1 * 100
@@ -103,11 +113,12 @@ def compute_financials(inputs: FinancialInputs) -> FinancialResult:
             )
         )
     if break_even_units is not None and inputs.units_month_1 < break_even_units:
+        covered = "monthly costs and your own pay" if inputs.owner_pay_per_month > 0 else "monthly costs"
         warnings.append(
             FinancialWarning(
                 code="below_break_even",
                 severity="medium",
-                message=f"At {inputs.units_month_1} items in the first month you sell fewer than the {break_even_units} needed to cover your monthly costs.",
+                message=f"At {inputs.units_month_1} items in the first month you sell fewer than the {break_even_units} needed to cover your {covered}.",
             )
         )
     if contribution > 0 and first_profitable is None:
@@ -135,6 +146,27 @@ def compute_financials(inputs: FinancialInputs) -> FinancialResult:
             )
         )
 
+    cautious = None
+    if include_cautious and inputs.monthly_growth_percent > 0:
+        flat = compute_financials(
+            inputs.model_copy(update={"monthly_growth_percent": 0}), include_cautious=False
+        )
+        cautious = CautiousCase(
+            summary=flat.summary,
+            months=[
+                CautiousMonth(month=row.month, profit=row.profit, cash_balance=row.cash_balance)
+                for row in flat.projection
+            ],
+        )
+        if flat.summary.cash_runs_out_month is not None and runs_out is None and opening_cash >= 0:
+            warnings.append(
+                FinancialWarning(
+                    code="fragile_without_growth",
+                    severity="medium",
+                    message=f"Your plan only works if sales keep growing. If sales stay flat, your cash runs out in month {flat.summary.cash_runs_out_month}.",
+                )
+            )
+
     rows = [
         MonthRow(
             month=int(r.month),
@@ -142,6 +174,7 @@ def compute_financials(inputs: FinancialInputs) -> FinancialResult:
             revenue=round(float(r.revenue), 2),
             variable_cost=round(float(r.variable_cost), 2),
             fixed_cost=round(float(r.fixed_cost), 2),
+            owner_pay=round(float(r.owner_pay), 2),
             profit=round(float(r.profit), 2),
             cumulative_profit=round(float(r.cumulative_profit), 2),
             cash_balance=round(float(r.cash_balance), 2),
@@ -156,6 +189,7 @@ def compute_financials(inputs: FinancialInputs) -> FinancialResult:
             contribution_per_unit=round(contribution, 2),
             margin_percent=round(margin_percent, 2),
             break_even_units=break_even_units,
+            break_even_units_without_pay=break_even_units_without_pay,
             break_even_revenue=break_even_revenue,
             margin_of_safety_percent=(
                 round(margin_of_safety, 2) if margin_of_safety is not None else None
@@ -174,4 +208,5 @@ def compute_financials(inputs: FinancialInputs) -> FinancialResult:
         ),
         projection=rows,
         warnings=warnings,
+        cautious=cautious,
     )
