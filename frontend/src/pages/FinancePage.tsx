@@ -304,7 +304,11 @@ export default function FinancePage() {
                 </CardHeader>
                 <CardContent>
                   <div className="text-3xl font-bold">
-                    {sm.payback_month !== null ? `Month ${sm.payback_month}` : "Not in 12 months"}
+                    {plan.inputs.initial_investment <= 0
+                      ? "No setup cost"
+                      : sm.payback_month !== null
+                        ? `Month ${sm.payback_month}`
+                        : "Not in 12 months"}
                   </div>
                   <div className="text-sm text-muted-foreground">
                     Profit over 12 months: {formatInr(sm.total_profit)}
