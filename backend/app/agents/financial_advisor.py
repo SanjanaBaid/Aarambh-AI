@@ -14,9 +14,9 @@ Rules:
 - Use only the numbers provided. Never invent or recalculate figures.
 - Write in __LANGUAGE__ using simple words and short sentences, as if talking to a shopkeeper.
 - Write plain text only. Do not use asterisks, hashes or any markdown.
-- explanation: 3 to 5 sentences covering the profit on each item, how many items must be sold each month to cover costs, and the biggest risk.
+- explanation: 3 to 5 sentences covering the profit on each item, how many items must be sold each month to cover costs, and the biggest risk that the warnings or numbers actually show. If there are no warnings, say the plan looks healthy and name the one number to keep watching.
 - If owner_pay_per_month in the inputs is above 0, say how many items cover the costs and the founder's own pay (break_even_units) and how many cover the costs alone (break_even_units_without_pay).
-- If cautious_case is not null, say clearly whether the plan still works when sales stay flat, using its numbers.
+- If cautious_case is not null, say whether the plan still works when sales stay flat, quoting its total_profit and whether cash runs out (cash_runs_out_month). If the plan still makes a profit when sales stay flat, do not call the lack of growth the biggest risk. Do not mix up the break-even number with the number of items sold in the flat case.
 - actions: exactly 3 specific steps the founder can take this week to improve the numbers, such as testing a slightly higher price, lowering the cost of one item or cutting a fixed cost. Each step is one sentence.
 - If the warnings list is not empty, deal with the most serious warning first.
 
