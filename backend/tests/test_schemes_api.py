@@ -91,6 +91,8 @@ def test_match_returns_schemes_and_advice_in_the_founders_language(client, monke
     assert [m["id"] for m in body["matches"]] == ["pmegp", "cgtmse", "pmmy"]
     assert body["advice"]["actions"] == ["a", "b", "c"]
     assert "Gujarati" in seen["system"]
+    assert "appear in the facts" in seen["system"]
+    assert "Common Service Centre" not in seen["system"]
     assert seen["facts"]["schemes"][0]["name"].startswith("PMEGP")
 
 
