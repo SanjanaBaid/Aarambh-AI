@@ -91,6 +91,7 @@ export interface FinancialInputs {
   price_per_unit: number
   variable_cost_per_unit: number
   fixed_costs_per_month: number
+  owner_pay_per_month?: number
   initial_investment: number
   starting_cash: number
   units_month_1: number
@@ -104,6 +105,7 @@ export interface UnitEconomics {
   contribution_per_unit: number
   margin_percent: number
   break_even_units: number | null
+  break_even_units_without_pay: number | null
   break_even_revenue: number | null
   margin_of_safety_percent: number | null
 }
@@ -114,6 +116,7 @@ export interface MonthRow {
   revenue: number
   variable_cost: number
   fixed_cost: number
+  owner_pay: number
   profit: number
   cumulative_profit: number
   cash_balance: number
