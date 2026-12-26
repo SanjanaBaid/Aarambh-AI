@@ -15,6 +15,20 @@ from app.schemas.financial import (
 )
 
 
+def month_text(labels: dict[str, str], month: int | None, months: int) -> str:
+    if month is None:
+        return labels["not_in_period"].format(n=months)
+    return labels["month_n"].format(n=month)
+
+
+def lowest_text(labels: dict[str, str], summary) -> str:
+    if summary.lowest_cash_month > 0:
+        place = labels["month_n"].format(n=summary.lowest_cash_month)
+    else:
+        place = labels["at_launch"]
+    return f"{format_inr(summary.lowest_cash)}, {place}"
+
+
 def warning_text(
     labels: dict[str, str],
     warning: FinancialWarning,
@@ -26,9 +40,12 @@ def warning_text(
         return warning.message
     unit = result.unit_economics
     summary = result.summary
+    runs_out = summary.cash_runs_out_month
+    if warning.code == "fragile_without_growth" and result.cautious:
+        runs_out = result.cautious.summary.cash_runs_out_month
     return template.format(
         amt=format_inr(abs(summary.opening_cash)),
-        m=summary.cash_runs_out_month,
+        m=runs_out,
         units=indian_number(inputs.units_month_1),
         be=indian_number(unit.break_even_units or 0),
         n=len(result.projection),
@@ -62,10 +79,10 @@ def build_finance_pdf(
     else:
         break_even = labels["not_possible"]
 
-    if summary.lowest_cash_month > 0:
-        lowest = f"{format_inr(summary.lowest_cash)}, {labels['month_n'].format(n=summary.lowest_cash_month)}"
-    else:
-        lowest = f"{format_inr(summary.lowest_cash)}, {labels['at_launch']}"
+    lowest = lowest_text(labels, summary)
+    break_even_label = (
+        labels["k_break_even_pay"] if inputs.owner_pay_per_month > 0 else labels["k_break_even"]
+    )
 
     if inputs.initial_investment <= 0:
         payback = "-"
@@ -78,7 +95,7 @@ def build_finance_pdf(
     pdf.key_value_table(
         [
             (labels["k_profit_item"], f"{format_inr(unit.contribution_per_unit)} ({unit.margin_percent:g}%)"),
-            (labels["k_break_even"], break_even),
+            (break_even_label, break_even),
             (labels["k_cash_after"], format_inr(summary.opening_cash)),
             (labels["k_lowest"], lowest),
             (labels["k_payback"], payback),
@@ -99,6 +116,20 @@ def build_finance_pdf(
         pdf.heading(labels["what_means"])
         pdf.paragraph(clean_text(advice.explanation))
         pdf.numbered([clean_text(action) for action in advice.actions])
+
+    if result.cautious:
+        flat = result.cautious.summary
+        pdf.ensure_space(95)
+        pdf.heading(labels["cautious_title"])
+        pdf.paragraph(labels["cautious_note"])
+        pdf.key_value_table(
+            [
+                (labels["k_total"].format(n=months), format_inr(flat.total_profit)),
+                (labels["k_lowest"], lowest_text(labels, flat)),
+                (labels["k_first_profit"], month_text(labels, flat.first_profitable_month, months)),
+                (labels["k_runs_out"], month_text(labels, flat.cash_runs_out_month, months)),
+            ]
+        )
 
     pdf.heading(labels["projection"])
     pdf.projection_table(

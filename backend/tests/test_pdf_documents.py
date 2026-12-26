@@ -110,6 +110,37 @@ def test_every_warning_code_has_a_translation():
         for code in codes:
             assert f"w_{code}" in labels, (language, code)
 
+def test_all_known_warning_codes_are_translated():
+    codes = [
+        "no_margin",
+        "setup_not_covered",
+        "cash_runs_out",
+        "below_break_even",
+        "never_profitable",
+        "slow_payback",
+        "thin_margin",
+        "fragile_without_growth",
+    ]
+    for language, labels in LABELS.items():
+        for code in codes:
+            assert f"w_{code}" in labels, (language, code)
+
+
+@pytest.mark.parametrize("language", sorted(LABELS))
+def test_finance_pdf_with_owner_pay_and_a_fragile_plan(language):
+    inputs, result = sample_finance(
+        price_per_unit=100,
+        variable_cost_per_unit=60,
+        fixed_costs_per_month=20000,
+        owner_pay_per_month=5000,
+        initial_investment=0,
+        starting_cash=60000,
+        units_month_1=600,
+        monthly_growth_percent=20,
+    )
+    assert result.cautious is not None
+    pdf = build_finance_pdf(inputs, result, None, language, NOW)
+    assert pdf.startswith(b"%PDF")
 
 def test_finance_pdf_without_advice_or_product_name():
     inputs, result = sample_finance(product_name=None, initial_investment=0)
