@@ -140,11 +140,22 @@ export interface FinancialWarning {
   message: string
 }
 
+export interface CautiousMonth {
+  month: number
+  profit: number
+  cash_balance: number
+}
+
+export interface CautiousCase {
+  summary: FinancialSummary
+  months: CautiousMonth[]
+}
 export interface FinancialResult {
   unit_economics: UnitEconomics
   summary: FinancialSummary
   projection: MonthRow[]
   warnings: FinancialWarning[]
+  cautious: CautiousCase | null
 }
 
 export interface FinancialAdvice {
