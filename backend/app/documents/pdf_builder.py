@@ -273,10 +273,14 @@ class ReportPDF(FPDF):
         width = self.content_width
         label_width = width * 0.56
         value_width = width - label_width
+        heights = []
         for label, value in rows:
             label_height = self.text_height(label, label_width - 3, 6.2, 10.5)
             value_height = self.text_height(value, value_width - 1, 6.2, 11, True)
-            height = max(label_height, value_height) + 3.5
+            heights.append(max(label_height, value_height) + 3.5)
+        if sum(heights) < 120:
+            self.ensure_space(sum(heights))
+        for (label, value), height in zip(rows, heights):
             self.ensure_space(height)
             top = self.get_y()
             self.style(10.5)
