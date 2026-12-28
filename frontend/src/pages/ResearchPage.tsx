@@ -4,6 +4,7 @@ import { ArrowLeft, Sparkles } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import AppHeader from "@/components/AppHeader"
+import SideBrand from "@/components/SideBrand"
 import { useAuth } from "@/context/AuthContext"
 import { api, type Flaw, type ResearchReport } from "@/services/api"
 import { formatInr } from "@/lib/format"
@@ -58,6 +59,7 @@ export default function ResearchPage() {
 
   return (
     <div className="min-h-screen">
+      <SideBrand />
       <AppHeader />
       <main className="mx-auto max-w-4xl space-y-6 px-6 pb-20">
         <Link

@@ -6,6 +6,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import AppHeader from "@/components/AppHeader"
+import SideBrand from "@/components/SideBrand"
 import { useAuth } from "@/context/AuthContext"
 import {
   api,
@@ -670,6 +671,7 @@ export default function SchemesPage() {
 
   return (
     <div className="min-h-screen">
+      <SideBrand />
       <AppHeader />
       <main className="mx-auto max-w-4xl space-y-6 px-6 pb-20">
         <Link

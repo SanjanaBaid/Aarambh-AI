@@ -3,6 +3,7 @@ import { Link } from "react-router-dom"
 import { ArrowLeft, Calculator, Lightbulb } from "lucide-react"
 import { Card, CardContent } from "@/components/ui/card"
 import AppHeader from "@/components/AppHeader"
+import SideBrand from "@/components/SideBrand"
 import DownloadPdfButton from "@/components/DownloadPdfButton"
 import { api, type DocumentItem } from "@/services/api"
 
@@ -26,6 +27,7 @@ export default function DocumentsPage() {
 
   return (
     <div className="min-h-screen">
+      <SideBrand />
       <AppHeader />
       <main className="mx-auto max-w-4xl space-y-6 px-6 pb-20">
         <Link
