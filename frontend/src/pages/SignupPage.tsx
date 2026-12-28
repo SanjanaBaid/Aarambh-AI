@@ -1,5 +1,6 @@
 import { useState, type FormEvent } from "react"
 import { Link } from "react-router-dom"
+import { useTranslation } from "react-i18next"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
@@ -10,6 +11,7 @@ import { cleanContact, isValidContact } from "@/services/api"
 
 export default function SignupPage() {
   const { signup } = useAuth()
+  const { t } = useTranslation()
   const [fullName, setFullName] = useState("")
   const [contact, setContact] = useState("")
   const [password, setPassword] = useState("")
@@ -21,11 +23,11 @@ export default function SignupPage() {
     setError("")
 
     if (!isValidContact(contact)) {
-      setError("Enter a valid 10-digit phone number or an email address.")
+      setError(t("auth.invalidContact"))
       return
     }
     if (password.length < 8) {
-      setError("Password must be at least 8 characters.")
+      setError(t("auth.shortPassword"))
       return
     }
 
@@ -38,7 +40,7 @@ export default function SignupPage() {
         ...(c.includes("@") ? { email: c } : { phone: c }),
       })
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Signup failed")
+      setError(err instanceof Error ? err.message : t("auth.signupFailed"))
     } finally {
       setBusy(false)
     }
@@ -50,13 +52,13 @@ export default function SignupPage() {
       <main className="mx-auto flex max-w-md px-6 py-10">
         <Card className="w-full">
           <CardHeader>
-            <CardTitle className="text-2xl">Create your account</CardTitle>
-            <CardDescription>It takes less than a minute. No email needed.</CardDescription>
+            <CardTitle className="text-2xl">{t("auth.signupTitle")}</CardTitle>
+            <CardDescription>{t("auth.signupDescription")}</CardDescription>
           </CardHeader>
           <CardContent>
             <form onSubmit={onSubmit} className="space-y-4">
               <div className="space-y-2">
-                <Label htmlFor="name">Your name</Label>
+                <Label htmlFor="name">{t("auth.nameLabel")}</Label>
                 <Input
                   id="name"
                   autoComplete="name"
@@ -67,7 +69,7 @@ export default function SignupPage() {
                 />
               </div>
               <div className="space-y-2">
-                <Label htmlFor="contact">Phone number or email</Label>
+                <Label htmlFor="contact">{t("auth.contactLabel")}</Label>
                 <Input
                   id="contact"
                   autoComplete="username"
@@ -77,7 +79,7 @@ export default function SignupPage() {
                 />
               </div>
               <div className="space-y-2">
-                <Label htmlFor="password">Password (at least 8 characters)</Label>
+                <Label htmlFor="password">{t("auth.passwordNewLabel")}</Label>
                 <Input
                   id="password"
                   type="password"
@@ -93,12 +95,12 @@ export default function SignupPage() {
                 </p>
               )}
               <Button type="submit" size="lg" className="w-full" disabled={busy}>
-                {busy ? "Creating account…" : "Create account"}
+                {busy ? t("auth.creatingAccount") : t("auth.createAccount")}
               </Button>
               <p className="text-center text-sm text-muted-foreground">
-                Already registered?{" "}
+                {t("auth.alreadyRegistered")}{" "}
                 <Link to="/login" className="font-medium text-foreground underline">
-                  Log in
+                  {t("common.login")}
                 </Link>
               </p>
             </form>
