@@ -1,3 +1,4 @@
+import { useEffect } from "react"
 import { Navigate, Route, Routes } from "react-router-dom"
 import { PublicOnly, RequireAuth, RequireProfile } from "@/components/ProtectedRoute"
 import LandingPage from "@/pages/LandingPage"
@@ -10,30 +11,44 @@ import FinancePage from "@/pages/FinancePage"
 import DocumentsPage from "@/pages/DocumentsPage"
 import TrackerPage from "@/pages/TrackerPage"
 import SchemesPage from "@/pages/SchemesPage"
+import { useAuth } from "@/context/AuthContext"
+import { setAppLanguage } from "@/i18n"
+
+function LanguageSync() {
+  const { user } = useAuth()
+  const language = user?.profile?.language
+  useEffect(() => {
+    if (language) setAppLanguage(language)
+  }, [language])
+  return null
+}
 
 export default function App() {
   return (
-    <Routes>
-      <Route path="/" element={<LandingPage />} />
+    <>
+      <LanguageSync />
+      <Routes>
+        <Route path="/" element={<LandingPage />} />
 
-      <Route element={<PublicOnly />}>
-        <Route path="/login" element={<LoginPage />} />
-        <Route path="/signup" element={<SignupPage />} />
-      </Route>
-
-      <Route element={<RequireAuth />}>
-        <Route path="/onboarding" element={<OnboardingPage />} />
-        <Route element={<RequireProfile />}>
-          <Route path="/dashboard" element={<DashboardPage />} />
-          <Route path="/research" element={<ResearchPage />} />
-          <Route path="/finance" element={<FinancePage />} />
-          <Route path="/documents" element={<DocumentsPage />} />
-          <Route path="/tracker" element={<TrackerPage />} />
-          <Route path="/schemes" element={<SchemesPage />} />
+        <Route element={<PublicOnly />}>
+          <Route path="/login" element={<LoginPage />} />
+          <Route path="/signup" element={<SignupPage />} />
         </Route>
-      </Route>
 
-      <Route path="*" element={<Navigate to="/" replace />} />
-    </Routes>
+        <Route element={<RequireAuth />}>
+          <Route path="/onboarding" element={<OnboardingPage />} />
+          <Route element={<RequireProfile />}>
+            <Route path="/dashboard" element={<DashboardPage />} />
+            <Route path="/research" element={<ResearchPage />} />
+            <Route path="/finance" element={<FinancePage />} />
+            <Route path="/documents" element={<DocumentsPage />} />
+            <Route path="/tracker" element={<TrackerPage />} />
+            <Route path="/schemes" element={<SchemesPage />} />
+          </Route>
+        </Route>
+
+        <Route path="*" element={<Navigate to="/" replace />} />
+      </Routes>
+    </>
   )
 }
