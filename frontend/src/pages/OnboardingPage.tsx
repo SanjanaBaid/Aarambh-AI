@@ -6,6 +6,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import AppHeader from "@/components/AppHeader"
+import SideBrand from "@/components/SideBrand"
 import VoiceButton from "@/components/VoiceButton"
 import { useAuth } from "@/context/AuthContext"
 import { LANGUAGES, setAppLanguage } from "@/i18n"
@@ -109,6 +110,7 @@ export default function OnboardingPage() {
 
   return (
     <div className="min-h-screen">
+      <SideBrand />
       <AppHeader />
       <main className="mx-auto max-w-2xl px-6 py-6">
         <div
