@@ -1,0 +1,249 @@
+[
+  {
+    "id": "champions",
+    "name": "CHAMPIONS portal",
+    "run_by": "Ministry of MSME",
+    "offers": "Handholding with government schemes, guidance on finance and marketing, and complaint support, including in regional languages.",
+    "who_can_apply": "MSMEs and new entrepreneurs looking for self-employment support.",
+    "states": [],
+    "women_focus": false,
+    "women_only": false,
+    "rural_focus": false,
+    "stages": [
+      "idea",
+      "validating",
+      "registered",
+      "running"
+    ],
+    "url": "https://champions.gov.in/",
+    "source_url": "https://champions.gov.in/",
+    "verified_on": "2026-12-29"
+  },
+  {
+    "id": "wep",
+    "name": "Women Entrepreneurship Platform",
+    "run_by": "NITI Aayog",
+    "offers": "Brings together partners for mentoring and networking, finance, market links, training and compliance help.",
+    "who_can_apply": "Women entrepreneurs across India.",
+    "states": [],
+    "women_focus": true,
+    "women_only": true,
+    "rural_focus": false,
+    "stages": [
+      "idea",
+      "validating",
+      "registered",
+      "running"
+    ],
+    "url": "https://pib.gov.in/PressReleasePage.aspx?PRID=2180434",
+    "source_url": "https://pib.gov.in/PressReleasePage.aspx?PRID=2180434",
+    "verified_on": "2026-12-29"
+  },
+  {
+    "id": "rseti",
+    "name": "Rural Self Employment Training Institutes",
+    "run_by": "Sponsor banks with the Ministry of Rural Development",
+    "offers": "Free residential training, then handholding and help getting bank credit.",
+    "who_can_apply": "Rural youth aged 18 to 50.",
+    "states": [],
+    "women_focus": false,
+    "women_only": false,
+    "rural_focus": true,
+    "stages": [
+      "idea",
+      "validating"
+    ],
+    "url": "https://pib.gov.in/PressReleasePage.aspx?PRID=2246334",
+    "source_url": "https://pib.gov.in/PressReleasePage.aspx?PRID=2246334",
+    "verified_on": "2026-12-29"
+  },
+  {
+    "id": "deasra",
+    "name": "deAsra Foundation",
+    "run_by": "deAsra Foundation",
+    "offers": "Help for small businesses with Udyam, FSSAI and GST work, digital marketing, funding proposals and cash flow.",
+    "who_can_apply": "Small business owners and people starting one. Ask which services are paid.",
+    "states": [],
+    "women_focus": false,
+    "women_only": false,
+    "rural_focus": false,
+    "stages": [
+      "idea",
+      "validating",
+      "registered",
+      "running"
+    ],
+    "url": "https://deasra.in/",
+    "source_url": "https://deasra.in/?p=262",
+    "verified_on": "2026-12-29"
+  },
+  {
+    "id": "byst",
+    "name": "Bharatiya Yuva Shakti Trust",
+    "run_by": "BYST",
+    "offers": "A personal mentor, business skill training and help setting up the enterprise.",
+    "who_can_apply": "Young people from disadvantaged backgrounds. Works in parts of Delhi, Haryana, Chennai, Pune, Hyderabad, Maharashtra and Assam.",
+    "states": [
+      "Delhi",
+      "Haryana",
+      "Tamil Nadu",
+      "Maharashtra",
+      "Telangana",
+      "Assam"
+    ],
+    "women_focus": false,
+    "women_only": false,
+    "rural_focus": false,
+    "stages": [
+      "idea",
+      "validating",
+      "registered",
+      "running"
+    ],
+    "url": "https://www.bystonline.org/",
+    "source_url": "https://youthbusiness.org/members/bharatiya-yuva-shakti-trust",
+    "verified_on": "2026-12-29"
+  },
+  {
+    "id": "maarg",
+    "name": "MAARG mentorship platform",
+    "run_by": "Startup India (DPIIT)",
+    "offers": "Matches startups with mentors such as founders, industry experts and investors.",
+    "who_can_apply": "Startups that register on the portal.",
+    "states": [],
+    "women_focus": false,
+    "women_only": false,
+    "rural_focus": false,
+    "stages": [
+      "validating",
+      "registered",
+      "running"
+    ],
+    "url": "https://maarg.startupindia.gov.in/",
+    "source_url": "https://pib.gov.in/PressReleasePage.aspx?PRID=1878239",
+    "verified_on": "2026-12-29"
+  },
+  {
+    "id": "nsrcel-women",
+    "name": "NSRCEL Women Startup Program",
+    "run_by": "IIM Bangalore",
+    "offers": "Mentoring, networking and cohort learning. Later stages include incubation and possible grant support.",
+    "who_can_apply": "Women aged 18 or older with a workable business idea, ready to work on it full time.",
+    "states": [],
+    "women_focus": true,
+    "women_only": true,
+    "rural_focus": false,
+    "stages": [
+      "idea",
+      "validating",
+      "registered",
+      "running"
+    ],
+    "url": "https://nsrcel.org/women-startup-program/",
+    "source_url": "https://nsrcel.org/women-startup-program/",
+    "verified_on": "2026-12-29"
+  },
+  {
+    "id": "aic",
+    "name": "Atal Incubation Centres",
+    "run_by": "Atal Innovation Mission, NITI Aayog",
+    "offers": "Incubation centres that typically offer mentoring, workspace and networks to scalable startups.",
+    "who_can_apply": "Innovative startups. Each centre selects its own.",
+    "states": [],
+    "women_focus": false,
+    "women_only": false,
+    "rural_focus": false,
+    "stages": [
+      "validating",
+      "registered"
+    ],
+    "url": "https://aim.gov.in/atal-incubation-centres.php",
+    "source_url": "https://aim.gov.in/aic-overview.php",
+    "verified_on": "2026-12-29"
+  },
+  {
+    "id": "ced-gujarat",
+    "name": "Centre for Entrepreneurship Development, Gujarat",
+    "run_by": "Government of Gujarat",
+    "offers": "Entrepreneurship training of 2 to 4 weeks at district and taluka level, online and offline. Head office: +91 79 23243847.",
+    "who_can_apply": "Anyone, with or without formal qualifications.",
+    "states": [
+      "Gujarat"
+    ],
+    "women_focus": false,
+    "women_only": false,
+    "rural_focus": false,
+    "stages": [
+      "idea",
+      "validating"
+    ],
+    "url": "https://ced.gujarat.gov.in/edp",
+    "source_url": "https://ced.gujarat.gov.in/edp",
+    "verified_on": "2026-12-29"
+  },
+  {
+    "id": "westart",
+    "name": "i-Hub Gujarat WEstart",
+    "run_by": "Government of Gujarat",
+    "offers": "Mentoring, capacity building, funding and market access for women founders. Contact: support@ihubgujarat.in.",
+    "who_can_apply": "Women who want to turn an idea into a business.",
+    "states": [
+      "Gujarat"
+    ],
+    "women_focus": true,
+    "women_only": true,
+    "rural_focus": false,
+    "stages": [
+      "idea",
+      "validating",
+      "registered",
+      "running"
+    ],
+    "url": "https://ihubgujarat.in/westart",
+    "source_url": "https://ihubgujarat.in/westart",
+    "verified_on": "2026-12-29"
+  },
+  {
+    "id": "we-hub",
+    "name": "WE Hub",
+    "run_by": "Government of Telangana",
+    "offers": "Pre-incubation, incubation, acceleration and one-to-one support for women.",
+    "who_can_apply": "Women entrepreneurs. Each programme has its own conditions.",
+    "states": [
+      "Telangana"
+    ],
+    "women_focus": true,
+    "women_only": true,
+    "rural_focus": false,
+    "stages": [
+      "idea",
+      "validating",
+      "registered",
+      "running"
+    ],
+    "url": "https://wehub.telangana.gov.in/sie/",
+    "source_url": "https://wehub.telangana.gov.in/sie/",
+    "verified_on": "2026-12-29"
+  },
+  {
+    "id": "ksum",
+    "name": "Startup Mentor Collective",
+    "run_by": "Kerala Startup Mission",
+    "offers": "A directory of mentors in strategy, going to market and raising funds, with meeting requests.",
+    "who_can_apply": "Startups registered with Kerala Startup Mission.",
+    "states": [
+      "Kerala"
+    ],
+    "women_focus": false,
+    "women_only": false,
+    "rural_focus": false,
+    "stages": [
+      "validating",
+      "registered",
+      "running"
+    ],
+    "url": "https://mentors.startupmission.in/",
+    "source_url": "https://mentors.startupmission.in/?page=7",
+    "verified_on": "2026-12-29"
+  }
+]
