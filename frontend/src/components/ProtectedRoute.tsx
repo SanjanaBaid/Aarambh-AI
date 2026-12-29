@@ -1,8 +1,10 @@
+import { useTranslation } from "react-i18next"
 import { Navigate, Outlet } from "react-router-dom"
 import { useAuth } from "@/context/AuthContext"
 
 function Loading() {
-  return <div className="grid min-h-screen place-items-center text-muted-foreground">Loading…</div>
+  const { t } = useTranslation()
+  return <div className="grid min-h-screen place-items-center text-muted-foreground">{t("common.loadingDots")}</div>
 }
 
 export function PublicOnly() {

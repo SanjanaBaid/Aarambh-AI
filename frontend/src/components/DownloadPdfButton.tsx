@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next"
 import { useState } from "react"
 import { Download } from "lucide-react"
 import { Button } from "@/components/ui/button"
@@ -10,6 +11,7 @@ export default function DownloadPdfButton({
   kind: "research" | "finance" | "plan"
   id: number
 }) {
+  const { t } = useTranslation()
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState("")
 
@@ -19,7 +21,7 @@ export default function DownloadPdfButton({
     try {
       await api.downloadPdf(kind, id)
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Download failed")
+      setError(err instanceof Error ? err.message : t("pdf.failed"))
     } finally {
       setBusy(false)
     }
@@ -29,7 +31,7 @@ export default function DownloadPdfButton({
     <div className="flex flex-col items-end gap-1">
       <Button variant="outline" onClick={download} disabled={busy} className="gap-2">
         <Download className="h-4 w-4" />
-        {busy ? "Preparing PDF…" : "Download PDF"}
+        {busy ? t("pdf.preparing") : t("pdf.download")}
       </Button>
       {error && (
         <p role="alert" className="text-xs text-destructive">

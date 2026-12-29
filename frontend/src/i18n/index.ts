@@ -3,15 +3,13 @@ import { initReactI18next } from "react-i18next"
 import { en } from "./en"
 import { gu } from "./gu"
 import { hi } from "./hi"
+import { mr } from "./mr"
 
 export const LANGUAGES = [
   { code: "en", label: "English" },
   { code: "hi", label: "हिन्दी" },
   { code: "gu", label: "ગુજરાતી" },
   { code: "mr", label: "मराठी" },
-  { code: "bn", label: "বাংলা" },
-  { code: "ta", label: "தமிழ்" },
-  { code: "te", label: "తెలుగు" },
 ] as const
 
 const STORAGE_KEY = "aarambh-lang"
@@ -26,6 +24,7 @@ i18n.use(initReactI18next).init({
     en: { translation: en },
     hi: { translation: hi },
     gu: { translation: gu },
+    mr: { translation: mr },
   },
   lng: initialLanguage(),
   fallbackLng: "en",

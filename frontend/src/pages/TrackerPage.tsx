@@ -1,3 +1,6 @@
+import { useTranslation } from "react-i18next"
+import type { TFunction } from "i18next"
+import { dateLocale } from "@/lib/format"
 import { useEffect, useState, type FormEvent } from "react"
 import { Link } from "react-router-dom"
 import {
@@ -30,18 +33,6 @@ import SideBrand from "@/components/SideBrand"
 import { formatInr } from "@/lib/format"
 import { api, type TrackerInsight, type TrackerPoint, type TrackerSummary } from "@/services/api"
 
-const MILESTONE_LABELS: Record<string, string> = {
-  first_sale: "Your first sale",
-  first_profit: "First profitable month",
-  revenue_10k: "₹10,000 in sales in a month",
-  revenue_50k: "₹50,000 in sales in a month",
-  revenue_1l: "₹1 lakh in sales in a month",
-  units_100: "100 items sold in total",
-  units_500: "500 items sold in total",
-  growth_3: "Sales grew 3 months in a row",
-  profit_3: "Profit 3 months in a row",
-}
-
 const tooltipStyle = {
   background: "var(--card)",
   border: "1px solid var(--border)",
@@ -58,7 +49,7 @@ function currentMonthKey() {
 
 function monthLabel(key: string) {
   const [year, month] = key.split("-").map(Number)
-  return new Date(year, month - 1, 1).toLocaleDateString("en-IN", {
+  return new Date(year, month - 1, 1).toLocaleDateString(dateLocale(), {
     month: "short",
     year: "numeric",
   })
@@ -86,31 +77,36 @@ interface Change {
   up: boolean
 }
 
-function percentChange(percent: number | null, previous: string): Change | null {
+function percentChange(t: TFunction, percent: number | null, previous: string): Change | null {
   if (percent === null) return null
   return {
-    text: `${Math.abs(percent)}% ${percent >= 0 ? "more" : "less"} than ${monthLabel(previous)}`,
+    text: t(percent >= 0 ? "trackerPage.more" : "trackerPage.less", {
+      percent: Math.abs(percent),
+      month: monthLabel(previous),
+    }),
     up: percent >= 0,
   }
 }
 
-function profitChange(point: TrackerPoint, previous: string): Change | null {
+function profitChange(t: TFunction, point: TrackerPoint, previous: string): Change | null {
   if (point.profit_change === null) return null
   const percent =
     point.profit_change_percent !== null ? ` (${Math.abs(point.profit_change_percent)}%)` : ""
   return {
-    text: `${formatInr(Math.abs(point.profit_change))}${percent} ${
-      point.profit_change >= 0 ? "more" : "less"
-    } than ${monthLabel(previous)}`,
+    text: t(point.profit_change >= 0 ? "trackerPage.moreAmount" : "trackerPage.lessAmount", {
+      amount: `${formatInr(Math.abs(point.profit_change))}${percent}`,
+      month: monthLabel(previous),
+    }),
     up: point.profit_change >= 0,
   }
 }
 
 function ChangeLine({ change, previous }: { change: Change | null; previous: string }) {
+  const { t } = useTranslation()
   if (!change) {
     return (
       <p className="text-sm text-muted-foreground">
-        Nothing to compare with in {monthLabel(previous)}
+        {t("trackerPage.noCompare", { month: monthLabel(previous) })}
       </p>
     )
   }
@@ -126,6 +122,7 @@ function ChangeLine({ change, previous }: { change: Change | null; previous: str
 }
 
 export default function TrackerPage() {
+  const { t } = useTranslation()
   const [summary, setSummary] = useState<TrackerSummary | null>(null)
   const [loadError, setLoadError] = useState("")
   const [form, setForm] = useState(formFor(currentMonthKey(), null))
@@ -144,9 +141,9 @@ export default function TrackerPage() {
         setForm(formFor(currentMonthKey(), data))
       })
       .catch((err) =>
-        setLoadError(err instanceof Error ? err.message : "Could not load your tracker")
+        setLoadError(err instanceof Error ? err.message : t("trackerPage.loadFailed"))
       )
-  }, [])
+  }, [t])
 
   const setField = (key: keyof typeof form, value: string) =>
     setForm((f) => ({ ...f, [key]: value }))
@@ -163,22 +160,22 @@ export default function TrackerPage() {
     setSaved("")
 
     if (!form.month) {
-      setError("Choose a month.")
+      setError(t("trackerPage.chooseMonth"))
       return
     }
     if ([form.revenue, form.expenses, form.units].some((v) => v.trim() === "")) {
-      setError("Fill in all three numbers. Use 0 if there were none.")
+      setError(t("trackerPage.fillAll"))
       return
     }
     const revenue = Number(form.revenue)
     const expenses = Number(form.expenses)
     const units = Number(form.units)
     if ([revenue, expenses, units].some((n) => !Number.isFinite(n) || n < 0)) {
-      setError("Numbers cannot be negative.")
+      setError(t("trackerPage.negative"))
       return
     }
     if (!Number.isInteger(units)) {
-      setError("Items sold must be a whole number.")
+      setError(t("financePage.errors.whole"))
       return
     }
 
@@ -193,16 +190,16 @@ export default function TrackerPage() {
       })
       setSummary(await api.trackerSummary())
       setInsight(null)
-      setSaved(`Saved ${monthLabel(form.month)}`)
+      setSaved(form.month)
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Could not save this month")
+      setError(err instanceof Error ? err.message : t("trackerPage.saveFailed"))
     } finally {
       setSaving(false)
     }
   }
 
   const remove = async (month: string) => {
-    if (!window.confirm(`Delete the entry for ${monthLabel(month)}?`)) return
+    if (!window.confirm(t("trackerPage.confirmDelete", { month: monthLabel(month) }))) return
     try {
       await api.deleteTrackerRecord(month)
       const data = await api.trackerSummary()
@@ -211,7 +208,7 @@ export default function TrackerPage() {
       setSaved("")
       setForm(formFor(form.month, data))
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Could not delete this month")
+      setError(err instanceof Error ? err.message : t("trackerPage.deleteFailed"))
     }
   }
 
@@ -221,7 +218,7 @@ export default function TrackerPage() {
     try {
       setInsight(await api.trackerInsights())
     } catch (err) {
-      setInsightError(err instanceof Error ? err.message : "Could not get insights")
+      setInsightError(err instanceof Error ? err.message : t("trackerPage.insightFailed"))
     } finally {
       setInsightBusy(false)
     }
@@ -242,14 +239,13 @@ export default function TrackerPage() {
           to="/dashboard"
           className="inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground"
         >
-          <ArrowLeft className="h-4 w-4" /> Back to dashboard
+          <ArrowLeft className="h-4 w-4" /> {t("common.backDash")}
         </Link>
 
         <div>
-          <h1 className="text-3xl font-extrabold sm:text-4xl">Track your growth</h1>
+          <h1 className="text-3xl font-extrabold sm:text-4xl">{t("trackerPage.title")}</h1>
           <p className="mt-2 text-muted-foreground">
-            Add your results at the end of every month and see how you are doing compared with
-            last month.
+            {t("trackerPage.subtitle")}
           </p>
         </div>
 
@@ -261,13 +257,13 @@ export default function TrackerPage() {
 
         <Card>
           <CardHeader>
-            <CardTitle>{editing ? "Update this month" : "Add a month"}</CardTitle>
+            <CardTitle>{editing ? t("trackerPage.update") : t("trackerPage.add")}</CardTitle>
           </CardHeader>
           <CardContent>
             <form onSubmit={submit} className="space-y-5">
               <div className="grid gap-5 sm:grid-cols-2">
                 <div className="space-y-1">
-                  <Label htmlFor="month">Month</Label>
+                  <Label htmlFor="month">{t("trackerPage.month")}</Label>
                   <Input
                     id="month"
                     type="month"
@@ -277,12 +273,12 @@ export default function TrackerPage() {
                   />
                   {editing && (
                     <p className="text-xs text-muted-foreground">
-                      You already added this month. Saving will update it.
+                      {t("trackerPage.already")}
                     </p>
                   )}
                 </div>
                 <div className="space-y-1">
-                  <Label htmlFor="revenue">Money you received from sales (₹)</Label>
+                  <Label htmlFor="revenue">{t("trackerPage.revenue")}</Label>
                   <Input
                     id="revenue"
                     type="number"
@@ -294,7 +290,7 @@ export default function TrackerPage() {
                   />
                 </div>
                 <div className="space-y-1">
-                  <Label htmlFor="expenses">Money you spent on the business (₹)</Label>
+                  <Label htmlFor="expenses">{t("trackerPage.expenses")}</Label>
                   <Input
                     id="expenses"
                     type="number"
@@ -305,11 +301,11 @@ export default function TrackerPage() {
                     onChange={(e) => setField("expenses", e.target.value)}
                   />
                   <p className="text-xs text-muted-foreground">
-                    Ingredients, rent, transport, salaries, everything.
+                    {t("trackerPage.expensesHelp")}
                   </p>
                 </div>
                 <div className="space-y-1">
-                  <Label htmlFor="units">Items sold</Label>
+                  <Label htmlFor="units">{t("trackerPage.sold")}</Label>
                   <Input
                     id="units"
                     type="number"
@@ -321,13 +317,13 @@ export default function TrackerPage() {
                   />
                 </div>
                 <div className="space-y-1 sm:col-span-2">
-                  <Label htmlFor="notes">Note (optional)</Label>
+                  <Label htmlFor="notes">{t("trackerPage.note")}</Label>
                   <Input
                     id="notes"
                     maxLength={300}
                     value={form.notes}
                     onChange={(e) => setField("notes", e.target.value)}
-                    placeholder="e.g. Diwali orders, shop closed for a week"
+                    placeholder={t("trackerPage.notePlaceholder")}
                   />
                 </div>
               </div>
@@ -336,9 +332,17 @@ export default function TrackerPage() {
                   {error}
                 </p>
               )}
-              {saved && <p className="text-sm font-medium">{saved}</p>}
+              {saved && (
+                <p className="text-sm font-medium">
+                  {t("trackerPage.savedMonth", { month: monthLabel(saved) })}
+                </p>
+              )}
               <Button type="submit" size="lg" disabled={saving}>
-                {saving ? "Saving…" : editing ? "Update month" : "Save month"}
+                {saving
+                  ? t("common.saving")
+                  : editing
+                    ? t("trackerPage.updateMonth")
+                    : t("trackerPage.saveMonth")}
               </Button>
             </form>
           </CardContent>
@@ -347,7 +351,7 @@ export default function TrackerPage() {
         {summary && latest === null && (
           <Card>
             <CardContent className="pt-6 text-muted-foreground">
-              Add your first month above. After two months you will see how you are growing.
+              {t("trackerPage.first")}
             </CardContent>
           </Card>
         )}
@@ -358,7 +362,7 @@ export default function TrackerPage() {
               <Card>
                 <CardHeader>
                   <CardTitle className="text-sm font-medium text-muted-foreground">
-                    Profit in {monthLabel(latest.month)}
+                    {t("trackerPage.profitIn", { month: monthLabel(latest.month) })}
                   </CardTitle>
                 </CardHeader>
                 <CardContent className="space-y-1">
@@ -367,19 +371,19 @@ export default function TrackerPage() {
                   >
                     {formatInr(latest.profit)}
                   </div>
-                  <ChangeLine change={profitChange(latest, previous)} previous={previous} />
+                  <ChangeLine change={profitChange(t, latest, previous)} previous={previous} />
                 </CardContent>
               </Card>
               <Card>
                 <CardHeader>
                   <CardTitle className="text-sm font-medium text-muted-foreground">
-                    Sales in {monthLabel(latest.month)}
+                    {t("trackerPage.salesIn", { month: monthLabel(latest.month) })}
                   </CardTitle>
                 </CardHeader>
                 <CardContent className="space-y-1">
                   <div className="text-3xl font-bold">{formatInr(latest.revenue)}</div>
                   <ChangeLine
-                    change={percentChange(latest.revenue_change_percent, previous)}
+                    change={percentChange(t, latest.revenue_change_percent, previous)}
                     previous={previous}
                   />
                 </CardContent>
@@ -387,13 +391,13 @@ export default function TrackerPage() {
               <Card>
                 <CardHeader>
                   <CardTitle className="text-sm font-medium text-muted-foreground">
-                    Items sold in {monthLabel(latest.month)}
+                    {t("trackerPage.soldIn", { month: monthLabel(latest.month) })}
                   </CardTitle>
                 </CardHeader>
                 <CardContent className="space-y-1">
                   <div className="text-3xl font-bold">{latest.units_sold}</div>
                   <ChangeLine
-                    change={percentChange(latest.units_change_percent, previous)}
+                    change={percentChange(t, latest.units_change_percent, previous)}
                     previous={previous}
                   />
                 </CardContent>
@@ -403,40 +407,40 @@ export default function TrackerPage() {
             <section className="grid gap-4 sm:grid-cols-3">
               <Card>
                 <CardContent className="pt-6">
-                  <div className="text-sm text-muted-foreground">Total profit so far</div>
+                  <div className="text-sm text-muted-foreground">{t("trackerPage.totalProfit")}</div>
                   <div
                     className={`text-2xl font-bold ${summary.total_profit < 0 ? "text-destructive" : ""}`}
                   >
                     {formatInr(summary.total_profit)}
                   </div>
                   <div className="text-xs text-muted-foreground">
-                    over {summary.months_recorded} month{summary.months_recorded === 1 ? "" : "s"}
+                    {t("trackerPage.overMonths", { count: summary.months_recorded })}
                   </div>
                 </CardContent>
               </Card>
               <Card>
                 <CardContent className="pt-6">
-                  <div className="text-sm text-muted-foreground">Best month</div>
+                  <div className="text-sm text-muted-foreground">{t("trackerPage.best")}</div>
                   <div className="text-2xl font-bold">
-                    {summary.best_month ? monthLabel(summary.best_month) : "None yet"}
+                    {summary.best_month ? monthLabel(summary.best_month) : t("trackerPage.noneYet")}
                   </div>
-                  <div className="text-xs text-muted-foreground">by profit</div>
+                  <div className="text-xs text-muted-foreground">{t("trackerPage.byProfit")}</div>
                 </CardContent>
               </Card>
               <Card>
                 <CardContent className="pt-6">
-                  <div className="text-sm text-muted-foreground">Profit margin this month</div>
+                  <div className="text-sm text-muted-foreground">{t("trackerPage.margin")}</div>
                   <div className="text-2xl font-bold">
                     {latest.margin_percent !== null ? `${latest.margin_percent}%` : "-"}
                   </div>
-                  <div className="text-xs text-muted-foreground">of every ₹100 you sell</div>
+                  <div className="text-xs text-muted-foreground">{t("trackerPage.ofHundred")}</div>
                 </CardContent>
               </Card>
             </section>
 
             <Card className="border-2 border-primary">
               <CardHeader>
-                <CardTitle>Advice for next month</CardTitle>
+                <CardTitle>{t("trackerPage.advice")}</CardTitle>
               </CardHeader>
               <CardContent className="space-y-4">
                 {!insight && (
@@ -447,7 +451,7 @@ export default function TrackerPage() {
                     className="gap-2"
                   >
                     <Sparkles className="h-4 w-4" />
-                    {insightBusy ? "Reading your numbers…" : "Explain my results"}
+                    {insightBusy ? t("trackerPage.reading") : t("trackerPage.explain")}
                   </Button>
                 )}
                 {insightError && (
@@ -475,7 +479,7 @@ export default function TrackerPage() {
 
             <Card>
               <CardHeader>
-                <CardTitle>Sales, spending and profit</CardTitle>
+                <CardTitle>{t("trackerPage.chartMoney")}</CardTitle>
               </CardHeader>
               <CardContent className="h-80">
                 <ResponsiveContainer width="100%" height="100%">
@@ -495,7 +499,7 @@ export default function TrackerPage() {
                     <Line
                       type="monotone"
                       dataKey="revenue"
-                      name="Sales"
+                      name={t("trackerPage.sales")}
                       stroke="var(--chart-1)"
                       strokeWidth={3}
                       dot={{ r: 4 }}
@@ -503,7 +507,7 @@ export default function TrackerPage() {
                     <Line
                       type="monotone"
                       dataKey="expenses"
-                      name="Spent"
+                      name={t("trackerPage.spent")}
                       stroke="var(--chart-2)"
                       strokeWidth={3}
                       dot={{ r: 4 }}
@@ -511,7 +515,7 @@ export default function TrackerPage() {
                     <Line
                       type="monotone"
                       dataKey="profit"
-                      name="Profit"
+                      name={t("trackerPage.profit")}
                       stroke="var(--chart-3)"
                       strokeWidth={3}
                       dot={{ r: 4 }}
@@ -523,7 +527,7 @@ export default function TrackerPage() {
 
             <Card>
               <CardHeader>
-                <CardTitle>Items sold each month</CardTitle>
+                <CardTitle>{t("trackerPage.chartItems")}</CardTitle>
               </CardHeader>
               <CardContent className="h-72">
                 <ResponsiveContainer width="100%" height="100%">
@@ -533,7 +537,7 @@ export default function TrackerPage() {
                     <YAxis width={50} tick={{ fill: "var(--muted-foreground)" }} />
                     <Tooltip
                       contentStyle={tooltipStyle}
-                      formatter={(v) => [String(v), "Items sold"]}
+                      formatter={(v) => [String(v), t("trackerPage.sold")]}
                     />
                     <Bar dataKey="units_sold" fill="var(--primary)" radius={[6, 6, 0, 0]} />
                   </BarChart>
@@ -543,7 +547,7 @@ export default function TrackerPage() {
 
             <Card>
               <CardHeader>
-                <CardTitle>Milestones</CardTitle>
+                <CardTitle>{t("trackerPage.milestonesTitle")}</CardTitle>
               </CardHeader>
               <CardContent className="grid gap-3 sm:grid-cols-2">
                 {summary.milestones.map((m) => (
@@ -559,9 +563,11 @@ export default function TrackerPage() {
                       <Target className="h-5 w-5 shrink-0" />
                     )}
                     <div>
-                      <div className="font-medium">{MILESTONE_LABELS[m.key] ?? m.key}</div>
+                      <div className="font-medium">{t(`trackerPage.milestones.${m.key}`, { defaultValue: m.key })}</div>
                       {m.achieved && m.month && (
-                        <div className="text-xs">Reached in {monthLabel(m.month)}</div>
+                        <div className="text-xs">
+                          {t("trackerPage.reached", { month: monthLabel(m.month) })}
+                        </div>
                       )}
                     </div>
                   </div>
@@ -571,18 +577,18 @@ export default function TrackerPage() {
 
             <Card>
               <CardHeader>
-                <CardTitle>Your months</CardTitle>
+                <CardTitle>{t("trackerPage.months")}</CardTitle>
               </CardHeader>
               <CardContent className="overflow-x-auto">
                 <table className="w-full min-w-[640px] text-left text-sm">
                   <thead className="text-muted-foreground">
                     <tr>
-                      <th className="py-2 pr-4">Month</th>
-                      <th className="py-2 pr-4">Sales</th>
-                      <th className="py-2 pr-4">Spent</th>
-                      <th className="py-2 pr-4">Profit</th>
-                      <th className="py-2 pr-4">Items</th>
-                      <th className="py-2 pr-4">Note</th>
+                      <th className="py-2 pr-4">{t("trackerPage.month")}</th>
+                      <th className="py-2 pr-4">{t("trackerPage.sales")}</th>
+                      <th className="py-2 pr-4">{t("trackerPage.spent")}</th>
+                      <th className="py-2 pr-4">{t("trackerPage.profit")}</th>
+                      <th className="py-2 pr-4">{t("trackerPage.itemsShort")}</th>
+                      <th className="py-2 pr-4">{t("trackerPage.noteShort")}</th>
                       <th className="py-2" />
                     </tr>
                   </thead>
@@ -603,7 +609,7 @@ export default function TrackerPage() {
                           <Button
                             variant="ghost"
                             size="icon"
-                            aria-label={`Delete ${monthLabel(p.month)}`}
+                            aria-label={t("trackerPage.deleteAria", { month: monthLabel(p.month) })}
                             onClick={() => remove(p.month)}
                           >
                             <Trash2 className="h-4 w-4" />

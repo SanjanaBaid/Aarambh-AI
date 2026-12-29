@@ -211,7 +211,7 @@ export default function LoginPage() {
             <label className="lm-toggle">
               <input type="checkbox" checked={showPassword} onChange={(e) => setShowPassword(e.target.checked)} />
               <span className="lm-switch" />
-              {t("auth.showPassword", "Show password")}
+              {t("auth.showPassword")}
             </label>
 
             {error && (

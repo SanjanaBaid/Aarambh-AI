@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next"
 import { useEffect, useState, type FormEvent } from "react"
 import { Link } from "react-router-dom"
 import { ArrowLeft, Sparkles } from "lucide-react"
@@ -16,13 +17,14 @@ const severityStyle: Record<Flaw["severity"], string> = {
   low: "border-border bg-muted text-muted-foreground",
 }
 
-function scoreLabel(score: number) {
-  if (score >= 70) return "Promising"
-  if (score >= 45) return "Needs work"
-  return "Risky"
+function scoreKey(score: number) {
+  if (score >= 70) return "researchPage.promising" as const
+  if (score >= 45) return "researchPage.needsWork" as const
+  return "researchPage.risky" as const
 }
 
 export default function ResearchPage() {
+  const { t } = useTranslation()
   const { user } = useAuth()
   const [idea, setIdea] = useState(user?.profile?.business_idea ?? "")
   const [report, setReport] = useState<ResearchReport | null>(null)
@@ -42,14 +44,14 @@ export default function ResearchPage() {
     e.preventDefault()
     setError("")
     if (idea.trim().length < 10) {
-      setError("Describe your idea in a few more words.")
+      setError(t("researchPage.short"))
       return
     }
     setLoading(true)
     try {
       setReport(await api.validateIdea(idea.trim()))
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Could not analyse your idea")
+      setError(err instanceof Error ? err.message : t("researchPage.failed"))
     } finally {
       setLoading(false)
     }
@@ -66,13 +68,13 @@ export default function ResearchPage() {
           to="/dashboard"
           className="inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground"
         >
-          <ArrowLeft className="h-4 w-4" /> Back to dashboard
+          <ArrowLeft className="h-4 w-4" /> {t("common.backDash")}
         </Link>
 
         <div>
-          <h1 className="text-3xl font-extrabold sm:text-4xl">Pressure-test your idea</h1>
+          <h1 className="text-3xl font-extrabold sm:text-4xl">{t("researchPage.title")}</h1>
           <p className="mt-2 text-muted-foreground">
-            Find the weak spots before you spend any money.
+            {t("researchPage.subtitle")}
           </p>
         </div>
 
@@ -80,7 +82,7 @@ export default function ResearchPage() {
           <CardContent className="pt-6">
             <form onSubmit={submit} className="space-y-4">
               <label htmlFor="idea" className="font-medium">
-                What do you want to build or sell?
+                {t("researchPage.idea")}
               </label>
               <textarea
                 id="idea"
@@ -88,7 +90,7 @@ export default function ResearchPage() {
                 onChange={(e) => setIdea(e.target.value)}
                 rows={4}
                 maxLength={2000}
-                placeholder="e.g. Home-made pickles sold to nearby colleges and offices"
+                placeholder={t("researchPage.placeholder")}
                 className="w-full rounded-lg border border-input bg-transparent p-3 text-base outline-none focus-visible:ring-2 focus-visible:ring-ring"
               />
               {error && (
@@ -98,11 +100,11 @@ export default function ResearchPage() {
               )}
               <Button type="submit" size="lg" disabled={loading} className="gap-2">
                 <Sparkles className="h-5 w-5" />
-                {loading ? "Analysing your market…" : "Pressure-test my idea"}
+                {loading ? t("researchPage.analysing") : t("researchPage.button")}
               </Button>
               {loading && (
                 <p className="text-sm text-muted-foreground">
-                  This takes around 20 seconds. Please keep this page open.
+                  {t("researchPage.wait")}
                 </p>
               )}
             </form>
@@ -118,14 +120,14 @@ export default function ResearchPage() {
               <CardContent className="space-y-4 pt-6">
                 <div className="flex items-end justify-between gap-4">
                   <div>
-                    <div className="text-sm text-muted-foreground">Viability score</div>
+                    <div className="text-sm text-muted-foreground">{t("researchPage.score")}</div>
                     <div className="text-5xl font-extrabold">
                       {r.viability_score}
                       <span className="text-xl text-muted-foreground">/100</span>
                     </div>
                   </div>
                   <div className="rounded-full border-2 border-primary px-4 py-1 font-semibold">
-                    {scoreLabel(r.viability_score)}
+                    {t(scoreKey(r.viability_score))}
                   </div>
                 </div>
                 <div className="h-3 overflow-hidden rounded-full bg-muted">
@@ -141,9 +143,9 @@ export default function ResearchPage() {
 
             <section className="grid gap-4 sm:grid-cols-3">
               {[
-                { label: "TAM", note: "Everyone who could buy", value: r.market_size.tam_inr },
-                { label: "SAM", note: "People you can reach", value: r.market_size.sam_inr },
-                { label: "SOM", note: "What you can win in year 1", value: r.market_size.som_inr },
+                { label: "TAM", note: t("researchPage.tam"), value: r.market_size.tam_inr },
+                { label: "SAM", note: t("researchPage.sam"), value: r.market_size.sam_inr },
+                { label: "SOM", note: t("researchPage.som"), value: r.market_size.som_inr },
               ].map((m) => (
                 <Card key={m.label}>
                   <CardHeader>
@@ -151,50 +153,42 @@ export default function ResearchPage() {
                       {m.label} · {m.note}
                     </CardTitle>
                   </CardHeader>
-                  <CardContent className="text-2xl font-bold">{formatInr(m.value)} / year</CardContent>
+                  <CardContent className="text-2xl font-bold">{formatInr(m.value)} {t("researchPage.perYear")}</CardContent>
                 </Card>
               ))}
             </section>
 
             <Card>
               <CardHeader>
-                <CardTitle>How we estimated this</CardTitle>
+                <CardTitle>{t("researchPage.how")}</CardTitle>
               </CardHeader>
               <CardContent className="space-y-2 text-muted-foreground">
                 <p>
-                  <span className="font-medium text-foreground">
-                    {Math.round(r.assumptions.target_population).toLocaleString("en-IN")}
-                  </span>{" "}
-                  possible customers: {r.assumptions.population_basis}
+                  {t("researchPage.population", {
+                    count: Math.round(r.assumptions.target_population).toLocaleString("en-IN"),
+                    basis: r.assumptions.population_basis,
+                  })}
                 </p>
                 <p>
-                  Each spends about{" "}
-                  <span className="font-medium text-foreground">
-                    {formatInr(r.assumptions.annual_spend_per_customer_inr)}
-                  </span>{" "}
-                  a year.
+                  {t("researchPage.spend", {
+                    amount: formatInr(r.assumptions.annual_spend_per_customer_inr),
+                  })}
                 </p>
                 <p>
-                  You can reach{" "}
-                  <span className="font-medium text-foreground">
-                    {r.assumptions.serviceable_share_percent}%
-                  </span>{" "}
-                  of them and win{" "}
-                  <span className="font-medium text-foreground">
-                    {r.assumptions.obtainable_share_percent}%
-                  </span>{" "}
-                  of those in the first year.
+                  {t("researchPage.share", {
+                    reach: r.assumptions.serviceable_share_percent,
+                    win: r.assumptions.obtainable_share_percent,
+                  })}
                 </p>
                 <p className="pt-2 text-sm">
-                  These are AI estimates, not verified market data. Check them by speaking to
-                  real customers before you spend money.
+                  {t("researchPage.estimates")}
                 </p>
               </CardContent>
             </Card>
 
             <Card>
               <CardHeader>
-                <CardTitle>Things that could sink this idea</CardTitle>
+                <CardTitle>{t("researchPage.flaws")}</CardTitle>
               </CardHeader>
               <CardContent className="space-y-3">
                 {r.flaws.map((f) => (
@@ -204,7 +198,7 @@ export default function ResearchPage() {
                       <span
                         className={`rounded-full border px-2 py-0.5 text-xs font-medium uppercase ${severityStyle[f.severity]}`}
                       >
-                        {f.severity}
+                        {t(`severity.${f.severity}`)}
                       </span>
                     </div>
                     <p className="mt-1 text-muted-foreground">{f.detail}</p>
@@ -215,7 +209,7 @@ export default function ResearchPage() {
 
             <Card>
               <CardHeader>
-                <CardTitle>Who you are up against</CardTitle>
+                <CardTitle>{t("researchPage.competitors")}</CardTitle>
               </CardHeader>
               <CardContent className="grid gap-3 sm:grid-cols-2">
                 {r.competitors.map((c) => (
@@ -223,10 +217,10 @@ export default function ResearchPage() {
                     <div className="font-semibold">{c.name}</div>
                     <div className="text-sm text-muted-foreground">{c.type}</div>
                     <p className="mt-2 text-sm">
-                      <span className="font-medium">Strong at:</span> {c.strength}
+                      <span className="font-medium">{t("researchPage.strong")}:</span> {c.strength}
                     </p>
                     <p className="text-sm">
-                      <span className="font-medium">Weak at:</span> {c.weakness}
+                      <span className="font-medium">{t("researchPage.weak")}:</span> {c.weakness}
                     </p>
                   </div>
                 ))}
@@ -236,7 +230,7 @@ export default function ResearchPage() {
             <section className="grid gap-4 sm:grid-cols-2">
               <Card>
                 <CardHeader>
-                  <CardTitle>Your customers</CardTitle>
+                  <CardTitle>{t("researchPage.customers")}</CardTitle>
                 </CardHeader>
                 <CardContent>
                   <ul className="list-disc space-y-1 pl-5 text-muted-foreground">
@@ -248,7 +242,7 @@ export default function ResearchPage() {
               </Card>
               <Card>
                 <CardHeader>
-                  <CardTitle>Gaps you can fill</CardTitle>
+                  <CardTitle>{t("researchPage.gaps")}</CardTitle>
                 </CardHeader>
                 <CardContent>
                   <ul className="list-disc space-y-1 pl-5 text-muted-foreground">
@@ -262,7 +256,7 @@ export default function ResearchPage() {
 
             <Card className="border-2 border-primary">
               <CardHeader>
-                <CardTitle>Tomorrow morning, do this</CardTitle>
+                <CardTitle>{t("researchPage.next")}</CardTitle>
               </CardHeader>
               <CardContent>
                 <ol className="space-y-3">

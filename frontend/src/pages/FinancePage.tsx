@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next"
 import { useEffect, useState, type FormEvent } from "react"
 import { Link } from "react-router-dom"
 import { ArrowLeft, Calculator } from "lucide-react"
@@ -40,16 +41,16 @@ type FieldKey =
   | "units"
   | "growth"
 
-const FIELDS: { key: FieldKey; label: string; help: string; kind: "text" | "number" }[] = [
-  { key: "name", label: "What do you sell?", help: "Optional. For example: pickles, tiffin, tailoring.", kind: "text" },
-  { key: "price", label: "Selling price of one item (₹)", help: "What a customer pays you for one item.", kind: "number" },
-  { key: "variableCost", label: "Cost of making or buying one item (₹)", help: "Ingredients, packaging, delivery. For ONE item only.", kind: "number" },
-  { key: "fixedCosts", label: "Monthly costs that do not change (₹)", help: "Rent, electricity, a helper's salary, phone bill. Do not include your own pay here.", kind: "number" },
-  { key: "ownerPay", label: "What you want to take home each month (₹)", help: "Your own pay. Use 0 if you are not paying yourself yet.", kind: "number" },
-  { key: "investment", label: "One-time setup cost (₹)", help: "Equipment, deposit, first stock. Use 0 if none.", kind: "number" },
-  { key: "cash", label: "Money you have right now (₹)", help: "Savings or loan money you can put into the business.", kind: "number" },
-  { key: "units", label: "Items you expect to sell in the first month", help: "Be honest. A lower number is safer.", kind: "number" },
-  { key: "growth", label: "Expected growth each month (%)", help: "Use 0 if you are not sure.", kind: "number" },
+const FIELDS: { key: FieldKey; kind: "text" | "number" }[] = [
+  { key: "name", kind: "text" },
+  { key: "price", kind: "number" },
+  { key: "variableCost", kind: "number" },
+  { key: "fixedCosts", kind: "number" },
+  { key: "ownerPay", kind: "number" },
+  { key: "investment", kind: "number" },
+  { key: "cash", kind: "number" },
+  { key: "units", kind: "number" },
+  { key: "growth", kind: "number" },
 ]
 
 const EMPTY: Record<FieldKey, string> = {
@@ -84,10 +85,6 @@ function toValues(i: FinancialInputs): Record<FieldKey, string> {
   }
 }
 
-function monthOrNever(month: number | null, months: number) {
-  return month === null ? `Not in ${months} months` : `Month ${month}`
-}
-
 const tooltipStyle = {
   background: "var(--card)",
   border: "1px solid var(--border)",
@@ -96,6 +93,7 @@ const tooltipStyle = {
 }
 
 export default function FinancePage() {
+  const { t } = useTranslation()
   const [values, setValues] = useState(EMPTY)
   const [plan, setPlan] = useState<FinancialPlan | null>(null)
   const [loading, setLoading] = useState(false)
@@ -112,6 +110,27 @@ export default function FinancePage() {
       })
       .catch(() => undefined)
   }, [])
+
+  const monthOrNever = (month: number | null, months: number) =>
+    month === null ? t("financePage.notIn", { months }) : t("financePage.monthN", { n: month })
+
+  const warningText = (w: FinancialWarning) => {
+    if (!plan) return w.message
+    const { unit_economics: unit, summary, cautious, projection } = plan.result
+    const runsOut =
+      w.code === "fragile_without_growth" && cautious
+        ? cautious.summary.cash_runs_out_month
+        : summary.cash_runs_out_month
+    return t(`financePage.warn.${w.code}`, {
+      defaultValue: w.message,
+      amt: formatInr(Math.abs(summary.opening_cash)),
+      m: runsOut,
+      units: plan.inputs.units_month_1.toLocaleString("en-IN"),
+      be: (unit.break_even_units ?? 0).toLocaleString("en-IN"),
+      n: projection.length,
+      pct: unit.margin_percent.toFixed(0),
+    })
+  }
 
   const set = (key: FieldKey, value: string) => setValues((v) => ({ ...v, [key]: value }))
 
@@ -131,23 +150,23 @@ export default function FinancePage() {
 
     const all = [price, variableCost, fixedCosts, ownerPay, investment, cash, units, growth]
     if (all.some((n) => !Number.isFinite(n))) {
-      setError("Please enter numbers only.")
+      setError(t("financePage.errors.numbers"))
       return
     }
     if (price <= 0) {
-      setError("The selling price must be more than 0.")
+      setError(t("financePage.errors.price"))
       return
     }
     if ([variableCost, fixedCosts, ownerPay, investment, cash, units].some((n) => n < 0)) {
-      setError("Costs and quantities cannot be negative.")
+      setError(t("financePage.errors.negative"))
       return
     }
     if (!Number.isInteger(units)) {
-      setError("Items sold must be a whole number.")
+      setError(t("financePage.errors.whole"))
       return
     }
     if (growth < -50 || growth > 50) {
-      setError("Monthly growth must be between -50 and 50.")
+      setError(t("financePage.errors.growth"))
       return
     }
 
@@ -168,7 +187,7 @@ export default function FinancePage() {
         })
       )
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Could not run the numbers")
+      setError(err instanceof Error ? err.message : t("financePage.errors.failed"))
     } finally {
       setLoading(false)
     }
@@ -196,13 +215,13 @@ export default function FinancePage() {
           to="/dashboard"
           className="inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground"
         >
-          <ArrowLeft className="h-4 w-4" /> Back to dashboard
+          <ArrowLeft className="h-4 w-4" /> {t("common.backDash")}
         </Link>
 
         <div>
-          <h1 className="text-3xl font-extrabold sm:text-4xl">Run your numbers</h1>
+          <h1 className="text-3xl font-extrabold sm:text-4xl">{t("financePage.title")}</h1>
           <p className="mt-2 text-muted-foreground">
-            See your profit, break-even point and cash for the next 12 months.
+            {t("financePage.subtitle")}
           </p>
         </div>
 
@@ -212,7 +231,7 @@ export default function FinancePage() {
               <div className="grid gap-5 sm:grid-cols-2">
                 {FIELDS.map((f) => (
                   <div key={f.key} className="space-y-1">
-                    <Label htmlFor={f.key}>{f.label}</Label>
+                    <Label htmlFor={f.key}>{t(`financePage.fields.${f.key}`)}</Label>
                     <Input
                       id={f.key}
                       type={f.kind}
@@ -221,7 +240,7 @@ export default function FinancePage() {
                       value={values[f.key]}
                       onChange={(e) => set(f.key, e.target.value)}
                     />
-                    <p className="text-xs text-muted-foreground">{f.help}</p>
+                    <p className="text-xs text-muted-foreground">{t(`financePage.help.${f.key}`)}</p>
                   </div>
                 ))}
               </div>
@@ -232,7 +251,7 @@ export default function FinancePage() {
               )}
               <Button type="submit" size="lg" disabled={loading} className="gap-2">
                 <Calculator className="h-5 w-5" />
-                {loading ? "Working it out…" : "Calculate"}
+                {loading ? t("financePage.working") : t("financePage.calculate")}
               </Button>
             </form>
           </CardContent>
@@ -248,13 +267,13 @@ export default function FinancePage() {
               <Card>
                 <CardHeader>
                   <CardTitle className="text-sm font-medium text-muted-foreground">
-                    You earn on every item
+                    {t("financePage.earnEach")}
                   </CardTitle>
                 </CardHeader>
                 <CardContent>
                   <div className="text-3xl font-bold">{formatInr(ue.contribution_per_unit)}</div>
                   <div className="text-sm text-muted-foreground">
-                    {ue.margin_percent}% of the selling price
+                    {t("financePage.ofPrice", { percent: ue.margin_percent })}
                   </div>
                 </CardContent>
               </Card>
@@ -262,58 +281,60 @@ export default function FinancePage() {
                 <CardHeader>
                   <CardTitle className="text-sm font-medium text-muted-foreground">
                     {ue.break_even_units_without_pay !== null
-                      ? "To cover costs and your own pay, sell each month"
-                      : "To cover your costs, sell each month"}
+                      ? t("financePage.coverWithPay")
+                      : t("financePage.cover")}
                   </CardTitle>
                 </CardHeader>
                 <CardContent>
                   {ue.break_even_units !== null && ue.break_even_revenue !== null ? (
                     <>
-                      <div className="text-3xl font-bold">{ue.break_even_units} items</div>
+                      <div className="text-3xl font-bold">{t("financePage.items", { count: ue.break_even_units })}</div>
                       <div className="text-sm text-muted-foreground">
-                        That is {formatInr(ue.break_even_revenue)} of sales
+                        {t("financePage.sales", { amount: formatInr(ue.break_even_revenue) })}
                       </div>
                       {ue.break_even_units_without_pay !== null && (
                         <div className="mt-1 text-sm text-muted-foreground">
-                          Your costs alone need {ue.break_even_units_without_pay} items.
+                          {t("financePage.costsAlone", { count: ue.break_even_units_without_pay })}
                         </div>
                       )}
                     </>
                   ) : (
-                    <div className="text-xl font-bold">Not possible at this price</div>
+                    <div className="text-xl font-bold">{t("financePage.notPossible")}</div>
                   )}
                 </CardContent>
               </Card>
               <Card>
                 <CardHeader>
                   <CardTitle className="text-sm font-medium text-muted-foreground">
-                    Cash after setup
+                    {t("financePage.cashAfter")}
                   </CardTitle>
                 </CardHeader>
                 <CardContent>
                   <div className="text-3xl font-bold">{formatInr(sm.opening_cash)}</div>
                   <div className="text-sm text-muted-foreground">
-                    Lowest point: {formatInr(sm.lowest_cash)}
-                    {sm.lowest_cash_month > 0 ? ` in month ${sm.lowest_cash_month}` : " at launch"}
+                    {sm.lowest_cash_month > 0
+                      ? t("financePage.lowest", {
+                          amount: formatInr(sm.lowest_cash),
+                          month: sm.lowest_cash_month,
+                        })
+                      : t("financePage.lowestLaunch", { amount: formatInr(sm.lowest_cash) })}
                   </div>
                 </CardContent>
               </Card>
               <Card>
                 <CardHeader>
                   <CardTitle className="text-sm font-medium text-muted-foreground">
-                    Setup cost earned back
+                    {t("financePage.payback")}
                   </CardTitle>
                 </CardHeader>
                 <CardContent>
                   <div className="text-3xl font-bold">
                     {plan.inputs.initial_investment <= 0
-                      ? "No setup cost"
-                      : sm.payback_month !== null
-                        ? `Month ${sm.payback_month}`
-                        : "Not in 12 months"}
+                      ? t("financePage.noSetup")
+                      : monthOrNever(sm.payback_month, months)}
                   </div>
                   <div className="text-sm text-muted-foreground">
-                    Profit over 12 months: {formatInr(sm.total_profit)}
+                    {t("financePage.profit12", { amount: formatInr(sm.total_profit) })}
                   </div>
                 </CardContent>
               </Card>
@@ -322,7 +343,7 @@ export default function FinancePage() {
             {r.warnings.length > 0 && (
               <Card>
                 <CardHeader>
-                  <CardTitle>Watch out for</CardTitle>
+                  <CardTitle>{t("financePage.watch")}</CardTitle>
                 </CardHeader>
                 <CardContent className="space-y-3">
                   {r.warnings.map((w) => (
@@ -330,8 +351,8 @@ export default function FinancePage() {
                       key={w.code}
                       className={`flex items-start justify-between gap-3 rounded-xl border-2 p-4 ${severityStyle[w.severity]}`}
                     >
-                      <p className="text-foreground">{w.message}</p>
-                      <span className="shrink-0 text-xs font-medium uppercase">{w.severity}</span>
+                      <p className="text-foreground">{warningText(w)}</p>
+                      <span className="shrink-0 text-xs font-medium uppercase">{t(`severity.${w.severity}`)}</span>
                     </div>
                   ))}
                 </CardContent>
@@ -341,7 +362,7 @@ export default function FinancePage() {
             {plan.advice && (
               <Card className="border-2 border-primary">
                 <CardHeader>
-                  <CardTitle>What this means for you</CardTitle>
+                  <CardTitle>{t("financePage.meaning")}</CardTitle>
                 </CardHeader>
                 <CardContent className="space-y-4">
                   <p className="whitespace-pre-wrap">{plan.advice.explanation}</p>
@@ -362,7 +383,7 @@ export default function FinancePage() {
             {flat ? (
               <Card>
                 <CardHeader>
-                  <CardTitle>If sales stay flat</CardTitle>
+                  <CardTitle>{t("financePage.flatTitle")}</CardTitle>
                 </CardHeader>
                 <CardContent className="space-y-4">
                   <p
@@ -373,33 +394,33 @@ export default function FinancePage() {
                     }
                   >
                     {flat.summary.cash_runs_out_month !== null
-                      ? `If your sales do not grow, your cash runs out in month ${flat.summary.cash_runs_out_month}.`
+                      ? t("financePage.flatRunsOut", { month: flat.summary.cash_runs_out_month })
                       : flat.summary.total_profit < 0
-                        ? "If your sales do not grow, you lose money over the year."
-                        : "Your plan still makes a profit if sales stay flat."}
+                        ? t("financePage.flatLoss")
+                        : t("financePage.flatOk")}
                   </p>
                   <div className="overflow-x-auto">
                     <table className="w-full min-w-[420px] text-left text-sm">
                       <thead className="text-muted-foreground">
                         <tr>
                           <th className="py-2 pr-4" />
-                          <th className="py-2 pr-4">Your plan</th>
-                          <th className="py-2">If sales stay flat</th>
+                          <th className="py-2 pr-4">{t("financePage.yourPlan")}</th>
+                          <th className="py-2">{t("financePage.flatTitle")}</th>
                         </tr>
                       </thead>
                       <tbody>
                         <tr className="border-t border-border">
-                          <td className="py-2 pr-4">Profit over {months} months</td>
+                          <td className="py-2 pr-4">{t("financePage.profitOver", { months })}</td>
                           <td className="py-2 pr-4 font-medium">{formatInr(sm.total_profit)}</td>
                           <td className="py-2 font-medium">{formatInr(flat.summary.total_profit)}</td>
                         </tr>
                         <tr className="border-t border-border">
-                          <td className="py-2 pr-4">Lowest cash</td>
+                          <td className="py-2 pr-4">{t("financePage.lowestCash")}</td>
                           <td className="py-2 pr-4 font-medium">{formatInr(sm.lowest_cash)}</td>
                           <td className="py-2 font-medium">{formatInr(flat.summary.lowest_cash)}</td>
                         </tr>
                         <tr className="border-t border-border">
-                          <td className="py-2 pr-4">First profitable month</td>
+                          <td className="py-2 pr-4">{t("financePage.firstProfit")}</td>
                           <td className="py-2 pr-4 font-medium">
                             {monthOrNever(sm.first_profitable_month, months)}
                           </td>
@@ -408,7 +429,7 @@ export default function FinancePage() {
                           </td>
                         </tr>
                         <tr className="border-t border-border">
-                          <td className="py-2 pr-4">Cash runs out</td>
+                          <td className="py-2 pr-4">{t("financePage.runsOut")}</td>
                           <td className="py-2 pr-4 font-medium">
                             {monthOrNever(sm.cash_runs_out_month, months)}
                           </td>
@@ -423,13 +444,13 @@ export default function FinancePage() {
               </Card>
             ) : (
               <p className="text-sm text-muted-foreground">
-                Your plan assumes no growth in sales, so it is already the careful case.
+                {t("financePage.noGrowth")}
               </p>
             )}
 
             <Card>
               <CardHeader>
-                <CardTitle>Your cash month by month</CardTitle>
+                <CardTitle>{t("financePage.cashChart")}</CardTitle>
               </CardHeader>
               <CardContent className="h-72">
                 <ResponsiveContainer width="100%" height="100%">
@@ -443,14 +464,14 @@ export default function FinancePage() {
                     />
                     <Tooltip
                       contentStyle={tooltipStyle}
-                      labelFormatter={(m) => `Month ${m}`}
+                      labelFormatter={(m) => t("financePage.monthN", { n: m })}
                       formatter={(v, name) => [formatInr(Number(v)), String(name)]}
                     />
                     {flat && <Legend />}
                     <Line
                       type="monotone"
                       dataKey="cash"
-                      name="Your plan"
+                      name={t("financePage.yourPlan")}
                       stroke="var(--primary)"
                       strokeWidth={3}
                       dot={false}
@@ -459,7 +480,7 @@ export default function FinancePage() {
                       <Line
                         type="monotone"
                         dataKey="flat_cash"
-                        name="If sales stay flat"
+                        name={t("financePage.flatTitle")}
                         stroke="var(--chart-2)"
                         strokeWidth={3}
                         strokeDasharray="6 4"
@@ -473,7 +494,7 @@ export default function FinancePage() {
 
             <Card>
               <CardHeader>
-                <CardTitle>Profit each month</CardTitle>
+                <CardTitle>{t("financePage.profitChart")}</CardTitle>
               </CardHeader>
               <CardContent className="h-72">
                 <ResponsiveContainer width="100%" height="100%">
@@ -487,8 +508,8 @@ export default function FinancePage() {
                     />
                     <Tooltip
                       contentStyle={tooltipStyle}
-                      labelFormatter={(m) => `Month ${m}`}
-                      formatter={(v) => [formatInr(Number(v)), "Profit"]}
+                      labelFormatter={(m) => t("financePage.monthN", { n: m })}
+                      formatter={(v) => [formatInr(Number(v)), t("financePage.th.profit")]}
                     />
                     <Bar dataKey="profit">
                       {r.projection.map((row) => (
@@ -505,17 +526,17 @@ export default function FinancePage() {
 
             <Card>
               <CardHeader>
-                <CardTitle>The full table</CardTitle>
+                <CardTitle>{t("financePage.fullTable")}</CardTitle>
               </CardHeader>
               <CardContent className="overflow-x-auto">
                 <table className="w-full min-w-[560px] text-left text-sm">
                   <thead className="text-muted-foreground">
                     <tr>
-                      <th className="py-2 pr-4">Month</th>
-                      <th className="py-2 pr-4">Items sold</th>
-                      <th className="py-2 pr-4">Sales</th>
-                      <th className="py-2 pr-4">Profit</th>
-                      <th className="py-2">Cash</th>
+                      <th className="py-2 pr-4">{t("financePage.th.month")}</th>
+                      <th className="py-2 pr-4">{t("financePage.th.sold")}</th>
+                      <th className="py-2 pr-4">{t("financePage.th.sales")}</th>
+                      <th className="py-2 pr-4">{t("financePage.th.profit")}</th>
+                      <th className="py-2">{t("financePage.th.cash")}</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -531,9 +552,7 @@ export default function FinancePage() {
                   </tbody>
                 </table>
                 <p className="pt-4 text-xs text-muted-foreground">
-                  Profit is what is left after your costs and your own pay. These numbers come from
-                  what you typed in. Check your costs against real bills and quotes before you spend
-                  money.
+                  {t("financePage.footnote")}
                 </p>
               </CardContent>
             </Card>
