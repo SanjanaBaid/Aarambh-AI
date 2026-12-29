@@ -29,9 +29,9 @@ const JOURNEY: Stage[] = ["idea", "validating", "registered", "running"]
 const MODULES = [
   { id: "research", icon: Lightbulb, to: "/research" },
   { id: "finance", icon: Calculator, to: "/finance" },
-  { id: "plan", icon: FileText, to: undefined },
+  { id: "plan", icon: FileText, to: "/plan" },
   { id: "schemes", icon: Landmark, to: "/schemes" },
-  { id: "mentors", icon: Users, to: undefined },
+  { id: "mentors", icon: Users, to: "/mentors" },
   { id: "tracker", icon: TrendingUp, to: "/tracker" },
 ] as const
 

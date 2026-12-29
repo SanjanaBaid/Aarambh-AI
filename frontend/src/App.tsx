@@ -11,6 +11,8 @@ import FinancePage from "@/pages/FinancePage"
 import DocumentsPage from "@/pages/DocumentsPage"
 import TrackerPage from "@/pages/TrackerPage"
 import SchemesPage from "@/pages/SchemesPage"
+import BusinessPlanPage from "@/pages/BusinessPlanPage"
+import MentorsPage from "@/pages/MentorsPage"
 import { useAuth } from "@/context/AuthContext"
 import { setAppLanguage } from "@/i18n"
 
@@ -44,6 +46,8 @@ export default function App() {
             <Route path="/documents" element={<DocumentsPage />} />
             <Route path="/tracker" element={<TrackerPage />} />
             <Route path="/schemes" element={<SchemesPage />} />
+            <Route path="/plan" element={<BusinessPlanPage />} />
+            <Route path="/mentors" element={<MentorsPage />} />
           </Route>
         </Route>
 

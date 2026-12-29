@@ -7,7 +7,7 @@ export default function DownloadPdfButton({
   kind,
   id,
 }: {
-  kind: "research" | "finance"
+  kind: "research" | "finance" | "plan"
   id: number
 }) {
   const [busy, setBusy] = useState(false)

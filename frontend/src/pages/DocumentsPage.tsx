@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react"
 import { Link } from "react-router-dom"
-import { ArrowLeft, Calculator, Lightbulb } from "lucide-react"
+import { ArrowLeft, Calculator, FileText, Lightbulb } from "lucide-react"
 import { Card, CardContent } from "@/components/ui/card"
 import AppHeader from "@/components/AppHeader"
 import SideBrand from "@/components/SideBrand"
@@ -10,6 +10,7 @@ import { api, type DocumentItem } from "@/services/api"
 const KINDS = {
   research: { label: "Market research", icon: Lightbulb },
   finance: { label: "Financial plan", icon: Calculator },
+  plan: { label: "Business plan", icon: FileText },
 }
 
 export default function DocumentsPage() {

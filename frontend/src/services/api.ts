@@ -172,7 +172,7 @@ export interface FinancialPlan {
 }
 
 export interface DocumentItem {
-  kind: "research" | "finance"
+  kind: "research" | "finance" | "plan"
   id: number
   title: string
   created_at: string
@@ -392,6 +392,70 @@ async function downloadFile(path: string, filename: string) {
   URL.revokeObjectURL(url)
 }
 
+export interface PlanInput {
+  idea?: string
+  funding_needed: number
+  funding_use: string
+}
+
+export interface BusinessPlan {
+  id: number
+  idea: string
+  created_at: string
+  result: {
+    business_name: string
+    one_liner: string
+    canvas: Record<
+      | "customer_segments"
+      | "value_propositions"
+      | "channels"
+      | "customer_relationships"
+      | "revenue_streams"
+      | "key_resources"
+      | "key_activities"
+      | "key_partners"
+      | "cost_structure",
+      string[]
+    >
+    plan: Record<
+      "executive_summary" | "problem" | "solution" | "target_market" | "marketing" | "operations",
+      string
+    > & {
+      milestones: { period: string; goal: string }[]
+      risks: { risk: string; response: string }[]
+    }
+    pitch: { elevator_pitch: string; slides: { title: string; points: string[] }[] }
+    grant: Record<
+      | "project_title"
+      | "applicant_background"
+      | "project_description"
+      | "social_impact"
+      | "fund_utilisation",
+      string
+    >
+    key_numbers: { code: string; value: number }[]
+  }
+}
+
+export interface MentorInput {
+  state: string
+  stage: Stage
+  woman_founder: boolean
+  rural: boolean
+}
+
+export interface Mentor {
+  id: string
+  name: string
+  run_by: string
+  offers: string
+  who_can_apply: string
+  url: string
+  source_url: string
+  verified_on: string
+  reasons: string[]
+}
+
 export const api = {
   signup: (data: SignupInput) =>
     request<TokenResponse>("/api/auth/signup", { method: "POST", body: JSON.stringify(data) }),
@@ -420,8 +484,13 @@ export const api = {
       body: JSON.stringify(inputs),
     }),
   listFinance: () => request<FinancialPlan[]>("/api/finance"),
+  createPlan: (input: PlanInput) =>
+    request<BusinessPlan>("/api/plans", { method: "POST", body: JSON.stringify(input) }),
+  listPlans: () => request<BusinessPlan[]>("/api/plans"),
+  matchMentors: (input: MentorInput) =>
+    request<Mentor[]>("/api/mentors/match", { method: "POST", body: JSON.stringify(input) }),
   listDocuments: () => request<DocumentItem[]>("/api/documents"),
-  downloadPdf: (kind: "research" | "finance", id: number) =>
+  downloadPdf: (kind: "research" | "finance" | "plan", id: number) =>
     downloadFile(`/api/documents/${kind}/${id}/pdf`, `aarambh-${kind}-${id}.pdf`),
   saveTrackerRecord: (input: TrackerRecordInput) =>
     request<TrackerRecord>("/api/tracker/records", {
