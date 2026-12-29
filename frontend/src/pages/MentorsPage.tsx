@@ -1,3 +1,4 @@
+import { useServerText } from "@/lib/useServerText"
 import { useEffect, useState } from "react"
 import { Link } from "react-router-dom"
 import { useTranslation } from "react-i18next"
@@ -14,6 +15,7 @@ const STAGES: Stage[] = ["idea", "validating", "registered", "running"]
 
 export default function MentorsPage() {
   const { t } = useTranslation()
+  const tx = useServerText()
   const { user } = useAuth()
   const [state, setState] = useState(user?.profile?.state ?? "")
   const [stage, setStage] = useState<Stage>(user?.profile?.business_stage ?? "idea")
@@ -113,8 +115,8 @@ export default function MentorsPage() {
           {mentors?.map((m) => (
             <Card key={m.id}>
               <CardHeader>
-                <CardTitle>{m.name}</CardTitle>
-                <p className="text-sm text-muted-foreground">{m.run_by}</p>
+                <CardTitle>{tx(m.name)}</CardTitle>
+                <p className="text-sm text-muted-foreground">{tx(m.run_by)}</p>
               </CardHeader>
               <CardContent className="space-y-3">
                 <div className="flex flex-wrap gap-2">
@@ -124,12 +126,12 @@ export default function MentorsPage() {
                     </span>
                   ))}
                 </div>
-                <p>{m.offers}</p>
+                <p>{tx(m.offers)}</p>
                 <p className="text-sm text-muted-foreground">
                   <span className="font-medium text-foreground">{t("mentorsPage.who")}: </span>
-                  {m.who_can_apply}
+                  {tx(m.who_can_apply)}
                 </p>
-                <ListenButton text={`${m.name}. ${m.offers} ${m.who_can_apply}`} />
+                <ListenButton text={`${tx(m.name)}. ${tx(m.offers)} ${tx(m.who_can_apply)}`} />
                 <div className="flex flex-wrap items-center justify-between gap-3 text-sm">
                   <a href={m.url} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 font-semibold underline">
                     {t("mentorsPage.visit")} <ExternalLink className="h-4 w-4" />

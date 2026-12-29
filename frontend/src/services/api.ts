@@ -1,3 +1,8 @@
+import i18n from "@/i18n"
+import { translateServerText } from "@/lib/serverText"
+
+const serverText = (text: string) => translateServerText(text, i18n.language)
+
 const BASE: string = import.meta.env.VITE_API_URL ?? "http://localhost:8000"
 const TOKEN_KEY = "aarambh-token"
 
@@ -7,7 +12,7 @@ export const tokenStore = {
   clear: () => localStorage.removeItem(TOKEN_KEY),
 }
 
-export type Language = "en" | "hi" | "gu" | "mr" | "bn" | "ta" | "te"
+export type Language = "en" | "hi" | "gu" | "mr"
 export type Stage = "idea" | "validating" | "registered" | "running"
 
 export interface Profile {
@@ -350,7 +355,7 @@ async function request<T>(path: string, options: RequestInit = {}): Promise<T> {
   try {
     res = await fetch(`${BASE}${path}`, { ...options, headers })
   } catch {
-    throw new ApiError(0, "Cannot reach the server. Is the backend running?")
+    throw new ApiError(0, serverText("Cannot reach the server. Is the backend running?"))
   }
 
   if (!res.ok) {
@@ -363,7 +368,7 @@ async function request<T>(path: string, options: RequestInit = {}): Promise<T> {
     } catch {
       message = "Something went wrong. Please try again."
     }
-    throw new ApiError(res.status, message)
+    throw new ApiError(res.status, serverText(message))
   }
   return res.json() as Promise<T>
 }
@@ -376,10 +381,10 @@ async function downloadFile(path: string, filename: string) {
       headers: token ? { Authorization: `Bearer ${token}` } : {},
     })
   } catch {
-    throw new ApiError(0, "Cannot reach the server. Is the backend running?")
+    throw new ApiError(0, serverText("Cannot reach the server. Is the backend running?"))
   }
   if (!res.ok) {
-    throw new ApiError(res.status, "Could not create the PDF. Please try again.")
+    throw new ApiError(res.status, serverText("Could not create the PDF. Please try again."))
   }
   const blob = await res.blob()
   const url = URL.createObjectURL(blob)

@@ -1,3 +1,6 @@
+import { useServerText } from "@/lib/useServerText"
+import { useTranslation } from "react-i18next"
+import { dateLocale } from "@/lib/format"
 import { useState, type FormEvent } from "react"
 import { Link } from "react-router-dom"
 import { ArrowLeft, ExternalLink, Search, Sparkles } from "lucide-react"
@@ -19,42 +22,18 @@ import {
   type Stage,
 } from "@/services/api"
 
-const SECTORS: { value: Sector; label: string }[] = [
-  { value: "manufacturing", label: "Making things (manufacturing)" },
-  { value: "service", label: "Services" },
-  { value: "trade", label: "Buying and selling (trading)" },
-  { value: "food_processing", label: "Making food products" },
-  { value: "artisan_craft", label: "Craft or traditional trade (tailor, potter, carpenter)" },
-  { value: "agri_allied", label: "Farm-allied (dairy, poultry, fishery)" },
+const SECTORS: Sector[] = [
+  "manufacturing",
+  "service",
+  "trade",
+  "food_processing",
+  "artisan_craft",
+  "agri_allied",
 ]
-
-const GENDERS = [
-  { value: "female", label: "Woman" },
-  { value: "male", label: "Man" },
-  { value: "transgender", label: "Transgender" },
-  { value: "prefer_not", label: "Prefer not to say" },
-]
-
-const CATEGORIES = [
-  { value: "general", label: "General" },
-  { value: "obc", label: "OBC" },
-  { value: "sc", label: "SC" },
-  { value: "st", label: "ST" },
-  { value: "prefer_not", label: "Prefer not to say" },
-]
-
-const STAGES = [
-  { value: "idea", label: "Just an idea" },
-  { value: "validating", label: "Testing my idea" },
-  { value: "registered", label: "Ready to launch" },
-  { value: "running", label: "Already running" },
-]
-
-const EXAMPLES = [
-  "How can a woman get a business loan without collateral?",
-  "What is the GST registration limit for services?",
-  "Do I need an FSSAI licence for a home kitchen?",
-]
+const GENDERS = ["female", "male", "transgender", "prefer_not"] as const
+const CATEGORIES = ["general", "obc", "sc", "st", "prefer_not"] as const
+const STAGES: Stage[] = ["idea", "validating", "registered", "running"]
+const EXAMPLES = ["loan", "gst", "fssai"] as const
 
 const STATUS_STYLE = {
   required: "border-destructive text-destructive",
@@ -63,15 +42,8 @@ const STATUS_STYLE = {
   not_yet: "border-border text-muted-foreground",
 }
 
-const STATUS_LABEL = {
-  required: "Required",
-  check: "Check",
-  recommended: "Recommended",
-  not_yet: "Not needed yet",
-}
-
 function formatDate(iso: string) {
-  return new Date(iso).toLocaleDateString("en-IN", {
+  return new Date(iso).toLocaleDateString(dateLocale(), {
     day: "numeric",
     month: "short",
     year: "numeric",
@@ -139,6 +111,7 @@ function CheckField({
 }
 
 function SourceLink({ url, verifiedOn }: { url: string; verifiedOn: string }) {
+  const { t } = useTranslation()
   return (
     <a
       href={url}
@@ -147,18 +120,19 @@ function SourceLink({ url, verifiedOn }: { url: string; verifiedOn: string }) {
       className="inline-flex items-center gap-1 text-sm underline"
     >
       <ExternalLink className="h-3.5 w-3.5" />
-      Official source, checked {formatDate(verifiedOn)}
+      {t("schemesPage.source", { date: formatDate(verifiedOn) })}
     </a>
   )
 }
 
 function AdviceCard({ advice }: { advice: Advice | null }) {
+  const { t } = useTranslation()
   if (!advice) return null
   return (
     <Card className="border-2 border-primary">
       <CardHeader>
         <CardTitle className="flex items-center gap-2">
-          <Sparkles className="h-5 w-5" /> What to do next
+          <Sparkles className="h-5 w-5" /> {t("schemesPage.whatNext")}
         </CardTitle>
       </CardHeader>
       <CardContent className="space-y-4">
@@ -189,6 +163,8 @@ interface FindForm {
 }
 
 function FindTab() {
+  const { t } = useTranslation()
+  const tx = useServerText()
   const { user } = useAuth()
   const [form, setForm] = useState<FindForm>({
     sector: "manufacturing",
@@ -209,11 +185,11 @@ function FindTab() {
     const age = Number(form.age)
     const cost = Number(form.cost)
     if (form.age.trim() === "" || !Number.isInteger(age) || age < 10 || age > 100) {
-      setError("Enter your age in years.")
+      setError(t("schemesPage.find.ageError"))
       return
     }
     if (form.cost.trim() === "" || !Number.isFinite(cost) || cost < 0) {
-      setError("Enter the amount you plan to invest in rupees. Use 0 if you are not sure.")
+      setError(t("schemesPage.find.costError"))
       return
     }
     setBusy(true)
@@ -230,7 +206,7 @@ function FindTab() {
         })
       )
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Could not find schemes")
+      setError(err instanceof Error ? err.message : t("schemesPage.find.failed"))
     } finally {
       setBusy(false)
     }
@@ -244,34 +220,34 @@ function FindTab() {
             <div className="grid gap-5 sm:grid-cols-2">
               <SelectField
                 id="sector"
-                label="What kind of business?"
+                label={t("schemesPage.find.sector")}
                 value={form.sector}
                 onChange={(v) => setForm({ ...form, sector: v as Sector })}
-                options={SECTORS}
+                options={SECTORS.map((v) => ({ value: v, label: t(`schemesPage.sectors.${v}`) }))}
               />
               <SelectField
                 id="stage"
-                label="Where are you now?"
+                label={t("schemesPage.find.stage")}
                 value={form.stage}
                 onChange={(v) => setForm({ ...form, stage: v as Stage })}
-                options={STAGES}
+                options={STAGES.map((v) => ({ value: v, label: t(`schemesPage.stages.${v}`) }))}
               />
               <SelectField
                 id="gender"
-                label="You are"
+                label={t("schemesPage.find.gender")}
                 value={form.gender}
                 onChange={(v) => setForm({ ...form, gender: v as FindForm["gender"] })}
-                options={GENDERS}
+                options={GENDERS.map((v) => ({ value: v, label: t(`schemesPage.genders.${v}`) }))}
               />
               <SelectField
                 id="category"
-                label="Your category"
+                label={t("schemesPage.find.category")}
                 value={form.category}
                 onChange={(v) => setForm({ ...form, category: v as FindForm["category"] })}
-                options={CATEGORIES}
+                options={CATEGORIES.map((v) => ({ value: v, label: t(`schemesPage.categories.${v}`) }))}
               />
               <div className="space-y-1">
-                <Label htmlFor="age">Your age</Label>
+                <Label htmlFor="age">{t("schemesPage.find.age")}</Label>
                 <Input
                   id="age"
                   type="number"
@@ -283,7 +259,7 @@ function FindTab() {
                 />
               </div>
               <div className="space-y-1">
-                <Label htmlFor="cost">How much will you invest in total? (₹)</Label>
+                <Label htmlFor="cost">{t("schemesPage.find.cost")}</Label>
                 <Input
                   id="cost"
                   type="number"
@@ -294,18 +270,18 @@ function FindTab() {
                   onChange={(e) => setForm({ ...form, cost: e.target.value })}
                 />
                 <p className="text-xs text-muted-foreground">
-                  Machines, stock, deposit and other setup costs together.
+                  {t("schemesPage.find.costHelp")}
                 </p>
               </div>
             </div>
             <CheckField
               id="innovative"
-              label="My business is a new product or technology that can grow beyond my town"
+              label={t("schemesPage.find.innovative")}
               checked={form.innovative}
               onChange={(checked) => setForm({ ...form, innovative: checked })}
             />
             <p className="text-sm text-muted-foreground">
-              Your answers are used only to find schemes. They are not saved.
+              {t("schemesPage.find.privacy")}
             </p>
             {error && (
               <p role="alert" className="text-sm text-destructive">
@@ -314,7 +290,7 @@ function FindTab() {
             )}
             <Button type="submit" size="lg" disabled={busy} className="gap-2">
               <Search className="h-5 w-5" />
-              {busy ? "Searching…" : "Find schemes for me"}
+              {busy ? t("schemesPage.find.searching") : t("schemesPage.find.button")}
             </Button>
           </form>
         </CardContent>
@@ -327,8 +303,7 @@ function FindTab() {
           {result.matches.length === 0 && (
             <Card>
               <CardContent className="pt-6 text-muted-foreground">
-                None of the schemes in our list fit these answers. Ask at your nearest bank or
-                District Industries Centre about other options.
+                {t("schemesPage.find.none")}
               </CardContent>
             </Card>
           )}
@@ -337,38 +312,42 @@ function FindTab() {
             <Card key={m.id}>
               <CardHeader>
                 <CardTitle className="flex flex-wrap items-center justify-between gap-2">
-                  <span>{m.title}</span>
+                  <span>{tx(m.title)}</span>
                   <span
                     className={`rounded-full border px-3 py-0.5 text-xs font-medium ${
                       m.fit === "likely" ? "border-primary bg-accent" : "border-border"
                     }`}
                   >
-                    {m.fit === "likely" ? "Likely fit" : "Check details"}
+                    {m.fit === "likely"
+                      ? t("schemesPage.find.likely")
+                      : t("schemesPage.find.checkDetails")}
                   </span>
                 </CardTitle>
-                <p className="text-sm text-muted-foreground">{m.authority}</p>
+                <p className="text-sm text-muted-foreground">{tx(m.authority)}</p>
               </CardHeader>
               <CardContent className="space-y-4">
-                <p className="font-medium">{m.benefit_line}</p>
+                <p className="font-medium">{tx(m.benefit_line)}</p>
                 <div>
-                  <div className="text-sm font-semibold">Why it fits you</div>
+                  <div className="text-sm font-semibold">{t("schemesPage.find.why")}</div>
                   <ul className="mt-1 list-disc space-y-1 pl-5 text-muted-foreground">
                     {m.reasons.map((r) => (
-                      <li key={r}>{r}</li>
+                      <li key={r}>{tx(r)}</li>
                     ))}
                   </ul>
                 </div>
                 {m.checks.length > 0 && (
                   <div>
-                    <div className="text-sm font-semibold">Confirm before you apply</div>
+                    <div className="text-sm font-semibold">{t("schemesPage.find.confirm")}</div>
                     <ul className="mt-1 list-disc space-y-1 pl-5 text-muted-foreground">
                       {m.checks.map((c) => (
-                        <li key={c}>{c}</li>
+                        <li key={c}>{tx(c)}</li>
                       ))}
                     </ul>
                   </div>
                 )}
-                <p className="text-sm text-muted-foreground">Status: {m.status_note}</p>
+                <p className="text-sm text-muted-foreground">
+                  {t("schemesPage.find.statusNote", { note: tx(m.status_note) })}
+                </p>
                 <SourceLink url={m.source_url} verifiedOn={m.verified_on} />
               </CardContent>
             </Card>
@@ -377,13 +356,13 @@ function FindTab() {
           {result.not_now.length > 0 && (
             <details className="rounded-xl border-2 border-border p-4">
               <summary className="cursor-pointer font-medium">
-                Schemes that do not fit right now ({result.not_now.length})
+                {t("schemesPage.find.notNow", { count: result.not_now.length })}
               </summary>
               <ul className="mt-3 space-y-3">
                 {result.not_now.map((n) => (
                   <li key={n.id}>
-                    <div className="font-medium">{n.title}</div>
-                    <div className="text-sm text-muted-foreground">{n.reason}</div>
+                    <div className="font-medium">{tx(n.title)}</div>
+                    <div className="text-sm text-muted-foreground">{tx(n.reason)}</div>
                   </li>
                 ))}
               </ul>
@@ -406,6 +385,8 @@ interface RegisterForm {
 }
 
 function RegisterTab() {
+  const { t } = useTranslation()
+  const tx = useServerText()
   const { user } = useAuth()
   const [form, setForm] = useState<RegisterForm>({
     sector: "trade",
@@ -425,7 +406,7 @@ function RegisterTab() {
     setError("")
     const turnover = Number(form.turnover)
     if (form.turnover.trim() === "" || !Number.isFinite(turnover) || turnover < 0) {
-      setError("Enter your expected sales for the next 12 months in rupees. Use 0 if you have not started.")
+      setError(t("schemesPage.register.turnoverError"))
       return
     }
     setBusy(true)
@@ -442,7 +423,7 @@ function RegisterTab() {
         })
       )
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Could not build your checklist")
+      setError(err instanceof Error ? err.message : t("schemesPage.register.failed"))
     } finally {
       setBusy(false)
     }
@@ -456,13 +437,13 @@ function RegisterTab() {
             <div className="grid gap-5 sm:grid-cols-2">
               <SelectField
                 id="reg-sector"
-                label="What kind of business?"
+                label={t("schemesPage.find.sector")}
                 value={form.sector}
                 onChange={(v) => setForm({ ...form, sector: v as Sector })}
-                options={SECTORS}
+                options={SECTORS.map((v) => ({ value: v, label: t(`schemesPage.sectors.${v}`) }))}
               />
               <div className="space-y-1">
-                <Label htmlFor="turnover">Expected sales in the next 12 months (₹)</Label>
+                <Label htmlFor="turnover">{t("schemesPage.register.turnover")}</Label>
                 <Input
                   id="turnover"
                   type="number"
@@ -474,7 +455,7 @@ function RegisterTab() {
                 />
               </div>
               <div className="space-y-1 sm:col-span-2">
-                <Label htmlFor="reg-state">State</Label>
+                <Label htmlFor="reg-state">{t("schemesPage.register.state")}</Label>
                 <Input
                   id="reg-state"
                   value={form.state}
@@ -482,32 +463,32 @@ function RegisterTab() {
                   placeholder="e.g. Gujarat"
                 />
                 <p className="text-xs text-muted-foreground">
-                  A few states have lower GST limits, so this matters.
+                  {t("schemesPage.register.stateHelp")}
                 </p>
               </div>
             </div>
             <div className="space-y-3">
               <CheckField
                 id="food"
-                label="I make or sell food items"
+                label={t("schemesPage.register.food")}
                 checked={form.food}
                 onChange={(checked) => setForm({ ...form, food: checked })}
               />
               <CheckField
                 id="online"
-                label="I sell online or through a marketplace"
+                label={t("schemesPage.register.online")}
                 checked={form.sellsOnline}
                 onChange={(checked) => setForm({ ...form, sellsOnline: checked })}
               />
               <CheckField
                 id="states"
-                label="I sell to customers in other states"
+                label={t("schemesPage.register.otherStates")}
                 checked={form.otherStates}
                 onChange={(checked) => setForm({ ...form, otherStates: checked })}
               />
               <CheckField
                 id="reg-innovative"
-                label="My business is a new product or technology that can grow beyond my town"
+                label={t("schemesPage.find.innovative")}
                 checked={form.innovative}
                 onChange={(checked) => setForm({ ...form, innovative: checked })}
               />
@@ -518,7 +499,7 @@ function RegisterTab() {
               </p>
             )}
             <Button type="submit" size="lg" disabled={busy}>
-              {busy ? "Working it out…" : "Show my checklist"}
+              {busy ? t("financePage.working") : t("schemesPage.register.button")}
             </Button>
           </form>
         </CardContent>
@@ -531,22 +512,24 @@ function RegisterTab() {
             <Card key={item.id}>
               <CardHeader>
                 <CardTitle className="flex flex-wrap items-center justify-between gap-2">
-                  <span>{item.title}</span>
+                  <span>{tx(item.title)}</span>
                   <span
                     className={`rounded-full border px-3 py-0.5 text-xs font-medium ${STATUS_STYLE[item.status]}`}
                   >
-                    {STATUS_LABEL[item.status]}
+                    {t(`schemesPage.status.${item.status}`)}
                   </span>
                 </CardTitle>
               </CardHeader>
               <CardContent className="space-y-3">
-                <p className="font-medium">{item.reason}</p>
+                <p className="font-medium">{tx(item.reason)}</p>
                 <ul className="list-disc space-y-1 pl-5 text-muted-foreground">
                   {item.details.map((d) => (
-                    <li key={d}>{d}</li>
+                    <li key={d}>{tx(d)}</li>
                   ))}
                 </ul>
-                <p className="text-sm text-muted-foreground">Status: {item.status_note}</p>
+                <p className="text-sm text-muted-foreground">
+                  {t("schemesPage.find.statusNote", { note: tx(item.status_note) })}
+                </p>
                 <SourceLink url={item.source_url} verifiedOn={item.verified_on} />
               </CardContent>
             </Card>
@@ -563,6 +546,8 @@ interface Exchange {
 }
 
 function AskTab() {
+  const { t } = useTranslation()
+  const tx = useServerText()
   const [question, setQuestion] = useState("")
   const [history, setHistory] = useState<Exchange[]>([])
   const [busy, setBusy] = useState(false)
@@ -578,7 +563,7 @@ function AskTab() {
       setHistory((h) => [{ question: trimmed, result }, ...h])
       setQuestion("")
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Could not answer your question")
+      setError(err instanceof Error ? err.message : t("schemesPage.ask.failed"))
     } finally {
       setBusy(false)
     }
@@ -597,24 +582,24 @@ function AskTab() {
             <Input
               value={question}
               onChange={(e) => setQuestion(e.target.value)}
-              placeholder="Ask about a scheme, loan or registration, in your own language"
-              aria-label="Your question"
+              placeholder={t("schemesPage.ask.placeholder")}
+              aria-label={t("schemesPage.ask.aria")}
               maxLength={500}
             />
             <Button type="submit" size="lg" disabled={busy}>
-              {busy ? "Searching…" : "Ask"}
+              {busy ? t("schemesPage.find.searching") : t("schemesPage.ask.button")}
             </Button>
           </form>
           <div className="flex flex-wrap gap-2">
-            {EXAMPLES.map((example) => (
+            {EXAMPLES.map((key) => (
               <button
-                key={example}
+                key={key}
                 type="button"
-                onClick={() => ask(example)}
+                onClick={() => ask(t(`schemesPage.examples.${key}`))}
                 disabled={busy}
                 className="rounded-full border-2 border-border px-3 py-1 text-sm hover:bg-muted"
               >
-                {example}
+                {t(`schemesPage.examples.${key}`)}
               </button>
             ))}
           </div>
@@ -636,10 +621,10 @@ function AskTab() {
               <>
                 <p className="whitespace-pre-wrap">{entry.result.answer}</p>
                 <div className="space-y-1">
-                  <div className="text-sm font-semibold">Sources</div>
+                  <div className="text-sm font-semibold">{t("schemesPage.ask.sources")}</div>
                   {entry.result.sources.map((s) => (
                     <div key={s.id}>
-                      <span className="text-sm">{s.title}: </span>
+                      <span className="text-sm">{tx(s.title)}: </span>
                       <SourceLink url={s.url} verifiedOn={s.verified_on} />
                     </div>
                   ))}
@@ -647,8 +632,7 @@ function AskTab() {
               </>
             ) : (
               <p className="text-muted-foreground">
-                I do not have verified information on this yet. Please check the official portal
-                or ask at your nearest bank or District Industries Centre.
+                {t("schemesPage.ask.notCovered")}
               </p>
             )}
           </CardContent>
@@ -660,13 +644,10 @@ function AskTab() {
 
 type Tab = "find" | "register" | "ask"
 
-const TABS: { id: Tab; label: string }[] = [
-  { id: "find", label: "Find my schemes" },
-  { id: "register", label: "Registrations I need" },
-  { id: "ask", label: "Ask a question" },
-]
+const TABS: Tab[] = ["find", "register", "ask"]
 
 export default function SchemesPage() {
+  const { t } = useTranslation()
   const [tab, setTab] = useState<Tab>("find")
 
   return (
@@ -678,29 +659,28 @@ export default function SchemesPage() {
           to="/dashboard"
           className="inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground"
         >
-          <ArrowLeft className="h-4 w-4" /> Back to dashboard
+          <ArrowLeft className="h-4 w-4" /> {t("common.backDash")}
         </Link>
 
         <div>
-          <h1 className="text-3xl font-extrabold sm:text-4xl">Schemes and registrations</h1>
+          <h1 className="text-3xl font-extrabold sm:text-4xl">{t("schemesPage.title")}</h1>
           <p className="mt-2 text-muted-foreground">
-            Find government schemes you can use and the registrations your business needs. Every
-            figure comes from an official source, with the date we last checked it.
+            {t("schemesPage.subtitle")}
           </p>
         </div>
 
         <div role="tablist" className="flex flex-wrap gap-2">
-          {TABS.map((t) => (
+          {TABS.map((id) => (
             <button
-              key={t.id}
+              key={id}
               role="tab"
-              aria-selected={tab === t.id}
-              onClick={() => setTab(t.id)}
+              aria-selected={tab === id}
+              onClick={() => setTab(id)}
               className={`rounded-full border-2 px-4 py-2 font-medium ${
-                tab === t.id ? "border-primary bg-primary text-primary-foreground" : "border-border hover:bg-muted"
+                tab === id ? "border-primary bg-primary text-primary-foreground" : "border-border hover:bg-muted"
               }`}
             >
-              {t.label}
+              {t(`schemesPage.tabs.${id}`)}
             </button>
           ))}
         </div>
@@ -710,8 +690,7 @@ export default function SchemesPage() {
         {tab === "ask" && <AskTab />}
 
         <p className="text-sm text-muted-foreground">
-          Rules and limits change. Always confirm on the official portal or at your bank before you
-          apply. This guide does not promise that any application will be approved.
+          {t("schemesPage.disclaimer")}
         </p>
       </main>
     </div>
