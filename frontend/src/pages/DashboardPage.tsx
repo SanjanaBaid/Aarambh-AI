@@ -8,6 +8,7 @@ import {
   Landmark,
   Lightbulb,
   LogOut,
+  MapPin,
   Send,
   TrendingUp,
   Users,
@@ -80,6 +81,9 @@ export default function DashboardPage() {
     <div className="min-h-screen">
       <SideBrand />
       <AppHeader>
+        <Button variant="outline" className="gap-2" onClick={() => navigate("/expand")}>
+          <MapPin className="h-4 w-4" /> {t("expandPage.button")}
+        </Button>
         <Button variant="outline" className="gap-2" onClick={() => navigate("/documents")}>
           <FileText className="h-4 w-4" /> {t("common.myDocuments")}
         </Button>

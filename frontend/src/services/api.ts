@@ -456,6 +456,41 @@ export interface Mentor {
   reasons: string[]
 }
 
+export interface ExpansionInput {
+  latitude: number
+  longitude: number
+  profit_per_item: number
+  items_per_trip: number
+  buyers_per_thousand: number
+  cost_per_km: number
+  other_trip_cost: number
+  trips_per_month: number
+  max_hours: number
+}
+
+export interface Opportunity {
+  name: string
+  state: string
+  latitude: number
+  longitude: number
+  road_km: number
+  hours: number
+  items_sold: number
+  earnings: number
+  travel_cost: number
+  net_per_trip: number
+  net_per_month: number
+  travel_share_percent: number
+}
+
+export interface ExpansionResult {
+  distance_source: "road" | "estimate"
+  checked: number
+  loss_making: number
+  too_far: number
+  opportunities: Opportunity[]
+}
+
 export const api = {
   signup: (data: SignupInput) =>
     request<TokenResponse>("/api/auth/signup", { method: "POST", body: JSON.stringify(data) }),
@@ -489,6 +524,11 @@ export const api = {
   listPlans: () => request<BusinessPlan[]>("/api/plans"),
   matchMentors: (input: MentorInput) =>
     request<Mentor[]>("/api/mentors/match", { method: "POST", body: JSON.stringify(input) }),
+  planExpansion: (input: ExpansionInput) =>
+    request<ExpansionResult>("/api/location/expansion", {
+      method: "POST",
+      body: JSON.stringify(input),
+    }),
   listDocuments: () => request<DocumentItem[]>("/api/documents"),
   downloadPdf: (kind: "research" | "finance" | "plan", id: number) =>
     downloadFile(`/api/documents/${kind}/${id}/pdf`, `aarambh-${kind}-${id}.pdf`),

@@ -13,6 +13,7 @@ import TrackerPage from "@/pages/TrackerPage"
 import SchemesPage from "@/pages/SchemesPage"
 import BusinessPlanPage from "@/pages/BusinessPlanPage"
 import MentorsPage from "@/pages/MentorsPage"
+import ExpansionPage from "@/pages/ExpansionPage"
 import { useAuth } from "@/context/AuthContext"
 import { setAppLanguage } from "@/i18n"
 
@@ -48,6 +49,7 @@ export default function App() {
             <Route path="/schemes" element={<SchemesPage />} />
             <Route path="/plan" element={<BusinessPlanPage />} />
             <Route path="/mentors" element={<MentorsPage />} />
+            <Route path="/expand" element={<ExpansionPage />} />
           </Route>
         </Route>
 
