@@ -9,6 +9,7 @@ class Settings(BaseSettings):
     groq_api_keys: str = ""
     groq_model: str = "openai/gpt-oss-120b"
     google_maps_api_key: str = ""
+    osrm_url: str = "https://router.project-osrm.org"
     database_url: str = "postgresql+psycopg://postgres:postgres@localhost:5433/aarambh"
     jwt_secret: str = "change_me"
     jwt_algorithm: str = "HS256"

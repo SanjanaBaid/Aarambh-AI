@@ -1,0 +1,1381 @@
+[
+ {
+  "name": "Mumbai",
+  "state": "Maharashtra",
+  "population": 12691836,
+  "lat": 19.0728,
+  "lon": 72.8826
+ },
+ {
+  "name": "Ahmedabad",
+  "state": "Gujarat",
+  "population": 6357693,
+  "lat": 23.0258,
+  "lon": 72.5873
+ },
+ {
+  "name": "Surat",
+  "state": "Gujarat",
+  "population": 4591246,
+  "lat": 21.1959,
+  "lon": 72.8302
+ },
+ {
+  "name": "Pune",
+  "state": "Maharashtra",
+  "population": 3124458,
+  "lat": 18.5196,
+  "lon": 73.8554
+ },
+ {
+  "name": "Navi Mumbai",
+  "state": "Maharashtra",
+  "population": 2600000,
+  "lat": 19.0368,
+  "lon": 73.0158
+ },
+ {
+  "name": "Nagpur",
+  "state": "Maharashtra",
+  "population": 2405665,
+  "lat": 21.1463,
+  "lon": 79.0849
+ },
+ {
+  "name": "Thane",
+  "state": "Maharashtra",
+  "population": 1841488,
+  "lat": 19.197,
+  "lon": 72.9635
+ },
+ {
+  "name": "Vadodara",
+  "state": "Gujarat",
+  "population": 1822221,
+  "lat": 22.2994,
+  "lon": 73.2081
+ },
+ {
+  "name": "Pimpri-Chinchwad",
+  "state": "Maharashtra",
+  "population": 1727692,
+  "lat": 18.6187,
+  "lon": 73.8037
+ },
+ {
+  "name": "Nashik",
+  "state": "Maharashtra",
+  "population": 1486053,
+  "lat": 19.9973,
+  "lon": 73.791
+ },
+ {
+  "name": "Rajkot",
+  "state": "Gujarat",
+  "population": 1390640,
+  "lat": 22.2916,
+  "lon": 70.7932
+ },
+ {
+  "name": "Kalyan",
+  "state": "Maharashtra",
+  "population": 1262255,
+  "lat": 19.2437,
+  "lon": 73.1355
+ },
+ {
+  "name": "Dombivali",
+  "state": "Maharashtra",
+  "population": 1247327,
+  "lat": 19.2167,
+  "lon": 73.0833
+ },
+ {
+  "name": "Virar",
+  "state": "Maharashtra",
+  "population": 1222390,
+  "lat": 19.4559,
+  "lon": 72.8114
+ },
+ {
+  "name": "Aurangabad",
+  "state": "Maharashtra",
+  "population": 1175116,
+  "lat": 19.8776,
+  "lon": 75.3423
+ },
+ {
+  "name": "Sholapur",
+  "state": "Maharashtra",
+  "population": 997281,
+  "lat": 17.6715,
+  "lon": 75.9104
+ },
+ {
+  "name": "Bhiwandi",
+  "state": "Maharashtra",
+  "population": 874032,
+  "lat": 19.3002,
+  "lon": 73.0588
+ },
+ {
+  "name": "Amravati",
+  "state": "Maharashtra",
+  "population": 647057,
+  "lat": 20.9333,
+  "lon": 77.75
+ },
+ {
+  "name": "Bhavnagar",
+  "state": "Gujarat",
+  "population": 605882,
+  "lat": 21.7629,
+  "lon": 72.1533
+ },
+ {
+  "name": "Sangli",
+  "state": "Maharashtra",
+  "population": 601214,
+  "lat": 16.8544,
+  "lon": 74.5642
+ },
+ {
+  "name": "Jamnagar",
+  "state": "Gujarat",
+  "population": 600943,
+  "lat": 22.4729,
+  "lon": 70.0667
+ },
+ {
+  "name": "Nanded",
+  "state": "Maharashtra",
+  "population": 550564,
+  "lat": 19.1602,
+  "lon": 77.315
+ },
+ {
+  "name": "Kolhapur",
+  "state": "Maharashtra",
+  "population": 549236,
+  "lat": 16.6956,
+  "lon": 74.2317
+ },
+ {
+  "name": "Ulhasnagar",
+  "state": "Maharashtra",
+  "population": 516584,
+  "lat": 19.2167,
+  "lon": 73.15
+ },
+ {
+  "name": "Malegaon",
+  "state": "Maharashtra",
+  "population": 481228,
+  "lat": 20.5497,
+  "lon": 74.5346
+ },
+ {
+  "name": "Jalgaon",
+  "state": "Maharashtra",
+  "population": 460228,
+  "lat": 21.0029,
+  "lon": 75.566
+ },
+ {
+  "name": "Akola",
+  "state": "Maharashtra",
+  "population": 428857,
+  "lat": 20.7096,
+  "lon": 76.9981
+ },
+ {
+  "name": "Latur",
+  "state": "Maharashtra",
+  "population": 382940,
+  "lat": 18.3972,
+  "lon": 76.5678
+ },
+ {
+  "name": "Dhule",
+  "state": "Maharashtra",
+  "population": 375559,
+  "lat": 20.9013,
+  "lon": 74.7774
+ },
+ {
+  "name": "Ahilyanagar",
+  "state": "Maharashtra",
+  "population": 367140,
+  "lat": 19.0946,
+  "lon": 74.7384
+ },
+ {
+  "name": "Chanda",
+  "state": "Maharashtra",
+  "population": 328351,
+  "lat": 19.9508,
+  "lon": 79.2952
+ },
+ {
+  "name": "Junagadh",
+  "state": "Gujarat",
+  "population": 319462,
+  "lat": 21.5197,
+  "lon": 70.4598
+ },
+ {
+  "name": "Parbhani",
+  "state": "Maharashtra",
+  "population": 307170,
+  "lat": 19.2686,
+  "lon": 76.7708
+ },
+ {
+  "name": "Gandhinagar",
+  "state": "Gujarat",
+  "population": 292797,
+  "lat": 23.2167,
+  "lon": 72.6833
+ },
+ {
+  "name": "Ichalkaranji",
+  "state": "Maharashtra",
+  "population": 287353,
+  "lat": 16.6912,
+  "lon": 74.4605
+ },
+ {
+  "name": "Jalna",
+  "state": "Maharashtra",
+  "population": 285577,
+  "lat": 19.841,
+  "lon": 75.8864
+ },
+ {
+  "name": "Ambarnath",
+  "state": "Maharashtra",
+  "population": 253475,
+  "lat": 19.2,
+  "lon": 73.1667
+ },
+ {
+  "name": "Gandhidham",
+  "state": "Gujarat",
+  "population": 247992,
+  "lat": 23.0833,
+  "lon": 70.1333
+ },
+ {
+  "name": "Nadiad",
+  "state": "Gujarat",
+  "population": 225071,
+  "lat": 22.6939,
+  "lon": 72.8616
+ },
+ {
+  "name": "Morvi",
+  "state": "Gujarat",
+  "population": 210451,
+  "lat": 22.8173,
+  "lon": 70.8377
+ },
+ {
+  "name": "Anand",
+  "state": "Gujarat",
+  "population": 209410,
+  "lat": 22.5525,
+  "lon": 72.9552
+ },
+ {
+  "name": "Panvel",
+  "state": "Maharashtra",
+  "population": 195373,
+  "lat": 18.9888,
+  "lon": 73.1101
+ },
+ {
+  "name": "Mahesana",
+  "state": "Gujarat",
+  "population": 190753,
+  "lat": 23.5986,
+  "lon": 72.3847
+ },
+ {
+  "name": "Bhusawal",
+  "state": "Maharashtra",
+  "population": 187421,
+  "lat": 21.0436,
+  "lon": 75.7851
+ },
+ {
+  "name": "Surendranagar",
+  "state": "Gujarat",
+  "population": 179628,
+  "lat": 22.7271,
+  "lon": 71.6486
+ },
+ {
+  "name": "Badlapur",
+  "state": "Maharashtra",
+  "population": 174226,
+  "lat": 19.1552,
+  "lon": 73.2655
+ },
+ {
+  "name": "Veraval",
+  "state": "Gujarat",
+  "population": 171121,
+  "lat": 20.9077,
+  "lon": 70.3679
+ },
+ {
+  "name": "Navsari",
+  "state": "Gujarat",
+  "population": 171109,
+  "lat": 20.9424,
+  "lon": 72.9247
+ },
+ {
+  "name": "Bharuch",
+  "state": "Gujarat",
+  "population": 169007,
+  "lat": 21.6948,
+  "lon": 72.9805
+ },
+ {
+  "name": "Vapi",
+  "state": "Gujarat",
+  "population": 163630,
+  "lat": 20.3717,
+  "lon": 72.9049
+ },
+ {
+  "name": "Porbandar",
+  "state": "Gujarat",
+  "population": 152760,
+  "lat": 21.6422,
+  "lon": 69.6093
+ },
+ {
+  "name": "Bhuj",
+  "state": "Gujarat",
+  "population": 148834,
+  "lat": 23.254,
+  "lon": 69.6693
+ },
+ {
+  "name": "Beed",
+  "state": "Maharashtra",
+  "population": 146709,
+  "lat": 18.9892,
+  "lon": 75.7563
+ },
+ {
+  "name": "Godhra",
+  "state": "Gujarat",
+  "population": 143644,
+  "lat": 22.7755,
+  "lon": 73.6149
+ },
+ {
+  "name": "Palanpur",
+  "state": "Gujarat",
+  "population": 141592,
+  "lat": 24.1713,
+  "lon": 72.4383
+ },
+ {
+  "name": "Valsad",
+  "state": "Gujarat",
+  "population": 139764,
+  "lat": 20.6101,
+  "lon": 72.9343
+ },
+ {
+  "name": "Kalol",
+  "state": "Gujarat",
+  "population": 134426,
+  "lat": 23.2466,
+  "lon": 72.4951
+ },
+ {
+  "name": "Patan",
+  "state": "Gujarat",
+  "population": 133737,
+  "lat": 23.8507,
+  "lon": 72.1296
+ },
+ {
+  "name": "Gondia",
+  "state": "Maharashtra",
+  "population": 132813,
+  "lat": 21.4603,
+  "lon": 80.192
+ },
+ {
+  "name": "Botad",
+  "state": "Gujarat",
+  "population": 130327,
+  "lat": 22.1692,
+  "lon": 71.6667
+ },
+ {
+  "name": "Yavatmal",
+  "state": "Maharashtra",
+  "population": 128175,
+  "lat": 20.3932,
+  "lon": 78.132
+ },
+ {
+  "name": "Vejalpur",
+  "state": "Gujarat",
+  "population": 121610,
+  "lat": 22.6902,
+  "lon": 73.563
+ },
+ {
+  "name": "Satara",
+  "state": "Maharashtra",
+  "population": 120195,
+  "lat": 17.6859,
+  "lon": 73.9933
+ },
+ {
+  "name": "Dohad",
+  "state": "Gujarat",
+  "population": 118846,
+  "lat": 22.8328,
+  "lon": 74.2599
+ },
+ {
+  "name": "Barshi",
+  "state": "Maharashtra",
+  "population": 118722,
+  "lat": 18.2345,
+  "lon": 75.6928
+ },
+ {
+  "name": "Jetpur",
+  "state": "Gujarat",
+  "population": 118302,
+  "lat": 21.7548,
+  "lon": 70.6235
+ },
+ {
+  "name": "Amreli",
+  "state": "Gujarat",
+  "population": 117967,
+  "lat": 21.5998,
+  "lon": 71.2117
+ },
+ {
+  "name": "Wardha",
+  "state": "Maharashtra",
+  "population": 113759,
+  "lat": 20.7393,
+  "lon": 78.5978
+ },
+ {
+  "name": "Achalpur",
+  "state": "Maharashtra",
+  "population": 112311,
+  "lat": 21.2567,
+  "lon": 77.5101
+ },
+ {
+  "name": "Gondal",
+  "state": "Gujarat",
+  "population": 112197,
+  "lat": 21.9607,
+  "lon": 70.8025
+ },
+ {
+  "name": "Dharashiv",
+  "state": "Maharashtra",
+  "population": 112085,
+  "lat": 18.1816,
+  "lon": 76.0389
+ },
+ {
+  "name": "Deesa",
+  "state": "Gujarat",
+  "population": 111160,
+  "lat": 24.2561,
+  "lon": 72.1793
+ },
+ {
+  "name": "Nandurbar",
+  "state": "Maharashtra",
+  "population": 111037,
+  "lat": 21.3667,
+  "lon": 74.2405
+ },
+ {
+  "name": "Udgir",
+  "state": "Maharashtra",
+  "population": 103550,
+  "lat": 18.3926,
+  "lon": 77.1176
+ },
+ {
+  "name": "Hinganghat",
+  "state": "Maharashtra",
+  "population": 101805,
+  "lat": 20.5487,
+  "lon": 78.8398
+ },
+ {
+  "name": "Khambhat",
+  "state": "Gujarat",
+  "population": 99164,
+  "lat": 22.3174,
+  "lon": 72.6192
+ },
+ {
+  "name": "Pandharpur",
+  "state": "Maharashtra",
+  "population": 98923,
+  "lat": 17.6792,
+  "lon": 75.331
+ },
+ {
+  "name": "Mahuva",
+  "state": "Gujarat",
+  "population": 98519,
+  "lat": 21.0901,
+  "lon": 71.769
+ },
+ {
+  "name": "Chalisgaon",
+  "state": "Maharashtra",
+  "population": 97551,
+  "lat": 20.4578,
+  "lon": 75.016
+ },
+ {
+  "name": "Amalner",
+  "state": "Maharashtra",
+  "population": 97369,
+  "lat": 21.0398,
+  "lon": 75.0589
+ },
+ {
+  "name": "Sanand",
+  "state": "Gujarat",
+  "population": 95890,
+  "lat": 22.9923,
+  "lon": 72.3818
+ },
+ {
+  "name": "Parli Vaijnath",
+  "state": "Maharashtra",
+  "population": 94863,
+  "lat": 18.8506,
+  "lon": 76.5316
+ },
+ {
+  "name": "Khamgaon",
+  "state": "Maharashtra",
+  "population": 94604,
+  "lat": 20.7074,
+  "lon": 76.5683
+ },
+ {
+  "name": "Akot",
+  "state": "Maharashtra",
+  "population": 92637,
+  "lat": 21.0963,
+  "lon": 77.0588
+ },
+ {
+  "name": "Ballarpur",
+  "state": "Maharashtra",
+  "population": 92146,
+  "lat": 19.847,
+  "lon": 79.3458
+ },
+ {
+  "name": "Bhandara",
+  "state": "Maharashtra",
+  "population": 91845,
+  "lat": 21.1682,
+  "lon": 79.6488
+ },
+ {
+  "name": "Ankleshwar",
+  "state": "Gujarat",
+  "population": 89457,
+  "lat": 21.6324,
+  "lon": 72.99
+ },
+ {
+  "name": "Shrirampur",
+  "state": "Maharashtra",
+  "population": 89282,
+  "lat": 19.622,
+  "lon": 74.657
+ },
+ {
+  "name": "Anjar",
+  "state": "Gujarat",
+  "population": 87183,
+  "lat": 23.1132,
+  "lon": 70.0267
+ },
+ {
+  "name": "Kamthi",
+  "state": "Maharashtra",
+  "population": 86793,
+  "lat": 21.2161,
+  "lon": 79.1973
+ },
+ {
+  "name": "Hingoli",
+  "state": "Maharashtra",
+  "population": 85103,
+  "lat": 19.7146,
+  "lon": 77.1424
+ },
+ {
+  "name": "Dhoraji",
+  "state": "Gujarat",
+  "population": 84545,
+  "lat": 21.7336,
+  "lon": 70.45
+ },
+ {
+  "name": "Kadi",
+  "state": "Gujarat",
+  "population": 81404,
+  "lat": 23.2991,
+  "lon": 72.3336
+ },
+ {
+  "name": "Himatnagar",
+  "state": "Gujarat",
+  "population": 81137,
+  "lat": 23.5989,
+  "lon": 72.966
+ },
+ {
+  "name": "Dholka",
+  "state": "Gujarat",
+  "population": 80945,
+  "lat": 22.7273,
+  "lon": 72.4413
+ },
+ {
+  "name": "Manmad",
+  "state": "Maharashtra",
+  "population": 80058,
+  "lat": 20.2533,
+  "lon": 74.4376
+ },
+ {
+  "name": "Washim",
+  "state": "Maharashtra",
+  "population": 78387,
+  "lat": 20.1113,
+  "lon": 77.133
+ },
+ {
+  "name": "Savarkundla",
+  "state": "Gujarat",
+  "population": 78354,
+  "lat": 21.3373,
+  "lon": 71.3035
+ },
+ {
+  "name": "Shirpur",
+  "state": "Maharashtra",
+  "population": 76905,
+  "lat": 21.3482,
+  "lon": 74.8804
+ },
+ {
+  "name": "Kundla",
+  "state": "Gujarat",
+  "population": 76809,
+  "lat": 21.3422,
+  "lon": 71.3063
+ },
+ {
+  "name": "Visnagar",
+  "state": "Gujarat",
+  "population": 76753,
+  "lat": 23.6986,
+  "lon": 72.5521
+ },
+ {
+  "name": "Ratnagiri",
+  "state": "Maharashtra",
+  "population": 76229,
+  "lat": 16.9915,
+  "lon": 73.3102
+ },
+ {
+  "name": "Keshod",
+  "state": "Gujarat",
+  "population": 76193,
+  "lat": 21.3033,
+  "lon": 70.2486
+ },
+ {
+  "name": "Dhrangadhra",
+  "state": "Gujarat",
+  "population": 75578,
+  "lat": 22.9917,
+  "lon": 71.4679
+ },
+ {
+  "name": "Ambajogai",
+  "state": "Maharashtra",
+  "population": 74114,
+  "lat": 18.7331,
+  "lon": 76.3862
+ },
+ {
+  "name": "Pusad",
+  "state": "Maharashtra",
+  "population": 73046,
+  "lat": 19.9127,
+  "lon": 77.5784
+ },
+ {
+  "name": "Chopda",
+  "state": "Maharashtra",
+  "population": 72783,
+  "lat": 21.2458,
+  "lon": 75.2995
+ },
+ {
+  "name": "Palghar",
+  "state": "Maharashtra",
+  "population": 72335,
+  "lat": 19.6969,
+  "lon": 72.7654
+ },
+ {
+  "name": "Khopoli",
+  "state": "Maharashtra",
+  "population": 71141,
+  "lat": 18.7856,
+  "lon": 73.3459
+ },
+ {
+  "name": "Mangrol",
+  "state": "Gujarat",
+  "population": 69779,
+  "lat": 21.1227,
+  "lon": 70.1148
+ },
+ {
+  "name": "Basmat",
+  "state": "Maharashtra",
+  "population": 68846,
+  "lat": 19.3287,
+  "lon": 77.1575
+ },
+ {
+  "name": "Karanja",
+  "state": "Maharashtra",
+  "population": 67907,
+  "lat": 20.4827,
+  "lon": 77.4886
+ },
+ {
+  "name": "Malkapur",
+  "state": "Maharashtra",
+  "population": 67740,
+  "lat": 20.8855,
+  "lon": 76.1993
+ },
+ {
+  "name": "Modasa",
+  "state": "Gujarat",
+  "population": 67648,
+  "lat": 23.4625,
+  "lon": 73.2986
+ },
+ {
+  "name": "Buldana",
+  "state": "Maharashtra",
+  "population": 67431,
+  "lat": 20.5293,
+  "lon": 76.1846
+ },
+ {
+  "name": "Urun-Islampur",
+  "state": "Maharashtra",
+  "population": 67391,
+  "lat": 17.05,
+  "lon": 74.2667
+ },
+ {
+  "name": "Sangamner",
+  "state": "Maharashtra",
+  "population": 67309,
+  "lat": 19.5678,
+  "lon": 74.2115
+ },
+ {
+  "name": "Sinnar",
+  "state": "Maharashtra",
+  "population": 65299,
+  "lat": 19.8451,
+  "lon": 73.9987
+ },
+ {
+  "name": "Kopargaon",
+  "state": "Maharashtra",
+  "population": 65273,
+  "lat": 19.8824,
+  "lon": 74.4761
+ },
+ {
+  "name": "Palitana",
+  "state": "Gujarat",
+  "population": 64497,
+  "lat": 21.5252,
+  "lon": 71.8231
+ },
+ {
+  "name": "Halol",
+  "state": "Gujarat",
+  "population": 64265,
+  "lat": 22.5032,
+  "lon": 73.4724
+ },
+ {
+  "name": "Borsad",
+  "state": "Gujarat",
+  "population": 63377,
+  "lat": 22.4079,
+  "lon": 72.8982
+ },
+ {
+  "name": "Nipani",
+  "state": "Maharashtra",
+  "population": 62865,
+  "lat": 16.399,
+  "lon": 74.3829
+ },
+ {
+  "name": "Okha",
+  "state": "Gujarat",
+  "population": 62052,
+  "lat": 22.4676,
+  "lon": 69.07
+ },
+ {
+  "name": "Siddhapur",
+  "state": "Gujarat",
+  "population": 61867,
+  "lat": 23.9178,
+  "lon": 72.3721
+ },
+ {
+  "name": "Shahada",
+  "state": "Maharashtra",
+  "population": 61376,
+  "lat": 21.5454,
+  "lon": 74.4711
+ },
+ {
+  "name": "Bardoli",
+  "state": "Gujarat",
+  "population": 60821,
+  "lat": 21.123,
+  "lon": 73.1115
+ },
+ {
+  "name": "Bhadravati",
+  "state": "Maharashtra",
+  "population": 60565,
+  "lat": 20.1001,
+  "lon": 79.1144
+ },
+ {
+  "name": "Shegaon",
+  "state": "Maharashtra",
+  "population": 59672,
+  "lat": 20.7932,
+  "lon": 76.6992
+ },
+ {
+  "name": "Pachora",
+  "state": "Maharashtra",
+  "population": 59609,
+  "lat": 20.6673,
+  "lon": 75.353
+ },
+ {
+  "name": "Wani",
+  "state": "Maharashtra",
+  "population": 58840,
+  "lat": 20.0551,
+  "lon": 78.9531
+ },
+ {
+  "name": "Upleta",
+  "state": "Gujarat",
+  "population": 58775,
+  "lat": 21.7401,
+  "lon": 70.2826
+ },
+ {
+  "name": "Lonavla",
+  "state": "Maharashtra",
+  "population": 58562,
+  "lat": 18.7527,
+  "lon": 73.4057
+ },
+ {
+  "name": "Una",
+  "state": "Gujarat",
+  "population": 58528,
+  "lat": 20.8232,
+  "lon": 71.0379
+ },
+ {
+  "name": "Sillod",
+  "state": "Maharashtra",
+  "population": 58230,
+  "lat": 20.303,
+  "lon": 75.6528
+ },
+ {
+  "name": "Chikhli",
+  "state": "Maharashtra",
+  "population": 57889,
+  "lat": 20.3505,
+  "lon": 76.2577
+ },
+ {
+  "name": "Unjha",
+  "state": "Gujarat",
+  "population": 57108,
+  "lat": 23.8037,
+  "lon": 72.391
+ },
+ {
+  "name": "Talegaon Dabhade",
+  "state": "Maharashtra",
+  "population": 56435,
+  "lat": 18.735,
+  "lon": 73.6756
+ },
+ {
+  "name": "Anjangaon",
+  "state": "Maharashtra",
+  "population": 56380,
+  "lat": 21.1652,
+  "lon": 77.3091
+ },
+ {
+  "name": "Dabhoi",
+  "state": "Gujarat",
+  "population": 56253,
+  "lat": 22.1833,
+  "lon": 73.4333
+ },
+ {
+  "name": "Viramgam",
+  "state": "Gujarat",
+  "population": 55821,
+  "lat": 23.1256,
+  "lon": 72.0501
+ },
+ {
+  "name": "Karad",
+  "state": "Maharashtra",
+  "population": 55663,
+  "lat": 17.2894,
+  "lon": 74.1818
+ },
+ {
+  "name": "Petlad",
+  "state": "Gujarat",
+  "population": 55330,
+  "lat": 22.4768,
+  "lon": 72.7999
+ },
+ {
+  "name": "Chiplun",
+  "state": "Maharashtra",
+  "population": 55139,
+  "lat": 17.5334,
+  "lon": 73.5093
+ },
+ {
+  "name": "Sihor",
+  "state": "Gujarat",
+  "population": 54547,
+  "lat": 21.7113,
+  "lon": 71.9618
+ },
+ {
+  "name": "Deglur",
+  "state": "Maharashtra",
+  "population": 54493,
+  "lat": 18.5483,
+  "lon": 77.5769
+ },
+ {
+  "name": "Baramati",
+  "state": "Maharashtra",
+  "population": 54415,
+  "lat": 18.1517,
+  "lon": 74.5777
+ },
+ {
+  "name": "Garhchiroli",
+  "state": "Maharashtra",
+  "population": 54152,
+  "lat": 20.1806,
+  "lon": 80.0052
+ },
+ {
+  "name": "Umred",
+  "state": "Maharashtra",
+  "population": 53971,
+  "lat": 20.854,
+  "lon": 79.3247
+ },
+ {
+  "name": "Phaltan",
+  "state": "Maharashtra",
+  "population": 53202,
+  "lat": 17.9911,
+  "lon": 74.4318
+ },
+ {
+  "name": "Bilimora",
+  "state": "Gujarat",
+  "population": 53187,
+  "lat": 20.7696,
+  "lon": 72.9613
+ },
+ {
+  "name": "Mandvi",
+  "state": "Gujarat",
+  "population": 51376,
+  "lat": 22.8328,
+  "lon": 69.3524
+ },
+ {
+  "name": "Ozar",
+  "state": "Maharashtra",
+  "population": 51297,
+  "lat": 20.0947,
+  "lon": 73.9282
+ },
+ {
+  "name": "Dahanu",
+  "state": "Maharashtra",
+  "population": 50287,
+  "lat": 19.9678,
+  "lon": 72.7126
+ },
+ {
+  "name": "Gangakher",
+  "state": "Maharashtra",
+  "population": 49891,
+  "lat": 18.9696,
+  "lon": 76.7495
+ },
+ {
+  "name": "Yeola",
+  "state": "Maharashtra",
+  "population": 49826,
+  "lat": 20.0424,
+  "lon": 74.4894
+ },
+ {
+  "name": "Majalgaon",
+  "state": "Maharashtra",
+  "population": 49453,
+  "lat": 19.1551,
+  "lon": 76.2099
+ },
+ {
+  "name": "Daund",
+  "state": "Maharashtra",
+  "population": 49450,
+  "lat": 18.4652,
+  "lon": 74.5837
+ },
+ {
+  "name": "Kapadvanj",
+  "state": "Gujarat",
+  "population": 49308,
+  "lat": 23.023,
+  "lon": 73.0711
+ },
+ {
+  "name": "Jaisingpur",
+  "state": "Maharashtra",
+  "population": 48510,
+  "lat": 16.7764,
+  "lon": 74.5536
+ },
+ {
+  "name": "Jasdan",
+  "state": "Gujarat",
+  "population": 48483,
+  "lat": 22.0371,
+  "lon": 71.2079
+ },
+ {
+  "name": "Vite",
+  "state": "Maharashtra",
+  "population": 48289,
+  "lat": 17.2734,
+  "lon": 74.5379
+ },
+ {
+  "name": "Warud",
+  "state": "Maharashtra",
+  "population": 47817,
+  "lat": 21.471,
+  "lon": 78.2696
+ },
+ {
+  "name": "Wankaner",
+  "state": "Gujarat",
+  "population": 47814,
+  "lat": 22.612,
+  "lon": 70.9438
+ },
+ {
+  "name": "Umarkhed",
+  "state": "Maharashtra",
+  "population": 47458,
+  "lat": 19.6014,
+  "lon": 77.6888
+ },
+ {
+  "name": "Jodhpur",
+  "state": "Gujarat",
+  "population": 47329,
+  "lat": 21.9017,
+  "lon": 70.0327
+ },
+ {
+  "name": "Selu",
+  "state": "Maharashtra",
+  "population": 46915,
+  "lat": 19.4551,
+  "lon": 76.4407
+ },
+ {
+  "name": "Dondaicha",
+  "state": "Maharashtra",
+  "population": 46767,
+  "lat": 21.3236,
+  "lon": 74.568
+ },
+ {
+  "name": "Jamner",
+  "state": "Maharashtra",
+  "population": 46762,
+  "lat": 20.8095,
+  "lon": 75.7777
+ },
+ {
+  "name": "Padra",
+  "state": "Gujarat",
+  "population": 46660,
+  "lat": 22.2398,
+  "lon": 73.0845
+ },
+ {
+  "name": "Warora",
+  "state": "Maharashtra",
+  "population": 46532,
+  "lat": 20.2289,
+  "lon": 79.0028
+ },
+ {
+  "name": "Ranavav",
+  "state": "Gujarat",
+  "population": 46018,
+  "lat": 21.6873,
+  "lon": 69.7448
+ },
+ {
+  "name": "Mehkar",
+  "state": "Maharashtra",
+  "population": 45248,
+  "lat": 20.1505,
+  "lon": 76.5684
+ },
+ {
+  "name": "Tumsar",
+  "state": "Maharashtra",
+  "population": 44869,
+  "lat": 21.3833,
+  "lon": 79.7333
+ },
+ {
+  "name": "Digras",
+  "state": "Maharashtra",
+  "population": 44767,
+  "lat": 20.1035,
+  "lon": 77.7185
+ },
+ {
+  "name": "Balapur",
+  "state": "Maharashtra",
+  "population": 44594,
+  "lat": 20.6661,
+  "lon": 76.7739
+ },
+ {
+  "name": "Nandura",
+  "state": "Maharashtra",
+  "population": 44419,
+  "lat": 20.8342,
+  "lon": 76.4592
+ },
+ {
+  "name": "Jintur",
+  "state": "Maharashtra",
+  "population": 44291,
+  "lat": 19.6119,
+  "lon": 76.6874
+ },
+ {
+  "name": "Varangaon",
+  "state": "Maharashtra",
+  "population": 44067,
+  "lat": 21.0177,
+  "lon": 75.9104
+ },
+ {
+  "name": "Ahmadpur",
+  "state": "Maharashtra",
+  "population": 43936,
+  "lat": 18.7062,
+  "lon": 76.9373
+ },
+ {
+  "name": "Jambusar",
+  "state": "Gujarat",
+  "population": 43344,
+  "lat": 22.0524,
+  "lon": 72.8007
+ },
+ {
+  "name": "Katol",
+  "state": "Maharashtra",
+  "population": 43267,
+  "lat": 21.2739,
+  "lon": 78.5858
+ },
+ {
+  "name": "Arvi",
+  "state": "Maharashtra",
+  "population": 42822,
+  "lat": 20.9959,
+  "lon": 78.2291
+ },
+ {
+  "name": "Limbdi",
+  "state": "Gujarat",
+  "population": 42769,
+  "lat": 22.5651,
+  "lon": 71.8108
+ },
+ {
+  "name": "Dahegam",
+  "state": "Gujarat",
+  "population": 42632,
+  "lat": 23.169,
+  "lon": 72.8216
+ },
+ {
+  "name": "Than",
+  "state": "Gujarat",
+  "population": 42508,
+  "lat": 22.5742,
+  "lon": 71.1994
+ },
+ {
+  "name": "Baola",
+  "state": "Gujarat",
+  "population": 42458,
+  "lat": 22.8284,
+  "lon": 72.3636
+ },
+ {
+  "name": "Idar",
+  "state": "Gujarat",
+  "population": 42306,
+  "lat": 23.8414,
+  "lon": 73.0007
+ },
+ {
+  "name": "Kannad",
+  "state": "Maharashtra",
+  "population": 42056,
+  "lat": 20.2568,
+  "lon": 75.1379
+ },
+ {
+  "name": "Khambhaliya",
+  "state": "Gujarat",
+  "population": 41734,
+  "lat": 22.2068,
+  "lon": 69.6503
+ },
+ {
+  "name": "Paithan",
+  "state": "Maharashtra",
+  "population": 41536,
+  "lat": 19.4751,
+  "lon": 75.3856
+ },
+ {
+  "name": "Kodinar",
+  "state": "Gujarat",
+  "population": 41492,
+  "lat": 20.7939,
+  "lon": 70.7022
+ },
+ {
+  "name": "Vaijapur",
+  "state": "Maharashtra",
+  "population": 41296,
+  "lat": 19.9267,
+  "lon": 74.7275
+ },
+ {
+  "name": "Chakan",
+  "state": "Maharashtra",
+  "population": 41113,
+  "lat": 18.7606,
+  "lon": 73.8635
+ },
+ {
+  "name": "Vadgaon",
+  "state": "Maharashtra",
+  "population": 40884,
+  "lat": 20.3759,
+  "lon": 78.1126
+ },
+ {
+  "name": "Murtajapur",
+  "state": "Maharashtra",
+  "population": 40295,
+  "lat": 20.733,
+  "lon": 77.3669
+ },
+ {
+  "name": "Akalkot",
+  "state": "Maharashtra",
+  "population": 40103,
+  "lat": 17.5253,
+  "lon": 76.2061
+ }
+]
