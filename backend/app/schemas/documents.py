@@ -5,7 +5,7 @@ from pydantic import BaseModel
 
 
 class DocumentItem(BaseModel):
-    kind: Literal["research", "finance"]
+    kind: Literal["research", "finance", "plan"]
     id: int
     title: str
     created_at: datetime
