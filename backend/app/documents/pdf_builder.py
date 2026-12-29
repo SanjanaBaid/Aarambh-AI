@@ -14,9 +14,6 @@ FONT_FILES = {
     "Latin": "NotoSans",
     "Devanagari": "NotoSansDevanagari",
     "Gujarati": "NotoSansGujarati",
-    "Bengali": "NotoSansBengali",
-    "Tamil": "NotoSansTamil",
-    "Telugu": "NotoSansTelugu",
 }
 
 SCRIPT_FOR_LANGUAGE = {
@@ -24,9 +21,6 @@ SCRIPT_FOR_LANGUAGE = {
     "hi": "Devanagari",
     "mr": "Devanagari",
     "gu": "Gujarati",
-    "bn": "Bengali",
-    "ta": "Tamil",
-    "te": "Telugu",
 }
 
 NAVY = (0, 20, 31)

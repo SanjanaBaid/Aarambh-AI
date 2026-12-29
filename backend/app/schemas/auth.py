@@ -1,8 +1,13 @@
-from typing import Literal, Optional
+from typing import Annotated, Literal, Optional
 
-from pydantic import BaseModel, ConfigDict, EmailStr, Field, model_validator
+from pydantic import BaseModel, BeforeValidator, ConfigDict, EmailStr, Field, model_validator
 
-Language = Literal["en", "hi", "gu", "mr", "bn", "ta", "te"]
+RETIRED_LANGUAGES = {"bn", "ta", "te"}
+
+Language = Annotated[
+    Literal["en", "hi", "gu", "mr"],
+    BeforeValidator(lambda value: "en" if value in RETIRED_LANGUAGES else value),
+]
 Stage = Literal["idea", "validating", "registered", "running"]
 
 class SignupRequest(BaseModel):

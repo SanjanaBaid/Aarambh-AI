@@ -61,6 +61,25 @@ PLAN_LABELS = {
         "total_profit": "અંદાજિત નફો",
         "note": "આ AI દ્વારા બનેલો મુસદ્દો છે. [કૌંસ] માંની દરેક વિગત ભરો અને મોકલતા પહેલાં દરેક દાવો તપાસો.",
     },
+    "mr": {
+        "title": "व्यवसाय योजना", "numbers": "मुख्य आकडे", "canvas": "बिझनेस मॉडेल कॅनव्हास",
+        "customer_segments": "ग्राहक", "value_propositions": "तुम्ही देत असलेले मूल्य",
+        "channels": "विक्रीचे मार्ग", "customer_relationships": "ग्राहक संबंध",
+        "revenue_streams": "कमाई कशी होते", "key_resources": "मुख्य साधने",
+        "key_activities": "मुख्य कामे", "key_partners": "मुख्य भागीदार",
+        "cost_structure": "खर्च", "executive_summary": "सारांश", "problem": "समस्या",
+        "solution": "उपाय", "target_market": "लक्ष्य बाजार", "marketing": "विपणन",
+        "operations": "कामकाज", "milestones": "पहिले 12 महिने", "risks": "धोके आणि उपाय",
+        "pitch": "पिच", "grant": "अनुदान अर्जाचा मसुदा", "project_title": "प्रकल्पाचे नाव",
+        "applicant_background": "अर्जदाराविषयी", "project_description": "प्रकल्पाचे वर्णन",
+        "social_impact": "सामाजिक परिणाम", "fund_utilisation": "निधीचा वापर",
+        "funding_needed": "लागणारा निधी", "tam": "वर्षाची एकूण बाजारपेठ",
+        "sam": "पोहोचण्याजोगी बाजारपेठ", "som": "पहिल्या वर्षाचे लक्ष्य",
+        "price": "प्रति वस्तू किंमत", "profit_per_item": "प्रति वस्तू नफा",
+        "break_even_units": "खर्च निघण्यासाठी महिन्याला वस्तू", "total_revenue": "अंदाजित विक्री",
+        "total_profit": "अंदाजित नफा",
+        "note": "हा AI ने तयार केलेला मसुदा आहे. कोणालाही पाठवण्यापूर्वी [चौकटी कंसातील] सर्व माहिती भरा आणि प्रत्येक दावा तपासा.",
+    },
 }
 
 COUNT_CODES = {"break_even_units"}

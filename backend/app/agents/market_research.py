@@ -10,9 +10,6 @@ LANGUAGE_NAMES = {
     "hi": "Hindi",
     "gu": "Gujarati",
     "mr": "Marathi",
-    "bn": "Bengali",
-    "ta": "Tamil",
-    "te": "Telugu",
 }
 
 SYSTEM_PROMPT = """You are Aarambh, a candid market research advisor for first-time, women and small-town entrepreneurs in India. You pressure-test business ideas before the founder spends money.

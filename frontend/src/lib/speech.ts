@@ -3,9 +3,6 @@ export const SPEECH_LOCALES: Record<string, string> = {
   hi: "hi-IN",
   gu: "gu-IN",
   mr: "mr-IN",
-  bn: "bn-IN",
-  ta: "ta-IN",
-  te: "te-IN",
 }
 
 function splitLong(sentence: string, limit: number): string[] {
