@@ -186,9 +186,9 @@ function TaskRow({ task, number, today, onUpdate }: RowProps) {
                 {t("advisor.skip")}
               </button>
             )}
-            {task.area !== "none" && (
-              <Link to={PAGES[task.area]} className="ml-auto flex items-center gap-1 underline-offset-4 hover:underline">
-                {t("advisor.open")} <ArrowRight className="h-4 w-4" />
+            {task.area in PAGES && (
+              <Link to={PAGES[task.area as keyof typeof PAGES]} className="ml-auto flex items-center gap-1 underline-offset-4 hover:underline">
+                {t("advisor.open", { page: "" })} <ArrowRight className="h-4 w-4" />
               </Link>
             )}
           </div>
@@ -215,6 +215,7 @@ export default function TodayCard({ stage, onProgress, onRegistered }: TodayProp
   const { t, i18n } = useTranslation()
   const day = useDay()
   const language = i18n.language as Language
+  const register = REGISTER[language as keyof typeof REGISTER] ?? REGISTER.en
   const key = `${language}-${stage}`
   const [loaded, setLoaded] = useState<{ key: string; data: Today } | null>(null)
   const [error, setError] = useState("")
@@ -351,14 +352,14 @@ export default function TodayCard({ stage, onProgress, onRegistered }: TodayProp
 
         {allDone && stage === "validating" && (
           <div className="space-y-3 rounded-2xl border-2 border-primary bg-accent p-4">
-            <h3 className="text-lg font-bold">{REGISTER[language][0]}</h3>
-            <p>{REGISTER[language][1]}</p>
+            <h3 className="text-lg font-bold">{register[0]}</h3>
+            <p>{register[1]}</p>
             <div className="flex flex-wrap items-center gap-3">
-              <Button onClick={() => window.confirm(REGISTER[language][4]) && onRegistered()}>
-                {REGISTER[language][3]}
+              <Button onClick={() => window.confirm(register[4]) && onRegistered()}>
+                {register[3]}
               </Button>
               <Link to="/schemes" className="font-semibold underline">
-                {REGISTER[language][2]}
+                {register[2]}
               </Link>
             </div>
           </div>

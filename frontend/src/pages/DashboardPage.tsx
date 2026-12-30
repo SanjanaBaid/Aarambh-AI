@@ -107,7 +107,7 @@ export default function DashboardPage() {
 
         {journey &&
           (working ? (
-            <TodayCard stage={stage} onProgress={loadJourney} />
+            <TodayCard stage={stage} onProgress={loadJourney} onRegistered={() => move("registered")} />
           ) : (
             <MonthCard status={journey.this_month} />
           ))}
