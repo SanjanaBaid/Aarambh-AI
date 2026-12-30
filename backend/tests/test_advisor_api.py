@@ -12,7 +12,9 @@ import app.models
 from app.api import advisor
 from app.api.deps import get_current_user
 from app import journey
+from app.agents.step_rules import linked_area
 from app.core.database import Base, get_db
+from app.models.advisor import ActionTask
 from app.integrations.groq_pool import AllKeysFailedError, groq_pool
 from app.models.tracker import MonthlyRecord
 from app.models.user import FounderProfile, User
@@ -53,6 +55,7 @@ def setup():
         with Session() as session:
             yield session.get(User, current["id"])
 
+    override_db.__wrapped_session__ = Session
     api.dependency_overrides[get_db] = override_db
     api.dependency_overrides[get_current_user] = override_user
     return TestClient(api), current, ids
@@ -259,8 +262,59 @@ def test_sales_from_before_registering_do_not_move_to_running(setup, monkeypatch
     assert client.post("/api/advisor/journey/check").json()["stage"] == "registered"
 
 
-def test_daily_steps_never_link_to_expansion(setup, monkeypatch):
+@pytest.mark.parametrize(
+    "area,title,how,expected",
+    [
+        ("expand", "Launch WhatsApp discount promo", "Post it in local groups", "none"),
+        ("research", "Set up online pre-order form", "Share the link in your community chat", "none"),
+        ("finance", "Sell five boxes", "Offer them to friends at a discount price", "none"),
+        ("finance", "Check your price per box", "Add up what one box costs", "finance"),
+        ("research", "List three competitors", "Note what they sell", "research"),
+        ("schemes", "Apply for FSSAI registration", "Keep your ID ready", "schemes"),
+        ("schemes", "पंजीकरण के कागज़ जुटाएँ", "पहचान पत्र रखें", "schemes"),
+    ],
+)
+def test_steps_link_only_to_the_page_they_are_about(area, title, how, expected):
+    assert linked_area(area, title, how) == expected
+
+
+def test_new_tracker_tasks_become_one_month_end_note(setup, monkeypatch):
     client, _, _ = setup
-    reply = steps(*FIRST).replace('"finance"', '"expand"')
-    script(monkeypatch, reply)
-    assert {task["area"] for task in today(client)["tasks"]} == {"none"}
+    reply = json.dumps(
+        {
+            "steps": [
+                {
+                    "title": title,
+                    "how": "Add today's orders to the tracker sheet",
+                    "why": "It helps",
+                    "minutes": 30,
+                    "area": "tracker",
+                }
+                for title in ("Log orders in tracker", "Update tracker", "Fill tracker")
+            ]
+        }
+    )
+    script(monkeypatch, reply, reply)
+    tasks = today(client)["tasks"]
+    assert [task["title"] for task in tasks] == ["Note today's sales and costs"]
+    assert "end of the month" in tasks[0]["how"]
+    assert tasks[0]["area"] == "none"
+
+
+def test_tasks_saved_earlier_are_corrected(setup, monkeypatch):
+    client, _, _ = setup
+    saved = (
+        ("Set up online pre-order form", "Share the form link in your community chat", "research"),
+        ("Launch WhatsApp discount promo", "Post it in local groups", "expand"),
+        ("Log orders in tracker", "Add today's orders to the tracker sheet", "tracker"),
+    )
+    script(monkeypatch, steps(*FIRST))
+    first = today(client)
+    with client.app.dependency_overrides[get_db].__wrapped_session__() as session:
+        for task, (title, how, area) in zip(first["tasks"], saved):
+            row = session.get(ActionTask, task["id"])
+            row.title, row.how, row.area = title, how, area
+        session.commit()
+    tasks = today(client)["tasks"]
+    assert [task["area"] for task in tasks] == ["none", "none", "none"]
+    assert tasks[2]["title"] == "Note today's sales and costs"

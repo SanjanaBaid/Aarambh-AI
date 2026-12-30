@@ -1,7 +1,7 @@
 from datetime import date
 from typing import Literal
 
-from pydantic import BaseModel, ConfigDict, Field, field_validator
+from pydantic import BaseModel, ConfigDict, Field
 
 from app.schemas.auth import Language
 
@@ -47,11 +47,6 @@ class TaskOut(LLMStep):
     language: str
     created_day: date
     closed_day: date | None = None
-
-    @field_validator("area", mode="before")
-    @classmethod
-    def no_expansion_before_launch(cls, value):
-        return "none" if value == "expand" else value
 
 
 class TodayIn(BaseModel):
