@@ -1,31 +1,26 @@
-import { useState, type FormEvent } from "react"
+import { useCallback, useEffect, useState } from "react"
 import { Link, useNavigate } from "react-router-dom"
 import { useTranslation } from "react-i18next"
 import {
   Calculator,
-  Check,
   FileText,
   Landmark,
   Lightbulb,
   LogOut,
   MapPin,
-  Send,
   TrendingUp,
   Users,
 } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
-import { Input } from "@/components/ui/input"
 import AppHeader from "@/components/AppHeader"
 import SideBrand from "@/components/SideBrand"
-import ListenButton from "@/components/ListenButton"
-import VoiceButton from "@/components/VoiceButton"
+import JourneyCard from "@/components/JourneyCard"
+import MonthCard from "@/components/MonthCard"
+import AdvisorChat from "@/components/AdvisorChat"
+import TodayCard from "@/components/TodayCard"
 import { useAuth } from "@/context/AuthContext"
-import { useSpeechSynthesis } from "@/hooks/useSpeechSynthesis"
-import { useVoiceLanguage } from "@/hooks/useVoiceLanguage"
-import { api, type Stage } from "@/services/api"
-
-const JOURNEY: Stage[] = ["idea", "validating", "registered", "running"]
+import { api, type Journey, type Stage } from "@/services/api"
 
 const MODULES = [
   { id: "research", icon: Lightbulb, to: "/research" },
@@ -36,45 +31,36 @@ const MODULES = [
   { id: "tracker", icon: TrendingUp, to: "/tracker" },
 ] as const
 
-interface Message {
-  role: "user" | "assistant"
-  text: string
-}
-
 export default function DashboardPage() {
-  const { user, logout } = useAuth()
+  const { user, logout, refreshUser } = useAuth()
   const navigate = useNavigate()
   const { t } = useTranslation()
-  const voiceLanguage = useVoiceLanguage()
-  const { speak } = useSpeechSynthesis(voiceLanguage)
-  const [messages, setMessages] = useState<Message[]>([])
-  const [input, setInput] = useState("")
-  const [sending, setSending] = useState(false)
-
   const profile = user?.profile
-  const current = JOURNEY.findIndex((code) => code === profile?.business_stage)
+  const [journey, setJourney] = useState<Journey | null>(null)
+  const [error, setError] = useState("")
+  const savedStage = profile?.business_stage
+  const stage: Stage = journey?.stage ?? savedStage ?? "idea"
+  const working = stage === "idea" || stage === "validating"
 
-  const ask = async (text: string, spoken: boolean) => {
-    const trimmed = text.trim()
-    if (!trimmed || sending) return
-    setInput("")
-    setMessages((m) => [...m, { role: "user", text: trimmed }])
-    setSending(true)
+  const showError = useCallback((err: Error) => setError(err.message), [])
+
+  const loadJourney = useCallback(() => {
+    api.checkJourney().then(setJourney).catch(showError)
+  }, [showError])
+
+  useEffect(loadJourney, [loadJourney])
+
+  useEffect(() => {
+    if (journey && journey.stage !== savedStage) refreshUser().catch(showError)
+  }, [journey, savedStage, refreshUser, showError])
+
+  const move = async (target: Stage) => {
+    setError("")
     try {
-      const res = await api.chatTest(trimmed)
-      setMessages((m) => [...m, { role: "assistant", text: res.reply }])
-      if (spoken) speak(res.reply)
+      setJourney(await api.setStage(target))
     } catch (err) {
-      const message = err instanceof Error ? err.message : t("dashboard.genericError")
-      setMessages((m) => [...m, { role: "assistant", text: message }])
-    } finally {
-      setSending(false)
+      showError(err as Error)
     }
-  }
-
-  const send = (e: FormEvent) => {
-    e.preventDefault()
-    ask(input, false)
   }
 
   return (
@@ -110,32 +96,20 @@ export default function DashboardPage() {
           </p>
         </section>
 
-        <Card>
-          <CardHeader>
-            <CardTitle>{t("dashboard.yourJourney")}</CardTitle>
-          </CardHeader>
-          <CardContent>
-            <ol className="grid gap-3 sm:grid-cols-4">
-              {JOURNEY.map((code, i) => (
-                <li
-                  key={code}
-                  className={`flex items-center gap-3 rounded-xl border-2 p-3 ${
-                    i === current ? "border-primary bg-accent" : "border-border"
-                  }`}
-                >
-                  <span
-                    className={`grid h-8 w-8 place-items-center rounded-full text-sm font-semibold ${
-                      i <= current ? "bg-primary text-primary-foreground" : "bg-muted"
-                    }`}
-                  >
-                    {i < current ? <Check className="h-4 w-4" /> : i + 1}
-                  </span>
-                  <span className="font-medium">{t(`dashboard.journey.${code}`)}</span>
-                </li>
-              ))}
-            </ol>
-          </CardContent>
-        </Card>
+        {error && (
+          <p role="alert" className="text-sm text-destructive">
+            {error}
+          </p>
+        )}
+
+        <JourneyCard stage={stage} journey={journey} onMove={move} />
+
+        {journey &&
+          (working ? (
+            <TodayCard stage={stage} onProgress={loadJourney} />
+          ) : (
+            <MonthCard status={journey.this_month} />
+          ))}
 
         <section className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {MODULES.map(({ id, icon: Icon, to }) => {
@@ -168,53 +142,7 @@ export default function DashboardPage() {
           })}
         </section>
 
-        <Card>
-          <CardHeader>
-            <CardTitle>{t("dashboard.askTitle")}</CardTitle>
-          </CardHeader>
-          <CardContent className="space-y-4">
-            <div className="max-h-96 space-y-3 overflow-y-auto">
-              {messages.length === 0 && (
-                <p className="text-muted-foreground">{t("dashboard.askHint")}</p>
-              )}
-              {messages.map((m, i) => (
-                <div
-                  key={i}
-                  className={
-                    m.role === "user"
-                      ? "ml-auto max-w-[85%] whitespace-pre-wrap rounded-2xl bg-primary px-4 py-2 text-primary-foreground"
-                      : "max-w-[85%] space-y-2"
-                  }
-                >
-                  {m.role === "user" ? (
-                    m.text
-                  ) : (
-                    <>
-                      <div className="whitespace-pre-wrap rounded-2xl bg-muted px-4 py-2 text-foreground">
-                        {m.text}
-                      </div>
-                      <ListenButton text={m.text} />
-                    </>
-                  )}
-                </div>
-              ))}
-              {sending && <p className="text-sm text-muted-foreground">{t("dashboard.thinking")}</p>}
-            </div>
-            <form onSubmit={send} className="flex gap-2">
-              <Input
-                value={input}
-                onChange={(e) => setInput(e.target.value)}
-                placeholder={t("dashboard.askPlaceholder")}
-                aria-label={t("dashboard.askAria")}
-              />
-              <Button type="submit" size="lg" disabled={sending} className="gap-2">
-                <Send className="h-4 w-4" /> {t("dashboard.send")}
-              </Button>
-            </form>
-            <VoiceButton onText={(text) => ask(text, true)} />
-            <p className="text-sm text-muted-foreground">{t("voice.tapToSpeak")}</p>
-          </CardContent>
-        </Card>
+        <AdvisorChat onMoved={loadJourney} />
       </main>
     </div>
   )
