@@ -22,7 +22,6 @@ const PAGES = {
   schemes: "/schemes",
   mentors: "/mentors",
   tracker: "/tracker",
-  expand: "/expand",
 } as const
 
 const pending = new Map<string, Promise<Today>>()
@@ -188,7 +187,7 @@ function TaskRow({ task, number, today, onUpdate }: RowProps) {
             )}
             {task.area !== "none" && (
               <Link to={PAGES[task.area]} className="ml-auto flex items-center gap-1 underline-offset-4 hover:underline">
-                {t("advisor.open")} <ArrowRight className="h-4 w-4" />
+                {t("advisor.open", { page: t(`dashboard.modules.${task.area}.title`) })} <ArrowRight className="h-4 w-4" />
               </Link>
             )}
           </div>

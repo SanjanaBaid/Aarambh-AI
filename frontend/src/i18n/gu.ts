@@ -9,7 +9,7 @@ export const gu: Translation = {
     failed: "તમારાં પગલાં બદલી શકાયાં નહીં",
     why: "કેમ:",
     minutes: "{{n}} મિનિટ",
-    open: "ખોલો",
+    open: "{{page}} ખોલો",
     celebrate: "બધું પૂરું. નવાં પગલાં કાલે આવશે.",
     knows: "આરંભ જાણે છે:",
     clear: "ચેટ કાઢો",

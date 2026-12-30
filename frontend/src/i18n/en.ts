@@ -7,7 +7,7 @@ export const en = {
     failed: "Could not update your steps",
     why: "Why:",
     minutes: "{{n}} min",
-    open: "Open",
+    open: "Open {{page}}",
     celebrate: "All done. New steps arrive tomorrow.",
     knows: "Aarambh knows:",
     clear: "Clear chat",

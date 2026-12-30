@@ -9,7 +9,7 @@ export const hi: Translation = {
     failed: "आपके कदम बदले नहीं जा सके",
     why: "क्यों:",
     minutes: "{{n}} मिनट",
-    open: "खोलें",
+    open: "{{page}} खोलें",
     celebrate: "सब पूरा। नए कदम कल आएँगे।",
     knows: "आरंभ जानता है:",
     clear: "चैट मिटाएँ",

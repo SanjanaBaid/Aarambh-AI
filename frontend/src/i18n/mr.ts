@@ -9,7 +9,7 @@ export const mr: Translation = {
     failed: "तुमची पावले बदलता आली नाहीत",
     why: "का:",
     minutes: "{{n}} मिनिटे",
-    open: "उघडा",
+    open: "{{page}} उघडा",
     celebrate: "सर्व पूर्ण. नवीन पावले उद्या येतील.",
     knows: "आरंभला माहीत आहे:",
     clear: "चॅट पुसा",

@@ -257,3 +257,10 @@ def test_sales_from_before_registering_do_not_move_to_running(setup, monkeypatch
     set_day(monkeypatch, date(2026, 12, 5))
     client.put("/api/advisor/journey", json={"stage": "registered"})
     assert client.post("/api/advisor/journey/check").json()["stage"] == "registered"
+
+
+def test_daily_steps_never_link_to_expansion(setup, monkeypatch):
+    client, _, _ = setup
+    reply = steps(*FIRST).replace('"finance"', '"expand"')
+    script(monkeypatch, reply)
+    assert {task["area"] for task in today(client)["tasks"]} == {"none"}

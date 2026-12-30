@@ -33,7 +33,7 @@ export interface Task {
   how: string
   why: string
   minutes: number
-  area: "research" | "finance" | "plan" | "schemes" | "mentors" | "tracker" | "expand" | "none"
+  area: "research" | "finance" | "plan" | "schemes" | "mentors" | "tracker" | "none"
   status: "open" | "done" | "skipped"
   note: string | null
   language: Language
