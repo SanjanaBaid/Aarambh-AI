@@ -102,7 +102,7 @@ export default function JourneyCard({ stage, journey, onMove }: Props) {
                       : "border-border bg-card"
                   } ${code === selected ? "ring-4 ring-primary/30" : ""}`}
                 >
-                  {i < current ? <Check className="h-6 w-6" /> : <Icon className="h-6 w-6" />}
+                  {i < current && journey?.checks[code].every((c) => c.done) ? <Check className="h-6 w-6" /> : <Icon className="h-6 w-6" />}
                 </span>
                 <span
                   className={`break-words px-1 text-center text-xs sm:text-sm ${
@@ -120,7 +120,7 @@ export default function JourneyCard({ stage, journey, onMove }: Props) {
       <div className="mt-4 rounded-2xl bg-muted p-4">
         <p className="font-semibold">{t(`journey.about.${selected}`)}</p>
         <ul className="mt-3 grid gap-2 sm:grid-cols-2">
-          {checks.map(({ key, done }) => {
+          {(selected === "running" ? [] : checks).map(({ key, done }) => {
             const to = LINKS[key]
             const label = (
               <>
@@ -142,6 +142,15 @@ export default function JourneyCard({ stage, journey, onMove }: Props) {
                     {label}
                     <ArrowRight className="ml-auto h-4 w-4 shrink-0" />
                   </Link>
+                ) : key === "steps" && (stage === "idea" || stage === "validating") ? (
+                  <button
+                    type="button"
+                    onClick={() => document.getElementById("today-title")?.scrollIntoView({ behavior: "smooth" })}
+                    className="flex h-full w-full items-center gap-2 rounded-xl bg-card p-3 text-left text-sm font-medium transition-colors hover:bg-accent"
+                  >
+                    {label}
+                    <ArrowRight className="ml-auto h-4 w-4 shrink-0" />
+                  </button>
                 ) : (
                   <span className="flex h-full items-center gap-2 rounded-xl bg-card p-3 text-sm font-medium">
                     {label}
