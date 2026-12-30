@@ -1,4 +1,74 @@
 export const en = {
+  advisor: {
+    title: "Today's 3 steps",
+    subtitle: "Unfinished steps stay with you until they are done.",
+    loading: "Choosing your next steps…",
+    retry: "Try again",
+    failed: "Could not update your steps",
+    why: "Why:",
+    minutes: "{{n}} min",
+    open: "Open",
+    celebrate: "All done. New steps arrive tomorrow.",
+    knows: "Aarambh knows:",
+    clear: "Clear chat",
+    confirmClear: "Delete this whole conversation?",
+    carried: "Carried from {{date}}",
+    writeProgress: "Write progress",
+    noteLabel: "What happened, or what did you choose?",
+    notePlaceholder: "Example: 6 of 10 students said ₹40 is fine.",
+    save: "Save",
+    later: "Later",
+    yourNote: "Your progress:",
+    skip: "Not for me",
+    history: "Completed steps ({{total}})",
+    sources: {
+      profile: "Your profile",
+      research: "Market research",
+      finance: "Your finances",
+      plan: "Business plan",
+      tracker: "Monthly numbers",
+      progress: "Your progress"
+    },
+    suggestions: {
+      first: "How do I get my first 10 customers?",
+      price: "Is my price right?",
+      month: "How can I do better next month?"
+    }
+  },
+  journey: {
+    hint: "Tap a stage to see what it needs.",
+    moved: "You moved to the {{stage}} stage.",
+    confirm: "Move your journey to {{stage}}?",
+    moveHere: "Move to this stage",
+    about: {
+      idea: "Find a real problem people will pay to solve.",
+      validating: "Prove people will buy, then register.",
+      registered: "You are registered. Make your first sales.",
+      running: "Your business is running. Track it every month."
+    },
+    finish: {
+      idea: "I have tested my idea",
+      validating: "I have registered my business",
+      registered: "I am selling regularly"
+    },
+    checks: {
+      research: "Do market research",
+      steps: "Or finish 3 daily steps",
+      finance: "Check your price and break-even",
+      plan: "Make your business plan",
+      registration: "Register your business",
+      sales: "Add your first sales",
+      month: "Update this month"
+    }
+  },
+  month: {
+    dueTitle: "Update your numbers for {{month}}",
+    doneTitle: "{{month}} is updated",
+    dueText: "It takes two minutes and shows if you are making money.",
+    doneText: "Sales {{sales}} · Profit {{profit}}",
+    update: "Update tracker",
+    view: "See tracker"
+  },
   pdf: {
     download: "Download PDF",
     preparing: "Preparing PDF…",
