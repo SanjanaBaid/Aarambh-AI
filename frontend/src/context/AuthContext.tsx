@@ -1,4 +1,4 @@
-import { createContext, useContext, useEffect, useState, type ReactNode } from "react"
+import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from "react"
 import { api, tokenStore, type Profile, type SignupInput, type User } from "@/services/api"
 
 interface AuthState {
@@ -8,6 +8,7 @@ interface AuthState {
   login: (identifier: string, password: string) => Promise<void>
   logout: () => void
   saveProfile: (profile: Profile) => Promise<void>
+  refreshUser: () => Promise<void>
 }
 
 const AuthContext = createContext<AuthState | null>(null)
@@ -47,8 +48,14 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     setUser(await api.me())
   }
 
+  const refreshUser = useCallback(async () => {
+    setUser(await api.me())
+  }, [])
+
   return (
-    <AuthContext.Provider value={{ user, loading, signup, login, logout, saveProfile }}>
+    <AuthContext.Provider
+      value={{ user, loading, signup, login, logout, saveProfile, refreshUser }}
+    >
       {children}
     </AuthContext.Provider>
   )

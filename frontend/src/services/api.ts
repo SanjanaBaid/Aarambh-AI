@@ -13,6 +13,54 @@ export const tokenStore = {
 }
 
 export type Language = "en" | "hi" | "gu" | "mr"
+
+export type ContextSource = "profile" | "research" | "finance" | "plan" | "tracker" | "progress"
+
+export interface AdvisorMessage {
+  id: number
+  role: "user" | "assistant"
+  text: string
+}
+
+export interface ChatResult {
+  messages: AdvisorMessage[]
+  moved_to: Stage | null
+}
+
+export interface Task {
+  id: number
+  title: string
+  how: string
+  why: string
+  minutes: number
+  area: "research" | "finance" | "plan" | "schemes" | "mentors" | "tracker" | "expand" | "none"
+  status: "open" | "done" | "skipped"
+  note: string | null
+  language: Language
+  created_day: string
+  closed_day: string | null
+}
+
+export interface Today {
+  day: string
+  stage: Stage
+  active: boolean
+  tasks: Task[]
+  completed: number
+}
+
+export interface JourneyCheck {
+  key: "research" | "steps" | "finance" | "plan" | "registration" | "sales" | "month"
+  done: boolean
+}
+
+export interface Journey {
+  stage: Stage
+  checks: Record<Stage, JourneyCheck[]>
+  moved: { from_stage: Stage; to_stage: Stage } | null
+  this_month: { month: string; updated: boolean; revenue: number | null; profit: number | null }
+}
+
 export type Stage = "idea" | "validating" | "registered" | "running"
 
 export interface Profile {
@@ -507,11 +555,23 @@ export const api = {
   me: () => request<User>("/api/auth/me"),
   saveProfile: (profile: Profile) =>
     request<Profile>("/api/auth/profile", { method: "PUT", body: JSON.stringify(profile) }),
-  chatTest: (message: string) =>
-    request<{ reply: string }>("/api/chat/test", {
+  advisorContext: () => request<{ used: ContextSource[] }>("/api/advisor/context"),
+  advisorMessages: () => request<AdvisorMessage[]>("/api/advisor/messages"),
+  askAdvisor: (message: string) =>
+    request<ChatResult>("/api/advisor/messages", {
       method: "POST",
       body: JSON.stringify({ message }),
     }),
+  clearAdvisorMessages: () =>
+    request<{ cleared: boolean }>("/api/advisor/messages", { method: "DELETE" }),
+  today: (language: Language) =>
+    request<Today>("/api/advisor/today", { method: "POST", body: JSON.stringify({ language }) }),
+  updateTask: (id: number, change: { done?: boolean; skip?: boolean; note?: string }) =>
+    request<Task>(`/api/advisor/tasks/${id}`, { method: "PATCH", body: JSON.stringify(change) }),
+  taskHistory: () => request<Task[]>("/api/advisor/history"),
+  checkJourney: () => request<Journey>("/api/advisor/journey/check", { method: "POST" }),
+  setStage: (stage: Stage) =>
+    request<Journey>("/api/advisor/journey", { method: "PUT", body: JSON.stringify({ stage }) }),
   validateIdea: (idea?: string) =>
     request<ResearchReport>("/api/research/validate", {
       method: "POST",
