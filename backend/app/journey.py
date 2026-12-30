@@ -112,7 +112,7 @@ def checks(db: Session, user: User) -> dict:
 
 def ready_for_next(db: Session, user: User, stage: str) -> str | None:
     if stage == "idea":
-        if exists(db, ResearchReport, user) or steps_done(db, user) >= STEPS_TO_VALIDATE:
+        if exists(db, ResearchReport, user) or has_sales(db, user) or steps_done(db, user) >= STEPS_TO_VALIDATE:
             return "validating"
     if stage == "registered" and has_sales(db, user):
         return "running"

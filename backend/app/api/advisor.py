@@ -11,12 +11,14 @@ from app.agents.advisor import (
     build_context,
     chat_reply,
     next_steps,
+    stage_from_note,
     translate_steps,
 )
 from app.api.deps import get_current_user
 from app.core.database import get_db
 from app.integrations.groq_pool import AllKeysFailedError
 from app.journey import (
+    STAGES,
     TASK_STAGES,
     auto_advance,
     current_stage,
@@ -210,6 +212,10 @@ def update_task(
         task.status = "done" if data.done else "open"
         task.closed_day = today_in_india() if data.done else None
     db.commit()
+    if data.note and task.note:
+        following = STAGES.index(current_stage(db, user)) + 1
+        if following < len(STAGES) and stage_from_note(task.note) in STAGES[following:]:
+            move(db, user, STAGES[following], "auto")
     return task
 
 
