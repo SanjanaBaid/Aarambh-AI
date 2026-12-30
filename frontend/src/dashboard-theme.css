@@ -1,0 +1,57 @@
+.dash {
+  --background: #fff6ec; --foreground: #231447; --card: #fffdfa; --card-foreground: #231447;
+  --muted: #fbe6dc; --muted-foreground: #5b4b7a; --accent: #fbe0ee; --accent-foreground: #231447;
+  --primary: #231447; --primary-foreground: #fff6ec; --border: #e9cfe0; --input: #e9cfe0;
+  background: radial-gradient(circle at 8% 0%, #ffd58a66, transparent 35%),
+    radial-gradient(circle at 95% 20%, #f25c9a33, transparent 35%),
+    radial-gradient(circle at 50% 100%, #22c7b033, transparent 45%), var(--background);
+  color: var(--foreground);
+}
+.dark .dash {
+  --background: #150c2e; --foreground: #fff1dc; --card: #21143f; --card-foreground: #fff1dc;
+  --muted: #2f2059; --muted-foreground: #cbbbe8; --accent: #3d2560; --accent-foreground: #fff1dc;
+  --primary: #fff1dc; --primary-foreground: #150c2e; --border: #47337d; --input: #47337d;
+}
+.dash header button, .dash header select, .dash main button:not([aria-pressed]) { border-radius: 999px; }
+.dash .sb-rail span {
+  background: linear-gradient(#ffb627, #f25c9a, #9b7bff);
+  -webkit-background-clip: text; background-clip: text; color: transparent; text-shadow: none;
+}
+
+/* Journey flowchart */
+.dash [aria-labelledby="journey-title"] ol li:nth-child(1) { --c: #ffb627; }
+.dash [aria-labelledby="journey-title"] ol li:nth-child(2) { --c: #ff7a59; }
+.dash [aria-labelledby="journey-title"] ol li:nth-child(3) { --c: #f25c9a; }
+.dash [aria-labelledby="journey-title"] ol li:nth-child(4) { --c: #22c7b0; }
+.dash [aria-labelledby="journey-title"] ol li > span { top: 2.25rem; background: var(--c); }
+.dash [aria-labelledby="journey-title"] button > span:first-child {
+  width: 4.5rem; height: 4.5rem; border: 4px solid var(--c); color: var(--foreground);
+  background: color-mix(in srgb, var(--c) 18%, var(--card));
+}
+.dash [aria-labelledby="journey-title"] button[aria-current="step"] > span:first-child,
+.dash [aria-labelledby="journey-title"] button[aria-pressed="true"] > span:first-child {
+  background: var(--c); color: #1b0f36;
+  box-shadow: 0 0 0 7px color-mix(in srgb, var(--c) 30%, transparent);
+}
+
+/* The six modules as circles */
+.dash main > section.grid { justify-items: center; gap: 1.75rem; }
+.dash main > section.grid > * {
+  width: min(17rem, 100%); aspect-ratio: 1; border-radius: 50%; transition: transform .2s;
+}
+.dash main > section.grid > *:hover { transform: scale(1.05); }
+.dash main > section.grid > *:nth-child(1) { --c: #ffb627; }
+.dash main > section.grid > *:nth-child(2) { --c: #ff7a59; }
+.dash main > section.grid > *:nth-child(3) { --c: #f25c9a; }
+.dash main > section.grid > *:nth-child(4) { --c: #9b7bff; }
+.dash main > section.grid > *:nth-child(5) { --c: #4da8ff; }
+.dash main > section.grid > *:nth-child(6) { --c: #22c7b0; }
+.dash main > section.grid [data-slot="card"] {
+  height: 100%; border-radius: 50%; justify-content: center; text-align: center;
+  padding: 1.25rem; border: 4px solid var(--c); box-shadow: none;
+  background: color-mix(in srgb, var(--c) 16%, var(--card));
+}
+.dash main > section.grid [data-slot="card-header"],
+.dash main > section.grid [data-slot="card-content"] { display: block; padding: 0 .75rem; }
+.dash main > section.grid [data-slot="card-title"],
+.dash main > section.grid [data-slot="card-title"] > span { justify-content: center; }

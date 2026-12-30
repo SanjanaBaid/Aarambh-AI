@@ -21,6 +21,7 @@ import AdvisorChat from "@/components/AdvisorChat"
 import TodayCard from "@/components/TodayCard"
 import { useAuth } from "@/context/AuthContext"
 import { api, type Journey, type Stage } from "@/services/api"
+import "@/dashboard-theme.css"
 
 const MODULES = [
   { id: "research", icon: Lightbulb, to: "/research" },
@@ -64,7 +65,7 @@ export default function DashboardPage() {
   }
 
   return (
-    <div className="min-h-screen">
+    <div className="dash min-h-screen">
       <SideBrand />
       <AppHeader>
         <Button variant="outline" className="gap-2" onClick={() => navigate("/expand")}>
@@ -106,7 +107,7 @@ export default function DashboardPage() {
 
         {journey &&
           (working ? (
-            <TodayCard stage={stage} onProgress={loadJourney} onRegistered={() => move("registered")} />
+            <TodayCard stage={stage} onProgress={loadJourney} />
           ) : (
             <MonthCard status={journey.this_month} />
           ))}

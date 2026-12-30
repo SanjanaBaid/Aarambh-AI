@@ -16,6 +16,7 @@ import MentorsPage from "@/pages/MentorsPage"
 import ExpansionPage from "@/pages/ExpansionPage"
 import { useAuth } from "@/context/AuthContext"
 import { setAppLanguage } from "@/i18n"
+import RouteTheme from "@/RouteTheme"
 
 function LanguageSync() {
   const { user } = useAuth()
@@ -30,6 +31,7 @@ export default function App() {
   return (
     <>
       <LanguageSync />
+      <RouteTheme />
       <Routes>
         <Route path="/" element={<LandingPage />} />
 
