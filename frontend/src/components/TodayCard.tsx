@@ -22,6 +22,7 @@ const PAGES = {
   schemes: "/schemes",
   mentors: "/mentors",
   tracker: "/tracker",
+  expand: "/expand",
 } as const
 
 const pending = new Map<string, Promise<Today>>()
@@ -167,7 +168,7 @@ function TaskRow({ task, number, today, onUpdate }: RowProps) {
             {!writing && (
               <button
                 type="button"
-                className="flex items-center gap-1.5 underline-offset-4 hover:underline"
+                className="flex items-center gap-1.5 rounded-full bg-primary px-4 py-2 text-primary-foreground"
                 onClick={() => {
                   setNote(task.note ?? "")
                   setWriting(true)
@@ -187,7 +188,7 @@ function TaskRow({ task, number, today, onUpdate }: RowProps) {
             )}
             {task.area !== "none" && (
               <Link to={PAGES[task.area]} className="ml-auto flex items-center gap-1 underline-offset-4 hover:underline">
-                {t("advisor.open", { page: t(`dashboard.modules.${task.area}.title`) })} <ArrowRight className="h-4 w-4" />
+                {t("advisor.open")} <ArrowRight className="h-4 w-4" />
               </Link>
             )}
           </div>
@@ -197,7 +198,20 @@ function TaskRow({ task, number, today, onUpdate }: RowProps) {
   )
 }
 
-export default function TodayCard({ stage, onProgress }: { stage: Stage; onProgress: () => void }) {
+const REGISTER = {
+  en: ["You are ready for the next level: Registered", "Last step: register your business. Udyam registration is free on the government portal.", "See how to register", "I have registered", "Have you finished registering your business?"],
+  hi: ["आप अगले स्तर के लिए तैयार हैं: पंजीकृत", "आखिरी कदम: अपना व्यवसाय पंजीकृत करें। सरकारी पोर्टल पर उद्यम पंजीकरण मुफ़्त है।", "पंजीकरण कैसे करें", "मैंने पंजीकरण कर लिया", "क्या आपने अपने व्यवसाय का पंजीकरण पूरा कर लिया है?"],
+  gu: ["તમે આગલા સ્તર માટે તૈયાર છો: નોંધાયેલ", "છેલ્લું પગલું: તમારો વ્યવસાય નોંધાવો. સરકારી પોર્ટલ પર ઉદ્યમ નોંધણી મફત છે.", "કેવી રીતે નોંધણી કરવી", "મેં નોંધણી કરી લીધી", "શું તમે વ્યવસાયની નોંધણી પૂરી કરી લીધી છે?"],
+  mr: ["तुम्ही पुढच्या टप्प्यासाठी तयार आहात: नोंदणीकृत", "शेवटची पायरी: तुमचा व्यवसाय नोंदवा. सरकारी पोर्टलवर उद्यम नोंदणी मोफत आहे.", "नोंदणी कशी करावी", "मी नोंदणी केली", "तुम्ही व्यवसायाची नोंदणी पूर्ण केली आहे का?"],
+}
+
+interface TodayProps {
+  stage: Stage
+  onProgress: () => void
+  onRegistered: () => void
+}
+
+export default function TodayCard({ stage, onProgress, onRegistered }: TodayProps) {
   const { t, i18n } = useTranslation()
   const day = useDay()
   const language = i18n.language as Language
@@ -249,7 +263,7 @@ export default function TodayCard({ stage, onProgress }: { stage: Stage; onProgr
       )
       setHistory(null)
       if (change.skip) setAttempt((n) => n + 1)
-      if (change.done !== undefined) onProgress()
+      if (change.done !== undefined || change.note) onProgress()
       return true
     } catch (err) {
       setError(err instanceof Error ? err.message : t("advisor.failed"))
@@ -333,6 +347,21 @@ export default function TodayCard({ stage, onProgress }: { stage: Stage; onProgr
           <p role="status" className="flex items-center gap-2 font-semibold">
             <PartyPopper className="h-5 w-5 shrink-0" /> {t("advisor.celebrate")}
           </p>
+        )}
+
+        {allDone && stage === "validating" && (
+          <div className="space-y-3 rounded-2xl border-2 border-primary bg-accent p-4">
+            <h3 className="text-lg font-bold">{REGISTER[language][0]}</h3>
+            <p>{REGISTER[language][1]}</p>
+            <div className="flex flex-wrap items-center gap-3">
+              <Button onClick={() => window.confirm(REGISTER[language][4]) && onRegistered()}>
+                {REGISTER[language][3]}
+              </Button>
+              <Link to="/schemes" className="font-semibold underline">
+                {REGISTER[language][2]}
+              </Link>
+            </div>
+          </div>
         )}
 
         {data && data.completed > 0 && (
