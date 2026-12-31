@@ -13,6 +13,7 @@ from app.models.user import FounderProfile, User
 STAGES = ["idea", "validating", "registered", "running"]
 TASK_STAGES = {"idea", "validating"}
 STEPS_TO_VALIDATE = 3
+STEPS_IN_STAGE = {"idea": 3, "validating": 6}
 INDIA = timezone(timedelta(hours=5, minutes=30))
 
 
@@ -63,6 +64,20 @@ def steps_done(db: Session, user: User) -> int:
     stmt = select(func.count(ActionTask.id)).where(
         ActionTask.user_id == user.id, ActionTask.status == "done"
     )
+    return db.scalar(stmt) or 0
+
+
+def steps_done_in_stage(db: Session, user: User, stage: str) -> int:
+    entered = db.scalar(
+        select(func.max(JourneyEvent.day)).where(
+            JourneyEvent.user_id == user.id, JourneyEvent.to_stage == stage
+        )
+    )
+    stmt = select(func.count(ActionTask.id)).where(
+        ActionTask.user_id == user.id, ActionTask.status == "done"
+    )
+    if entered is not None:
+        stmt = stmt.where(ActionTask.closed_day > entered)
     return db.scalar(stmt) or 0
 
 

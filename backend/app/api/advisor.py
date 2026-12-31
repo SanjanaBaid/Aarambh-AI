@@ -14,18 +14,21 @@ from app.agents.advisor import (
     stage_from_note,
     translate_steps,
 )
+from app.agents.milestones import is_milestone, registration_step
 from app.agents.step_rules import tidy
 from app.api.deps import get_current_user
 from app.core.database import get_db
 from app.integrations.groq_pool import AllKeysFailedError
 from app.journey import (
     STAGES,
+    STEPS_IN_STAGE,
     TASK_STAGES,
     auto_advance,
     current_stage,
     journey_state,
     move,
     steps_done,
+    steps_done_in_stage,
     today_in_india,
 )
 from app.models.advisor import ActionTask, AdvisorMessage
@@ -124,7 +127,17 @@ def shown_today(tasks: list[ActionTask], day: date) -> list[ActionTask]:
 
 
 def in_language(db: Session, tasks: list[ActionTask], language: str) -> None:
-    others = [task for task in tasks if task.language != language]
+    others = []
+    for task in tasks:
+        if task.language == language:
+            continue
+        if is_milestone(task.title):
+            step = registration_step(language)
+            task.title, task.how, task.why = step["title"], step["how"], step["why"]
+            task.language = language
+        else:
+            others.append(task)
+    db.commit()
     if not others:
         return
     steps = [
@@ -154,7 +167,39 @@ def apply_rules(db: Session, tasks: list[ActionTask]) -> None:
     db.commit()
 
 
-def add_tasks(db: Session, user: User, stage: str, language: str, needed: int) -> None:
+def add_registration(db: Session, user: User, language: str) -> None:
+    if any(is_milestone(task.title) for task in all_tasks(db, user)):
+        return
+    db.add(
+        ActionTask(
+            user_id=user.id,
+            language=language,
+            created_day=today_in_india(),
+            **registration_step(language),
+        )
+    )
+    db.commit()
+
+
+def stage_finished(db: Session, user: User, stage: str) -> bool:
+    return steps_done_in_stage(db, user, stage) >= STEPS_IN_STAGE[stage]
+
+
+def suggested_stage(
+    db: Session, user: User, stage: str, shown: list[ActionTask], exhausted: bool
+) -> str | None:
+    if stage == "validating":
+        registered = any(
+            is_milestone(task.title) and task.status == "done" for task in all_tasks(db, user)
+        )
+        return "registered" if registered else None
+    nothing_open = all(task.status != "open" for task in shown)
+    if stage == "idea" and nothing_open and (exhausted or stage_finished(db, user, stage)):
+        return "validating"
+    return None
+
+
+def add_tasks(db: Session, user: User, stage: str, language: str, needed: int) -> bool:
     day = today_in_india()
     tasks = all_tasks(db, user)
     past = [
@@ -176,6 +221,16 @@ def add_tasks(db: Session, user: User, stage: str, language: str, needed: int) -
         [ActionTask(user_id=user.id, language=language, created_day=day, **step) for step in steps]
     )
     db.commit()
+    return bool(steps)
+
+
+def fill_day(db: Session, user: User, stage: str, language: str, needed: int) -> bool:
+    if not stage_finished(db, user, stage):
+        if run_ai(lambda: add_tasks(db, user, stage, language, needed)):
+            return False
+    if stage == "validating":
+        add_registration(db, user, language)
+    return True
 
 
 @router.post("/today", response_model=TodayOut)
@@ -188,24 +243,28 @@ def today(
     stage = current_stage(db, user)
     active = stage in TASK_STAGES
     shown: list[ActionTask] = []
+    suggest = None
     if active:
+        exhausted = False
         shown = shown_today(all_tasks(db, user), day)
         in_language(db, shown, data.language)
         needed = DAILY_TASKS - len(shown)
         if needed > 0:
             try:
-                run_ai(lambda: add_tasks(db, user, stage, data.language, needed))
+                exhausted = fill_day(db, user, stage, data.language, needed)
             except HTTPException:
                 if not shown:
                     raise
             shown = shown_today(all_tasks(db, user), day)
-        apply_rules(db, shown)
+        apply_rules(db, [task for task in shown if not is_milestone(task.title)])
+        suggest = suggested_stage(db, user, stage, shown, exhausted)
     return TodayOut(
         day=day,
         stage=stage,
         active=active,
         tasks=[TaskOut.model_validate(task) for task in shown],
         completed=steps_done(db, user),
+        suggest=suggest,
     )
 
 

@@ -334,3 +334,62 @@ def test_a_progress_note_can_move_the_journey(setup, monkeypatch):
     task = today(client)["tasks"][0]
     client.patch(f"/api/advisor/tasks/{task['id']}", json={"note": "Five people paid for a box"})
     assert client.post("/api/advisor/journey/check").json()["stage"] == "validating"
+
+
+def finish(client, body):
+    for task in body["tasks"]:
+        client.patch(f"/api/advisor/tasks/{task['id']}", json={"done": True})
+
+
+DAY_ONE = ("Visit the market", "Ask ten buyers", "Cost one jar")
+DAY_TWO = ("Print a label", "Call a shop", "Sell five jars")
+
+
+def test_validating_ends_with_registration_then_suggests_registered(setup, monkeypatch):
+    client, _, _ = setup
+    calls = script(monkeypatch, steps(*DAY_ONE), steps(*DAY_TWO))
+    set_day(monkeypatch, date(2026, 12, 1))
+    client.put("/api/advisor/journey", json={"stage": "validating"})
+    for number in (2, 3):
+        set_day(monkeypatch, date(2026, 12, number))
+        body = today(client)
+        assert body["suggest"] is None
+        finish(client, body)
+
+    set_day(monkeypatch, date(2026, 12, 4))
+    body = today(client)
+    assert titles(body) == ["Register your business"]
+    assert body["tasks"][0]["area"] == "schemes"
+    assert body["tasks"][0]["milestone"] is True
+    assert len(calls) == 2
+    assert titles(today(client, "hi")) == ["अपना व्यवसाय पंजीकृत करें"]
+    assert today(client)["tasks"][0]["area"] == "schemes"
+
+    finish(client, body)
+    assert today(client)["suggest"] == "registered"
+    set_day(monkeypatch, date(2026, 12, 5))
+    later = today(client)
+    assert later["tasks"] == []
+    assert later["suggest"] == "registered"
+
+
+def test_a_day_can_have_fewer_steps_when_no_new_ones_are_left(setup, monkeypatch):
+    client, _, _ = setup
+    repeats = steps(*DAY_ONE)
+    only_two = steps("Visit the market", "Print a label", "Call a shop")
+    script(monkeypatch, repeats, only_two, only_two)
+    set_day(monkeypatch, date(2026, 12, 1))
+    client.put("/api/advisor/journey", json={"stage": "validating"})
+    finish(client, today(client))
+    set_day(monkeypatch, date(2026, 12, 2))
+    assert titles(today(client)) == ["Print a label", "Call a shop"]
+
+
+def test_registration_appears_when_the_ai_has_nothing_new(setup, monkeypatch):
+    client, _, _ = setup
+    script(monkeypatch, *[steps(*DAY_ONE)] * 3)
+    set_day(monkeypatch, date(2026, 12, 1))
+    client.put("/api/advisor/journey", json={"stage": "validating"})
+    finish(client, today(client))
+    set_day(monkeypatch, date(2026, 12, 2))
+    assert titles(today(client)) == ["Register your business"]

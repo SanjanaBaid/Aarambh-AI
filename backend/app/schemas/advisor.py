@@ -1,8 +1,9 @@
 from datetime import date
 from typing import Literal
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, computed_field
 
+from app.agents.milestones import is_milestone
 from app.schemas.auth import Language
 
 Area = Literal["research", "finance", "plan", "schemes", "mentors", "tracker", "expand", "none"]
@@ -48,6 +49,11 @@ class TaskOut(LLMStep):
     created_day: date
     closed_day: date | None = None
 
+    @computed_field
+    @property
+    def milestone(self) -> bool:
+        return is_milestone(self.title)
+
 
 class TodayIn(BaseModel):
     language: Language = "en"
@@ -59,6 +65,7 @@ class TodayOut(BaseModel):
     active: bool
     tasks: list[TaskOut]
     completed: int
+    suggest: Stage | None = None
 
 
 class TaskUpdate(BaseModel):
