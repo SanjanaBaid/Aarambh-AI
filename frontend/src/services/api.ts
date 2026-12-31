@@ -39,6 +39,7 @@ export interface Task {
   language: Language
   created_day: string
   closed_day: string | null
+  milestone: boolean
 }
 
 export interface Today {
@@ -47,6 +48,7 @@ export interface Today {
   active: boolean
   tasks: Task[]
   completed: number
+  suggest: Stage | null
 }
 
 export interface JourneyCheck {

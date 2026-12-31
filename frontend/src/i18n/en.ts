@@ -1,6 +1,9 @@
 export const en = {
   advisor: {
-    title: "Today's 3 steps",
+    ready: "You are ready for the {{stage}} stage",
+    goTo: "Go to {{stage}}",
+    readyText: { validating: "You know the problem and your buyers. Now test if people will pay.", registered: "Your testing steps and registration are done." },
+    title: "Today's steps",
     subtitle: "Unfinished steps stay with you until they are done.",
     loading: "Choosing your next steps…",
     retry: "Try again",

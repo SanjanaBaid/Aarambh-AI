@@ -2,7 +2,10 @@ import type { Translation } from "./en"
 
 export const hi: Translation = {
   advisor: {
-    title: "आज के 3 कदम",
+    ready: "आप {{stage}} चरण के लिए तैयार हैं",
+    goTo: "{{stage}} पर जाएँ",
+    readyText: { validating: "आप समस्या और ग्राहक को जान गए हैं। अब जाँचें कि लोग पैसे देंगे या नहीं।", registered: "आपकी जाँच के कदम और पंजीकरण पूरे हो गए हैं।" },
+    title: "आज के कदम",
     subtitle: "अधूरे कदम पूरे होने तक आपके साथ रहते हैं।",
     loading: "आपके अगले कदम चुने जा रहे हैं…",
     retry: "फिर कोशिश करें",

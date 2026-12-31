@@ -2,7 +2,10 @@ import type { Translation } from "./en"
 
 export const gu: Translation = {
   advisor: {
-    title: "આજનાં 3 પગલાં",
+    ready: "તમે {{stage}} તબક્કા માટે તૈયાર છો",
+    goTo: "{{stage}} પર જાઓ",
+    readyText: { validating: "તમે સમસ્યા અને ગ્રાહકને ઓળખી લીધા છે. હવે ચકાસો કે લોકો પૈસા આપશે કે નહીં.", registered: "તમારાં ચકાસણીનાં પગલાં અને નોંધણી પૂરાં થયાં છે." },
+    title: "આજનાં પગલાં",
     subtitle: "અધૂરાં પગલાં પૂરાં થાય ત્યાં સુધી તમારી સાથે રહે છે.",
     loading: "તમારાં આગળનાં પગલાં પસંદ થઈ રહ્યાં છે…",
     retry: "ફરી પ્રયત્ન કરો",
