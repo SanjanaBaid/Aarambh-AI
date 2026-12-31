@@ -14,6 +14,7 @@ from app.agents.advisor import (
     stage_from_note,
     translate_steps,
 )
+from app.agents.step_rules import tidy
 from app.api.deps import get_current_user
 from app.core.database import get_db
 from app.integrations.groq_pool import AllKeysFailedError
@@ -140,6 +141,19 @@ def in_language(db: Session, tasks: list[ActionTask], language: str) -> None:
     db.commit()
 
 
+def apply_rules(db: Session, tasks: list[ActionTask]) -> None:
+    for task in tasks:
+        step = {
+            "title": task.title,
+            "how": task.how,
+            "minutes": task.minutes,
+            "area": task.area,
+        }
+        for field, value in tidy(step, task.language).items():
+            setattr(task, field, value)
+    db.commit()
+
+
 def add_tasks(db: Session, user: User, stage: str, language: str, needed: int) -> None:
     day = today_in_india()
     tasks = all_tasks(db, user)
@@ -185,6 +199,7 @@ def today(
                 if not shown:
                     raise
             shown = shown_today(all_tasks(db, user), day)
+        apply_rules(db, shown)
     return TodayOut(
         day=day,
         stage=stage,

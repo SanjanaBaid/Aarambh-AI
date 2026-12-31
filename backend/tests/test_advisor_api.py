@@ -134,6 +134,8 @@ def script(monkeypatch, *replies):
     queue = list(replies)
 
     def fake(messages, **kwargs):
+        if messages[0]["content"].startswith("A founder wrote a progress note"):
+            return json.dumps({"stage": None})
         calls.append(messages)
         return queue.pop(0)
 
@@ -318,3 +320,17 @@ def test_tasks_saved_earlier_are_corrected(setup, monkeypatch):
     tasks = today(client)["tasks"]
     assert [task["area"] for task in tasks] == ["none", "none", "none"]
     assert tasks[2]["title"] == "Note today's sales and costs"
+
+
+def test_a_progress_note_can_move_the_journey(setup, monkeypatch):
+    client, _, _ = setup
+
+    def fake(messages, **kwargs):
+        if messages[0]["content"].startswith("A founder wrote a progress note"):
+            return json.dumps({"stage": "validating"})
+        return steps(*FIRST)
+
+    monkeypatch.setattr(groq_pool, "chat", fake)
+    task = today(client)["tasks"][0]
+    client.patch(f"/api/advisor/tasks/{task['id']}", json={"note": "Five people paid for a box"})
+    assert client.post("/api/advisor/journey/check").json()["stage"] == "validating"
