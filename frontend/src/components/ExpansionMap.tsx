@@ -29,7 +29,7 @@ export default function ExpansionMap({
 
   useEffect(() => {
     if (!box.current) return
-    const created = L.map(box.current, { scrollWheelZoom: false }).setView([20.8, 73.8], 6)
+    const created = L.map(box.current, { scrollWheelZoom: false }).setView([22.8, 80], 5)
     L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
       maxZoom: 18,
       attribution:

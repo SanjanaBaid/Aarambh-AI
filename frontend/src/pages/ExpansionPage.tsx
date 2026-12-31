@@ -9,20 +9,8 @@ import AppHeader from "@/components/AppHeader"
 import SideBrand from "@/components/SideBrand"
 import ListenButton from "@/components/ListenButton"
 import ExpansionMap from "@/components/ExpansionMap"
-import { api, type ExpansionResult } from "@/services/api"
+import { api, type ExpansionResult, type Town } from "@/services/api"
 import { formatInr } from "@/lib/format"
-
-const CITIES: Record<string, [number, number]> = {
-  Ahmedabad: [23.0258, 72.5873],
-  Surat: [21.1959, 72.8302],
-  Vadodara: [22.2994, 73.2081],
-  Rajkot: [22.2916, 70.7932],
-  Mumbai: [19.0728, 72.8826],
-  Pune: [18.5196, 73.8554],
-  Nashik: [19.9973, 73.791],
-  Nagpur: [21.1463, 79.0849],
-  Aurangabad: [19.8776, 75.3423],
-}
 
 const VEHICLES = { bike: 4, auto: 12, car: 14, tempo: 22 }
 
@@ -33,6 +21,9 @@ export default function ExpansionPage() {
   const { t } = useTranslation()
   const [origin, setOrigin] = useState<[number, number] | null>(null)
   const [locating, setLocating] = useState(false)
+  const [towns, setTowns] = useState<Town[]>([])
+  const [state, setState] = useState("")
+  const [town, setTown] = useState("")
   const [profit, setProfit] = useState("")
   const [items, setItems] = useState("100")
   const [buyers, setBuyers] = useState("1")
@@ -53,13 +44,29 @@ export default function ExpansionPage() {
         if (value && value > 0) setProfit((current) => current || String(Math.round(value * 100) / 100))
       })
       .catch(() => undefined)
+    api
+      .listTowns()
+      .then(setTowns)
+      .catch(() => undefined)
   }, [])
+
+  const states = [...new Set(towns.map((item) => item.state))]
+  const local = towns.filter((item) => item.state === state)
 
   const choose = useCallback((latitude: number, longitude: number) => {
     setOrigin([latitude, longitude])
     setResult(null)
     setError("")
   }, [])
+
+  const pickPoint = useCallback(
+    (latitude: number, longitude: number) => {
+      setState("")
+      setTown("")
+      choose(latitude, longitude)
+    },
+    [choose]
+  )
 
   const locate = () => {
     if (!navigator.geolocation) {
@@ -70,7 +77,7 @@ export default function ExpansionPage() {
     navigator.geolocation.getCurrentPosition(
       (position) => {
         setLocating(false)
-        choose(position.coords.latitude, position.coords.longitude)
+        pickPoint(position.coords.latitude, position.coords.longitude)
       },
       () => {
         setLocating(false)
@@ -157,27 +164,46 @@ export default function ExpansionPage() {
                 {locating ? t("expandPage.locating") : t("expandPage.useLocation")}
               </Button>
               <select
-                aria-label={t("expandPage.pickCity")}
+                aria-label={t("expandPage.pickState")}
                 className={`${SELECT} sm:w-56`}
-                value=""
+                value={state}
                 onChange={(e) => {
-                  const point = CITIES[e.target.value]
-                  if (point) choose(...point)
+                  setState(e.target.value)
+                  setTown("")
                 }}
               >
-                <option value="">{t("expandPage.pickCity")}</option>
-                {Object.keys(CITIES).map((city) => (
-                  <option key={city} value={city}>
-                    {city}
+                <option value="">{t("expandPage.pickState")}</option>
+                {states.map((name) => (
+                  <option key={name} value={name}>
+                    {name}
                   </option>
                 ))}
               </select>
+              {state && (
+                <select
+                  aria-label={t("expandPage.pickTown")}
+                  className={`${SELECT} sm:w-56`}
+                  value={town}
+                  onChange={(e) => {
+                    setTown(e.target.value)
+                    const found = local[Number(e.target.value)]
+                    if (e.target.value && found) choose(found.latitude, found.longitude)
+                  }}
+                >
+                  <option value="">{t("expandPage.pickTown")}</option>
+                  {local.map((item, i) => (
+                    <option key={`${item.name}-${item.latitude}`} value={i}>
+                      {item.name}
+                    </option>
+                  ))}
+                </select>
+              )}
             </div>
             <p className="text-sm text-muted-foreground">{t("expandPage.mapHint")}</p>
             <ExpansionMap
               origin={origin}
               places={result?.opportunities ?? []}
-              onPick={choose}
+              onPick={pickPoint}
               label={t("expandPage.title")}
             />
           </CardContent>

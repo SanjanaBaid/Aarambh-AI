@@ -538,6 +538,13 @@ export interface Opportunity {
   travel_share_percent: number
 }
 
+export interface Town {
+  name: string
+  state: string
+  latitude: number
+  longitude: number
+}
+
 export interface ExpansionResult {
   distance_source: "road" | "estimate"
   checked: number
@@ -591,6 +598,7 @@ export const api = {
   listPlans: () => request<BusinessPlan[]>("/api/plans"),
   matchMentors: (input: MentorInput) =>
     request<Mentor[]>("/api/mentors/match", { method: "POST", body: JSON.stringify(input) }),
+  listTowns: () => request<Town[]>("/api/location/towns"),
   planExpansion: (input: ExpansionInput) =>
     request<ExpansionResult>("/api/location/expansion", {
       method: "POST",
