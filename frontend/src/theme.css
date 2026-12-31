@@ -18,12 +18,20 @@ body {
 }
 [data-slot="button"], [data-slot="input"] { border-radius: 999px; }
 [data-slot="card"] { border-radius: 2rem; }
-.sb-rail span {
-  background: linear-gradient(#ffb627, #f25c9a, #9b7bff);
+html .sb-rail.sb-rail span {
+  background-image: linear-gradient(#ffb627, #ff7a59, #f25c9a, #9b7bff, #4da8ff, #22c7b0);
+  background-size: 100% 700%;
+  background-position: 50% calc(var(--letter) * 100% / 6);
   -webkit-background-clip: text; background-clip: text; color: transparent; text-shadow: none;
 }
+.sb-rail span:nth-of-type(1) { --letter: 0; }
+.sb-rail span:nth-of-type(2) { --letter: 1; }
+.sb-rail span:nth-of-type(3) { --letter: 2; }
+.sb-rail span:nth-of-type(4) { --letter: 3; }
+.sb-rail span:nth-of-type(5) { --letter: 4; }
+.sb-rail span:nth-of-type(6) { --letter: 5; }
+.sb-rail span:nth-of-type(7) { --letter: 6; }
 
-/* One colour per page, matching the dashboard circles */
 :root[data-page="research"] { --c: #ffb627; }
 :root[data-page="finance"] { --c: #ff7a59; }
 :root[data-page="plan"], :root[data-page="signup"] { --c: #f25c9a; }
@@ -40,19 +48,16 @@ body {
 :root:not([data-page=""]) main [data-slot="button"].bg-primary { background: var(--c, var(--primary)); }
 :root:is([data-page="research"], [data-page="finance"], [data-page="plan"], [data-page="signup"], [data-page="schemes"], [data-page="onboarding"], [data-page="documents"], [data-page="mentors"], [data-page="tracker"], [data-page="expand"]) main [data-slot="button"].bg-primary { color: #1b0f36; }
 
-/* Signup */
 :root[data-page="signup"] main { max-width: 34rem; }
 :root[data-page="signup"] main [data-slot="card"] {
   padding-block: 2.5rem; border-radius: 3rem; box-shadow: 0 0 0 .75rem #f25c9a2e;
 }
 :root[data-page="signup"] main :is([data-slot="card-header"], [data-slot="card-title"]) { text-align: center; }
 
-/* Login: keep the moon design, use the new colours */
 .lm-page { --sky: #fff6ec !important; --moon: #231447 !important; }
 .dark .lm-page { --sky: #150c2e !important; --moon: #fff1dc !important; }
 .lm-page .lm-halo { background: conic-gradient(#ffb627, #f25c9a, #9b7bff, #22c7b0, #ffb627); opacity: .55; }
 
-/* Today's 3 steps */
 .dash section[aria-labelledby="today-title"] {
   border: 3px solid #ff7a59; box-shadow: 0 0 0 .5rem #ff7a5926;
 }
