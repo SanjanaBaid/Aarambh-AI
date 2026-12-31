@@ -4,7 +4,7 @@ from functools import lru_cache
 from pathlib import Path
 
 from app.location.routing import road_distances
-from app.schemas.location import ExpansionRequest, ExpansionResult, Opportunity
+from app.schemas.location import ExpansionRequest, ExpansionResult, Opportunity, Town
 
 PLACES = Path(__file__).resolve().parent / "places.json"
 RADIUS_KM = 500
@@ -18,6 +18,14 @@ MAX_RESULTS = 8
 @lru_cache
 def load_places() -> tuple[dict, ...]:
     return tuple(json.loads(PLACES.read_text(encoding="utf-8")))
+
+
+@lru_cache
+def towns() -> tuple[Town, ...]:
+    return tuple(
+        Town(name=p["name"], state=p["state"], latitude=p["lat"], longitude=p["lon"])
+        for p in sorted(load_places(), key=lambda p: (p["state"], p["name"]))
+    )
 
 
 def straight_km(lat1: float, lon1: float, lat2: float, lon2: float) -> float:

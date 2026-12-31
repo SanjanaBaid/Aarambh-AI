@@ -15,6 +15,13 @@ class ExpansionRequest(BaseModel):
     max_hours: float = Field(default=12, gt=0, le=24)
 
 
+class Town(BaseModel):
+    name: str
+    state: str
+    latitude: float
+    longitude: float
+
+
 class Opportunity(BaseModel):
     name: str
     state: str

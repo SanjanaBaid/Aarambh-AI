@@ -16,8 +16,24 @@ def run(**changes):
     return planner.plan_expansion(ExpansionRequest(**{**BASE, **changes}))
 
 
-def test_places_are_only_in_the_two_states():
-    assert {p["state"] for p in planner.load_places()} == {"Gujarat", "Maharashtra"}
+def test_places_cover_all_states_and_union_territories():
+    states = {p["state"] for p in planner.load_places()}
+    assert len(states) == 36
+    assert {"Goa", "Kerala", "Assam", "Punjab", "Tamil Nadu", "Ladakh"} <= states
+
+
+def test_towns_are_sorted_by_state_and_name():
+    names = [(town.state, town.name) for town in planner.towns()]
+    assert names == sorted(names)
+    assert ("Goa", "Panaji") in names
+
+
+@pytest.mark.parametrize(
+    "latitude,longitude",
+    [(15.49, 73.83), (26.14, 91.74), (9.93, 76.27), (30.9, 75.86), (25.59, 85.14)],
+)
+def test_suggestions_work_across_india(latitude, longitude):
+    assert run(latitude=latitude, longitude=longitude).opportunities
 
 
 def test_only_profitable_places_within_range_are_suggested():
