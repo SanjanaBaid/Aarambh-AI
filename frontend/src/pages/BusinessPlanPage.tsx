@@ -1,6 +1,9 @@
 import { useEffect, useState, type FormEvent } from "react"
 import { Link } from "react-router-dom"
 import { useTranslation } from "react-i18next"
+import PlanDetails from "@/components/PlanDetails"
+import TypeSelect from "@/components/TypeSelect"
+import { detectBusinessType, type BusinessType } from "@/lib/businessType"
 import { ArrowLeft, Sparkles } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
@@ -51,6 +54,9 @@ export default function BusinessPlanPage() {
   const { t } = useTranslation()
   const { user } = useAuth()
   const [idea, setIdea] = useState(user?.profile?.business_idea ?? "")
+  const [chosenType, setChosenType] = useState<BusinessType | null>(null)
+  const [details, setDetails] = useState<string[]>([])
+  const businessType = chosenType ?? detectBusinessType(idea)
   const [amount, setAmount] = useState("")
   const [use, setUse] = useState("")
   const [plan, setPlan] = useState<BusinessPlan | null>(null)
@@ -78,7 +84,16 @@ export default function BusinessPlanPage() {
     try {
       setPlan(
         await api.createPlan({
-          idea: idea.trim(),
+          idea: [
+            idea.trim(),
+            `Type: ${businessType}`,
+            ...["Customers", "Place and time", "Why choose us", "Operations"].map(
+              (label, i) => details[i]?.trim() && `${label}: ${details[i].trim()}`
+            ),
+          ]
+            .filter(Boolean)
+            .join("\n")
+            .slice(0, 2000),
           funding_needed: Number(amount) || 0,
           funding_use: use.trim(),
         })
@@ -125,6 +140,8 @@ export default function BusinessPlanPage() {
                   className={AREA}
                 />
               </div>
+              <TypeSelect value={businessType} onChange={setChosenType} />
+              <PlanDetails type={businessType} answers={details} onChange={setDetails} />
               <div className="grid gap-4 sm:grid-cols-2">
                 <div className="space-y-2">
                   <label htmlFor="amount" className="font-medium">
@@ -132,10 +149,10 @@ export default function BusinessPlanPage() {
                   </label>
                   <Input
                     id="amount"
-                    type="number"
-                    min={0}
+                    inputMode="numeric"
+                    maxLength={10}
                     value={amount}
-                    onChange={(e) => setAmount(e.target.value)}
+                    onChange={(e) => setAmount(e.target.value.replace(/\D/g, ""))}
                   />
                 </div>
                 <div className="space-y-2">
