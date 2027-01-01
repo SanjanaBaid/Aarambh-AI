@@ -247,14 +247,14 @@ def test_journey_moves_one_step_once(setup, monkeypatch):
     assert client.post("/api/advisor/journey/check").json()["stage"] == "registered"
 
 
-def test_three_finished_tasks_move_idea_to_validating(setup, monkeypatch):
+def test_finished_idea_steps_suggest_validating(setup, monkeypatch):
     client, _, _ = setup
+    monkeypatch.setattr("app.api.advisor.steps_target", lambda db, user, stage: 3)
     script(monkeypatch, steps(*FIRST))
     for task in today(client)["tasks"]:
         client.patch(f"/api/advisor/tasks/{task['id']}", json={"done": True})
-    body = client.post("/api/advisor/journey/check").json()
-    assert body["stage"] == "validating"
-    assert {"key": "registration", "done": False} in body["checks"]["validating"]
+    assert today(client)["suggest"] == "validating"
+    assert client.post("/api/advisor/journey/check").json()["stage"] == "idea"
 
 
 def test_sales_from_before_registering_do_not_move_to_running(setup, monkeypatch):

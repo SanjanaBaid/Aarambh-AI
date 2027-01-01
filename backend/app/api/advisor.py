@@ -21,7 +21,7 @@ from app.core.database import get_db
 from app.integrations.groq_pool import AllKeysFailedError
 from app.journey import (
     STAGES,
-    STEPS_IN_STAGE,
+    steps_target,
     TASK_STAGES,
     auto_advance,
     current_stage,
@@ -182,7 +182,7 @@ def add_registration(db: Session, user: User, language: str) -> None:
 
 
 def stage_finished(db: Session, user: User, stage: str) -> bool:
-    return steps_done_in_stage(db, user, stage) >= STEPS_IN_STAGE[stage]
+    return steps_done_in_stage(db, user, stage) >= steps_target(db, user, stage)
 
 
 def suggested_stage(
@@ -225,6 +225,12 @@ def add_tasks(db: Session, user: User, stage: str, language: str, needed: int) -
 
 
 def fill_day(db: Session, user: User, stage: str, language: str, needed: int) -> bool:
+    if stage == "idea":
+        still_open = sum(task.status == "open" for task in all_tasks(db, user))
+        left = steps_target(db, user, stage) - steps_done_in_stage(db, user, stage) - still_open
+        needed = min(needed, left)
+        if needed <= 0:
+            return stage_finished(db, user, stage)
     if not stage_finished(db, user, stage):
         if run_ai(lambda: add_tasks(db, user, stage, language, needed)):
             return False

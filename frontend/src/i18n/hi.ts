@@ -58,7 +58,7 @@ export const hi: Translation = {
     },
     checks: {
       research: "बाज़ार शोध करें",
-      steps: "या रोज़ के 3 कदम पूरे करें",
+      steps: "अपने रोज़ के कदम पूरे करें",
       finance: "दाम और ब्रेक-ईवन जाँचें",
       plan: "बिज़नेस प्लान बनाएँ",
       registration: "बिज़नेस पंजीकृत करें",

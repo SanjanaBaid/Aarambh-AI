@@ -56,7 +56,7 @@ export const en = {
     },
     checks: {
       research: "Do market research",
-      steps: "Or finish 3 daily steps",
+      steps: "Finish your daily steps",
       finance: "Check your price and break-even",
       plan: "Make your business plan",
       registration: "Register your business",

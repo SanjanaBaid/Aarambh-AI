@@ -58,7 +58,7 @@ export const gu: Translation = {
     },
     checks: {
       research: "બજાર સંશોધન કરો",
-      steps: "અથવા રોજનાં 3 પગલાં પૂરાં કરો",
+      steps: "તમારાં રોજનાં પગલાં પૂરાં કરો",
       finance: "ભાવ અને બ્રેક-ઇવન તપાસો",
       plan: "બિઝનેસ પ્લાન બનાવો",
       registration: "બિઝનેસ નોંધાવો",

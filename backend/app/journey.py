@@ -1,3 +1,4 @@
+import re
 from datetime import date, datetime, timedelta, timezone
 
 from sqlalchemy import func, select
@@ -12,8 +13,18 @@ from app.models.user import FounderProfile, User
 
 STAGES = ["idea", "validating", "registered", "running"]
 TASK_STAGES = {"idea", "validating"}
-STEPS_TO_VALIDATE = 3
-STEPS_IN_STAGE = {"idea": 3, "validating": 6}
+STEPS_IN_STAGE = {"validating": 6}
+BIG_IDEA = re.compile(r"\b(restaurant|shack|hotel|factory|manufactur\w*|bar)\b", re.I)
+SMALL_IDEA = re.compile(r"\b(home|tiffin|tailor\w*|pickles?|tuitions?)\b", re.I)
+
+
+def steps_target(db: Session, user: User, stage: str) -> int:
+    if stage != "idea":
+        return STEPS_IN_STAGE[stage]
+    idea = db.scalar(select(FounderProfile.business_idea).where(FounderProfile.user_id == user.id)) or ""
+    if BIG_IDEA.search(idea):
+        return 10
+    return 5 if SMALL_IDEA.search(idea) else 7
 INDIA = timezone(timedelta(hours=5, minutes=30))
 
 
@@ -109,7 +120,7 @@ def checks(db: Session, user: User) -> dict:
     items = {
         "idea": {
             "research": exists(db, ResearchReport, user),
-            "steps": steps_done(db, user) >= STEPS_TO_VALIDATE,
+            "steps": passed > 0 or steps_done(db, user) >= steps_target(db, user, "idea"),
         },
         "validating": {
             "finance": exists(db, FinancialPlan, user),
@@ -126,9 +137,6 @@ def checks(db: Session, user: User) -> dict:
 
 
 def ready_for_next(db: Session, user: User, stage: str) -> str | None:
-    if stage == "idea":
-        if exists(db, ResearchReport, user) or has_sales(db, user) or steps_done(db, user) >= STEPS_TO_VALIDATE:
-            return "validating"
     if stage == "registered" and has_sales(db, user):
         return "running"
     return None
