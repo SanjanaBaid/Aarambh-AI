@@ -122,7 +122,7 @@ function ChangeLine({ change, previous }: { change: Change | null; previous: str
 }
 
 export default function TrackerPage() {
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
   const [summary, setSummary] = useState<TrackerSummary | null>(null)
   const [loadError, setLoadError] = useState("")
   const [form, setForm] = useState(formFor(currentMonthKey(), null))
@@ -177,6 +177,29 @@ export default function TrackerPage() {
     if (!Number.isInteger(units)) {
       setError(t("financePage.errors.whole"))
       return
+    }
+
+    const recorded = new Set(summary?.points.map((p) => p.month))
+    if (recorded.size > 0 && !recorded.has(form.month)) {
+      let [year, month] = [...recorded].sort()[0].split("-").map(Number)
+      let due = ""
+      do {
+        due = `${year}-${String(month).padStart(2, "0")}`
+        month += 1
+        if (month > 12) [year, month] = [year + 1, 1]
+      } while (recorded.has(due))
+      if (form.month !== due) {
+        const start = monthLabel([...recorded].sort()[0])
+        const next = monthLabel(due)
+        const messages: Record<string, string> = {
+          en: `Your records start in ${start}. Fill in ${next} next.`,
+          hi: `आपका रिकॉर्ड ${start} से शुरू है। अब ${next} भरें।`,
+          gu: `તમારો રેકોર્ડ ${start} થી શરૂ થાય છે. હવે ${next} ભરો.`,
+          mr: `तुमची नोंद ${start} पासून सुरू आहे. आता ${next} भरा.`,
+        }
+        setError(messages[i18n.language] ?? messages.en)
+        return
+      }
     }
 
     setSaving(true)
