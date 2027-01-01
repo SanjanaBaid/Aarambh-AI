@@ -70,16 +70,24 @@ export function useSpeechRecognition(language: string, onFinal: (text: string) =
   const [error, setError] = useState<SpeechError | null>(null)
   const recognitionRef = useRef<Recognition | null>(null)
   const onFinalRef = useRef(onFinal)
+  const wantRef = useRef(false)
+  const heardRef = useRef("")
+  const silenceRef = useRef<number | undefined>(undefined)
 
   useEffect(() => {
     onFinalRef.current = onFinal
   }, [onFinal])
 
   useEffect(() => {
-    return () => recognitionRef.current?.abort()
+    return () => {
+      wantRef.current = false
+      window.clearTimeout(silenceRef.current)
+      recognitionRef.current?.abort()
+    }
   }, [])
 
   const stop = useCallback(() => {
+    wantRef.current = false
     recognitionRef.current?.stop()
   }, [])
 
@@ -87,11 +95,18 @@ export function useSpeechRecognition(language: string, onFinal: (text: string) =
     if (!Constructor) return
     setError(null)
     setInterim("")
+    heardRef.current = ""
+    wantRef.current = true
+    const waitForSilence = () => {
+      window.clearTimeout(silenceRef.current)
+      silenceRef.current = window.setTimeout(stop, 8000)
+    }
     const recognition = new Constructor()
     recognition.lang = SPEECH_LOCALES[language] ?? "en-IN"
-    recognition.continuous = false
+    recognition.continuous = true
     recognition.interimResults = true
     recognition.onresult = (event) => {
+      waitForSilence()
       let finalText = ""
       let interimText = ""
       for (let i = event.resultIndex; i < event.results.length; i++) {
@@ -100,12 +115,26 @@ export function useSpeechRecognition(language: string, onFinal: (text: string) =
         else interimText += result[0].transcript
       }
       setInterim(interimText)
-      if (finalText.trim()) onFinalRef.current(finalText.trim())
+      heardRef.current += ` ${finalText}`
     }
     recognition.onerror = (event) => {
+      if (event.error === "no-speech" && wantRef.current) return
+      wantRef.current = false
       setError(toSpeechError(event.error))
     }
     recognition.onend = () => {
+      if (wantRef.current) {
+        try {
+          recognition.start()
+          return
+        } catch {
+          wantRef.current = false
+        }
+      }
+      window.clearTimeout(silenceRef.current)
+      const heard = heardRef.current.replace(/\s+/g, " ").trim()
+      heardRef.current = ""
+      if (heard) onFinalRef.current(heard)
       setListening(false)
       setInterim("")
       recognitionRef.current = null
@@ -114,11 +143,13 @@ export function useSpeechRecognition(language: string, onFinal: (text: string) =
     setListening(true)
     try {
       recognition.start()
+      waitForSilence()
     } catch {
+      wantRef.current = false
       setListening(false)
       setError("unknown")
     }
-  }, [Constructor, language])
+  }, [Constructor, language, stop])
 
   return { supported, listening, interim, error, start, stop }
 }
