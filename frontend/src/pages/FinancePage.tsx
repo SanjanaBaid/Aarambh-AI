@@ -1,4 +1,7 @@
 import { useTranslation } from "react-i18next"
+import TypeSelect from "@/components/TypeSelect"
+import { detectBusinessType } from "@/lib/businessType"
+import { useAuth } from "@/context/AuthContext"
 import { useEffect, useState, type FormEvent } from "react"
 import { Link } from "react-router-dom"
 import { ArrowLeft, Calculator } from "lucide-react"
@@ -40,6 +43,21 @@ type FieldKey =
   | "cash"
   | "units"
   | "growth"
+
+const WORDS: Record<string, Record<string, Record<string, string>>> = {
+  food: {
+    en: { price_per_unit: "Average bill of one customer (₹)", variable_cost_per_unit: "Food and drink cost for one customer (₹)", units_month_1: "Customers you expect to serve in the first month" },
+    hi: { price_per_unit: "एक ग्राहक का औसत बिल (₹)", variable_cost_per_unit: "एक ग्राहक पर खाने-पीने की लागत (₹)", units_month_1: "पहले महीने में कितने ग्राहक आएँगे" },
+    gu: { price_per_unit: "એક ગ્રાહકનું સરેરાશ બિલ (₹)", variable_cost_per_unit: "એક ગ્રાહક પાછળ ખાણીપીણીનો ખર્ચ (₹)", units_month_1: "પહેલા મહિને કેટલા ગ્રાહક આવશે" },
+    mr: { price_per_unit: "एका ग्राहकाचे सरासरी बिल (₹)", variable_cost_per_unit: "एका ग्राहकामागे खाद्यपदार्थांचा खर्च (₹)", units_month_1: "पहिल्या महिन्यात किती ग्राहक येतील" },
+  },
+  service: {
+    en: { price_per_unit: "Charge for one job or visit (₹)", variable_cost_per_unit: "Your cost for one job (₹)", units_month_1: "Jobs you expect in the first month" },
+    hi: { price_per_unit: "एक काम का शुल्क (₹)", variable_cost_per_unit: "एक काम पर आपकी लागत (₹)", units_month_1: "पहले महीने में कितने काम मिलेंगे" },
+    gu: { price_per_unit: "એક કામનો ચાર્જ (₹)", variable_cost_per_unit: "એક કામ પાછળ તમારો ખર્ચ (₹)", units_month_1: "પહેલા મહિને કેટલાં કામ મળશે" },
+    mr: { price_per_unit: "एका कामाचे शुल्क (₹)", variable_cost_per_unit: "एका कामामागे तुमचा खर्च (₹)", units_month_1: "पहिल्या महिन्यात किती कामे मिळतील" },
+  },
+}
 
 const FIELDS: { key: FieldKey; kind: "text" | "number" }[] = [
   { key: "name", kind: "text" },
@@ -93,7 +111,9 @@ const tooltipStyle = {
 }
 
 export default function FinancePage() {
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
+  const { user: founder } = useAuth()
+  const [businessType, setBusinessType] = useState(() => detectBusinessType(founder?.profile?.business_idea ?? ""))
   const [values, setValues] = useState(EMPTY)
   const [plan, setPlan] = useState<FinancialPlan | null>(null)
   const [loading, setLoading] = useState(false)
@@ -229,9 +249,12 @@ export default function FinancePage() {
           <CardContent className="pt-6">
             <form onSubmit={submit} className="space-y-5">
               <div className="grid gap-5 sm:grid-cols-2">
+                <div className="sm:col-span-2">
+                  <TypeSelect value={businessType} onChange={setBusinessType} />
+                </div>
                 {FIELDS.map((f) => (
                   <div key={f.key} className="space-y-1">
-                    <Label htmlFor={f.key}>{t(`financePage.fields.${f.key}`)}</Label>
+                    <Label htmlFor={f.key}>{WORDS[businessType]?.[i18n.language]?.[f.key] ?? t(`financePage.fields.${f.key}`)}</Label>
                     <Input
                       id={f.key}
                       type={f.kind}
@@ -240,7 +263,9 @@ export default function FinancePage() {
                       value={values[f.key]}
                       onChange={(e) => set(f.key, e.target.value)}
                     />
-                    <p className="text-xs text-muted-foreground">{t(`financePage.help.${f.key}`)}</p>
+                    {!WORDS[businessType]?.[i18n.language]?.[f.key] && (
+                      <p className="text-xs text-muted-foreground">{t(`financePage.help.${f.key}`)}</p>
+                    )}
                   </div>
                 ))}
               </div>
