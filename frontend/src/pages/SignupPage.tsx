@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
+import SideBrand from "@/components/SideBrand"
 import AppHeader from "@/components/AppHeader"
 import { useAuth } from "@/context/AuthContext"
 import { cleanContact, isValidContact } from "@/services/api"
@@ -48,6 +49,7 @@ export default function SignupPage() {
 
   return (
     <div className="min-h-screen">
+      <SideBrand />
       <AppHeader />
       <main className="mx-auto flex max-w-md px-6 py-10">
         <Card className="w-full">
