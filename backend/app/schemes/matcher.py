@@ -71,7 +71,7 @@ def evaluate(doc, inputs: MatchInput):
         if groups & set(rules.required_groups):
             reasons.append(f"You fit the group it is made for: {rules.required_text}")
             score += 2
-        elif group_unknown(inputs):
+        elif group_unknown(inputs) and inputs.social_category != "general":
             fit = "check"
             checks.append(
                 f"It is only for {rules.required_text}. You chose not to say, so check this yourself."
