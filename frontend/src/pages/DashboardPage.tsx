@@ -78,6 +78,7 @@ export default function DashboardPage() {
           variant="outline"
           className="gap-2"
           onClick={() => {
+            if (!window.confirm(t("common.confirmLogout"))) return
             logout()
             navigate("/")
           }}

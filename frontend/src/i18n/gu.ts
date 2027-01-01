@@ -505,6 +505,7 @@ export const gu: Translation = {
     toggleTheme: "થીમ બદલો",
     language: "ભાષા",
     login: "લૉગ ઇન કરો",
+    confirmLogout: "શું તમે લૉગ આઉટ કરવા માંગો છો?",
     logout: "લૉગ આઉટ",
     dashboard: "ડેશબોર્ડ",
     myDocuments: "મારા દસ્તાવેજો",

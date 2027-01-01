@@ -503,6 +503,7 @@ export const en = {
     toggleTheme: "Toggle theme",
     language: "Language",
     login: "Log in",
+    confirmLogout: "Do you want to log out?",
     logout: "Log out",
     dashboard: "Dashboard",
     myDocuments: "My documents",

@@ -505,6 +505,7 @@ export const hi: Translation = {
     toggleTheme: "थीम बदलें",
     language: "भाषा",
     login: "लॉग इन करें",
+    confirmLogout: "क्या आप लॉग आउट करना चाहते हैं?",
     logout: "लॉग आउट",
     dashboard: "डैशबोर्ड",
     myDocuments: "मेरे दस्तावेज़",

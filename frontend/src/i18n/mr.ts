@@ -505,6 +505,7 @@ export const mr: Translation = {
     toggleTheme: "थीम बदला",
     language: "भाषा",
     login: "लॉग इन",
+    confirmLogout: "तुम्हाला लॉग आउट करायचे आहे का?",
     logout: "लॉग आउट",
     dashboard: "डॅशबोर्ड",
     myDocuments: "माझी कागदपत्रे",
