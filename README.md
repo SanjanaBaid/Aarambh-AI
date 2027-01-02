@@ -6,6 +6,9 @@ Aarambh is a voice-friendly, multilingual GenAI co-founder for first-time, women
 
 Built for **GHCI 27 - Problem Statement 1: Founder's Edge, GenAI for Equitable Entrepreneurship**.
 
+**Team name:** InvictusX  
+**Team members:** Sanjana Vikram Baid, Shreya Vikram Baid
+
 ## The problem
 
 Many people with a good business idea have no one to ask. Advice is mostly in English, written for big companies, and hard to act on. Aarambh answers three questions for them: *Is my idea worth it? What do I do next? Where can I get help?*
@@ -15,22 +18,22 @@ Many people with a good business idea have no one to ask. Advice is mostly in En
 | Feature | What the founder gets |
 | --- | --- |
 | AI advisor | A chat that remembers the business and replies in the founder's language |
-| Today's steps | Small daily tasks while testing an idea. Unfinished ones carry over, finished ones are saved, and progress notes shape the next ones |
-| Journey | Four stages: idea, validating, registered, running. The app suggests moving ahead when there is progress |
+| Today's steps | Small daily tasks that fit the business, while testing an idea. Unfinished ones carry over, finished ones are saved, and progress notes shape the next ones |
+| Journey | Four stages: idea, validating, registered, running. The idea stage is complete only after all its daily steps, 5 to 10 depending on the idea |
 | Market research | Viability score, market size estimate, competitors and fatal flaws |
-| Money planner | Pricing, break-even and cash flow, calculated by code and not guessed by AI |
-| Business plan | Business plan, pitch and grant application drafts |
-| Schemes and registration | Matching government schemes, a compliance checklist and questions answered with sources |
+| Money planner | Pricing, break-even and cash flow, calculated by code and not guessed by AI. Questions are worded for food, service or product businesses |
+| Business plan | Business plan, pitch and grant application drafts, after a few questions that fit the business |
+| Schemes and registration | Matching government schemes, shown for a special group only when the founder may qualify, a compliance checklist and questions answered with sources |
 | Mentors | Support organisations matched to the founder's state, stage and needs |
 | Where to sell next | Towns across India within 500 km where the founder still earns after travel costs |
-| Growth tracker | Monthly sales and costs with AI insights |
+| Growth tracker | Monthly sales and costs, filled one month after another, with AI insights |
 | Documents | Research, money and plan reports as PDF |
 
 ## Designed for low digital literacy
 
 - English, Hindi, Gujarati and Marathi
-- Speak instead of typing, and listen to answers
-- One clear next step at a time
+- Speak instead of typing, with time to pause and think, and listen to answers
+- Small, clear next steps
 - Light and dark themes, and layouts for phones and computers
 - Honest warnings when a number is only an estimate
 
@@ -40,7 +43,7 @@ Many people with a good business idea have no one to ask. Advice is mostly in En
 flowchart TD
     A([Sign up]) --> B[Choose language and describe the business]
     B --> C{Current stage}
-    C -->|Idea| D[Market research and money plan]
+    C -->|Idea| D[Daily steps, market research and money plan]
     D --> E[Validating: daily steps with progress notes]
     E --> F[Business plan, schemes and mentors]
     F --> G[Registered: Udyam, GST or FSSAI as needed]
@@ -229,6 +232,7 @@ frontend/src/
 - Maps by [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors
 - Road distances by [OSRM](https://project-osrm.org)
 
-## Author
+## Team InvictusX
 
-[Sanjana Baid](https://github.com/SanjanaBaid), IIT Goa
+- [Sanjana Vikram Baid](https://github.com/SanjanaBaid)
+- Shreya Vikram Baid
