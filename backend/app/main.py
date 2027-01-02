@@ -5,7 +5,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from sqlalchemy import text
 
 import app.models
-from app.api import advisor, auth, chat, documents, finance, location, mentors, plans, research, schemes, tracker
+from app.api import advisor, auth, documents, finance, location, mentors, plans, research, schemes, tracker
 from app.core.config import settings
 from app.core.database import Base, engine
 
@@ -20,14 +20,13 @@ app = FastAPI(title="Aarambh AI API", version="0.1.0", lifespan=lifespan)
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:5173"],
+    allow_origins=settings.frontend_origin_list,
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
 )
 
 app.include_router(auth.router)
-app.include_router(chat.router)
 app.include_router(research.router)
 app.include_router(finance.router)
 app.include_router(documents.router)

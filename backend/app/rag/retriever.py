@@ -4,6 +4,10 @@ from dataclasses import dataclass
 from functools import lru_cache
 from pathlib import Path
 
+ON_VERCEL = bool(os.getenv("VERCEL"))
+if ON_VERCEL:
+    os.environ["HOME"] = "/tmp"
+
 import chromadb
 from chromadb.config import Settings as ChromaSettings
 
@@ -11,7 +15,7 @@ from app.rag.knowledge import build_chunks, fingerprint, load_knowledge
 from app.schemas.schemes import KnowledgeDoc
 
 COLLECTION_PREFIX = "aarambh_kb_"
-INDEX_PATH = Path(__file__).resolve().parents[2] / "chroma_db"
+INDEX_PATH = Path("/tmp/chroma_db") if ON_VERCEL else Path(__file__).resolve().parents[2] / "chroma_db"
 MAX_DISTANCE = float(os.getenv("RAG_MAX_DISTANCE", "0.70"))
 
 
